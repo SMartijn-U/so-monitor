@@ -47,3 +47,6 @@ jobs:
 
       - name: Resolve Kamerstuk numbers
         run: python src/resolve_kamerstuknummers.py
+
+      - name: Finalize inbrengen
+        run: python src/finalize_inbrengen.py

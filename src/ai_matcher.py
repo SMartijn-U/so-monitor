@@ -1,0 +1,1255 @@
+import json
+import os
+import random
+import time
+from pathlib import Path
+from typing import Literal
+
+from google import genai
+from google.genai import types
+from groq import Groq
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+)
+
+
+# ============================================================
+# Configuratie
+# ============================================================
+
+INPUT_PATH = Path(
+    "data/ai_documents.json"
+)
+
+OUTPUT_PATH = Path(
+    "data/ai_matches.json"
+)
+
+# Gemini is de primaire provider.
+#
+# De lijst wordt in deze volgorde geprobeerd.
+GEMINI_MODELLEN = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+]
+
+# Groq wordt alleen gebruikt als alle Gemini-modellen falen.
+#
+# GPT-OSS 20B ondersteunt structured output in strict mode.
+GROQ_MODELLEN = [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+]
+
+MAX_POGINGEN_PER_MODEL = 2
+
+WACHTTIJD_MIN = 10.0
+WACHTTIJD_MAX = 20.0
+
+MAX_OUTPUT_TOKENS = 3000
+
+
+# ============================================================
+# Gestructureerde output
+# ============================================================
+
+class Bewijsfragment(BaseModel):
+    """
+    Eén letterlijk bewijsfragment uit een document.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+    pagina: int | None
+
+    fragment: str = Field(
+        min_length=1,
+    )
+
+
+class BeoordelingSO(BaseModel):
+    """
+    Gestructureerde beoordeling van één kandidaatpaar.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+    zelfde_schriftelijk_overleg: bool
+
+    beantwoord: bool
+
+    zekerheid: Literal[
+        "hoog",
+        "middel",
+        "laag",
+    ]
+
+    bewijs_inbreng: list[
+        Bewijsfragment
+    ]
+
+    bewijs_verslag: list[
+        Bewijsfragment
+    ]
+
+    ontbrekende_onderdelen: list[str]
+
+    motivering: str
+
+
+# ============================================================
+# Prompt
+# ============================================================
+
+def maak_prompt(
+    paar,
+    inbrengtekst,
+    verslagtekst,
+):
+    """
+    Maakt de beoordelingsprompt.
+
+    Onderwerpovereenkomst is niet voldoende. Het model moet
+    de gestelde vragen en de gegeven antwoorden vergelijken.
+    """
+
+    return f"""
+Je beoordeelt of een verslag van een schriftelijk overleg
+daadwerkelijk antwoord geeft op een eerdere inbreng voor een
+schriftelijk overleg van de Tweede Kamer.
+
+Je krijgt precies twee openbare parlementaire documenten:
+
+1. de INBRENG met de door Kamerfracties gestelde vragen;
+2. het kandidaat-VERSLAG met antwoorden of reacties.
+
+BEOORDELINGSOPDRACHT
+
+Stel vast:
+
+A. of beide documenten bij hetzelfde schriftelijk overleg
+   horen;
+
+B. of het kandidaat-verslag inhoudelijk antwoord geeft op de
+   vragen uit de inbreng.
+
+METADATA INBRENG
+
+Document-ID:
+{paar.get("inbreng_document_id")}
+
+Datum:
+{paar.get("inbreng_datum")}
+
+Onderwerp:
+{paar.get("inbreng_onderwerp")}
+
+METADATA KANDIDAAT-VERSLAG
+
+Document-ID:
+{paar.get("verslag_document_id")}
+
+Documentnummer:
+{paar.get("verslag_documentnummer")}
+
+Datum:
+{paar.get("verslag_datum")}
+
+Onderwerp:
+{paar.get("verslag_onderwerp")}
+
+Voorselectiescore:
+{paar.get("kandidaatscore")}
+
+REGELS
+
+1. Een gelijk of vergelijkbaar onderwerp is op zichzelf geen
+   bewijs dat de vragen zijn beantwoord.
+
+2. Onderzoek welke concrete vragen in de inbreng staan.
+
+3. Controleer of het kandidaat-verslag inhoudelijk antwoord
+   geeft op die vragen.
+
+4. Het verslag hoeft niet precies dezelfde formulering of
+   volgorde te gebruiken.
+
+5. Zet "zelfde_schriftelijk_overleg" alleen op true als uit de
+   inhoud duidelijk blijkt dat beide documenten bij hetzelfde
+   schriftelijk overleg horen.
+
+6. Zet "beantwoord" alleen op true als de vragen uit de
+   inbreng in voldoende mate daadwerkelijk zijn beantwoord.
+
+7. Als wezenlijke vragen ontbreken, zet "beantwoord" op false
+   en beschrijf ze in "ontbrekende_onderdelen".
+
+8. Een aankondiging dat antwoorden later volgen geldt niet als
+   beantwoording.
+
+9. Gebruik "zekerheid": "hoog" alleen als zowel de identiteit
+   van het schriftelijk overleg als de beantwoording duidelijk
+   uit de documenten blijkt.
+
+10. Geef bij een positieve beoordeling bewijs uit BEIDE
+    documenten.
+
+11. Ieder bewijsfragment moet een exacte, letterlijke en
+    aaneengesloten passage uit het betreffende document zijn.
+
+12. Je mag bewijsfragmenten niet:
+    - parafraseren;
+    - corrigeren;
+    - zelf aanvullen;
+    - uit meerdere passages samenvoegen;
+    - inkorten met "..." of "…".
+
+13. Gebruik de markeringen "===== PAGINA N =====" om waar
+    mogelijk het juiste paginanummer te vermelden.
+
+14. Baseer het oordeel uitsluitend op de twee hieronder
+    opgenomen documentteksten.
+
+====================
+INBRENG VOLLEDIGE TEKST
+====================
+
+{inbrengtekst}
+
+====================
+VERSLAG VOLLEDIGE TEKST
+====================
+
+{verslagtekst}
+""".strip()
+
+
+# ============================================================
+# Foutclassificatie
+# ============================================================
+
+def is_tijdelijke_fout(exc):
+    """
+    Herkent fouten waarbij retry of providerfallback zinvol is.
+    """
+
+    fouttekst = str(
+        exc
+    ).lower()
+
+    signalen = [
+        "429",
+        "500",
+        "502",
+        "503",
+        "504",
+        "rate limit",
+        "rate_limit",
+        "resource_exhausted",
+        "resource exhausted",
+        "unavailable",
+        "high demand",
+        "deadline_exceeded",
+        "deadline exceeded",
+        "deadline expired",
+        "timeout",
+        "timed out",
+        "connection reset",
+        "connection error",
+        "internal server error",
+        "service unavailable",
+        "temporarily unavailable",
+    ]
+
+    return any(
+        signaal in fouttekst
+        for signaal in signalen
+    )
+
+
+def is_model_niet_beschikbaar(exc):
+    """
+    Herkent een ontbrekend, gedeactiveerd of ontoegankelijk
+    model. In dat geval gaan we direct naar het volgende model.
+    """
+
+    fouttekst = str(
+        exc
+    ).lower()
+
+    signalen = [
+        "model_not_found",
+        "model not found",
+        "model_decommissioned",
+        "decommissioned",
+        "not available",
+        "not supported",
+        "permission_blocked",
+        "permission denied",
+        "does not exist",
+        "404",
+    ]
+
+    return any(
+        signaal in fouttekst
+        for signaal in signalen
+    )
+
+
+def wacht_voor_retry():
+    """
+    Wacht met lichte willekeur voor een nieuwe poging.
+    """
+
+    wachttijd = random.uniform(
+        WACHTTIJD_MIN,
+        WACHTTIJD_MAX,
+    )
+
+    print(
+        f"{wachttijd:.1f} seconden wachten..."
+    )
+
+    time.sleep(
+        wachttijd
+    )
+
+
+# ============================================================
+# Gemini
+# ============================================================
+
+def beoordeel_met_gemini(
+    prompt,
+):
+    """
+    Probeert alle geconfigureerde Gemini-modellen.
+
+    Bij tijdelijke fouten wordt per model opnieuw geprobeerd.
+    Als alle modellen falen, geeft deze functie een fout terug
+    en wordt vervolgens Groq aangeroepen.
+    """
+
+    api_key = os.environ.get(
+        "GEMINI_API_KEY"
+    )
+
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY ontbreekt."
+        )
+
+    client = genai.Client(
+        api_key=api_key
+    )
+
+    laatste_fout = None
+
+    for model in GEMINI_MODELLEN:
+        print(
+            f"Gemini-model proberen: {model}"
+        )
+
+        for poging in range(
+            1,
+            MAX_POGINGEN_PER_MODEL + 1,
+        ):
+            try:
+                response = (
+                    client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=(
+                            types.GenerateContentConfig(
+                                response_mime_type=(
+                                    "application/json"
+                                ),
+                                response_json_schema=(
+                                    BeoordelingSO
+                                    .model_json_schema()
+                                ),
+                                temperature=0,
+                                max_output_tokens=(
+                                    MAX_OUTPUT_TOKENS
+                                ),
+                            )
+                        ),
+                    )
+                )
+
+                if not response.text:
+                    raise RuntimeError(
+                        "Gemini gaf een lege response."
+                    )
+
+                beoordeling = (
+                    BeoordelingSO
+                    .model_validate_json(
+                        response.text
+                    )
+                )
+
+                print(
+                    f"Gemini geslaagd met {model}"
+                )
+
+                return {
+                    "beoordeling": beoordeling,
+                    "provider": "gemini",
+                    "model": model,
+                }
+
+            except Exception as exc:
+                laatste_fout = exc
+
+                print(
+                    f"Gemini-fout met {model}, "
+                    f"poging {poging}/"
+                    f"{MAX_POGINGEN_PER_MODEL}: "
+                    f"{type(exc).__name__}: {exc}"
+                )
+
+                if is_model_niet_beschikbaar(
+                    exc
+                ):
+                    print(
+                        "Model niet beschikbaar; "
+                        "volgend Gemini-model proberen."
+                    )
+
+                    break
+
+                if not is_tijdelijke_fout(
+                    exc
+                ):
+                    print(
+                        "Niet-tijdelijke Gemini-fout; "
+                        "volgend Gemini-model proberen."
+                    )
+
+                    break
+
+                if (
+                    poging
+                    < MAX_POGINGEN_PER_MODEL
+                ):
+                    wacht_voor_retry()
+
+        print(
+            f"Gemini-model {model} heeft geen "
+            "beoordeling opgeleverd."
+        )
+
+    raise RuntimeError(
+        "Alle Gemini-modellen zijn mislukt. "
+        f"Laatste fout: {laatste_fout}"
+    )
+
+
+# ============================================================
+# Groq
+# ============================================================
+
+def maak_groq_response_format():
+    """
+    Maakt het strict JSON-schema voor Groq.
+
+    Pydantic levert dankzij extra='forbid' objecten met
+    additionalProperties=false. Alle velden van de modellen
+    zijn verplicht; pagina mag wel null zijn.
+    """
+
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "beoordeling_so",
+            "strict": True,
+            "schema": (
+                BeoordelingSO.model_json_schema()
+            ),
+        },
+    }
+
+
+def beoordeel_met_groq(
+    prompt,
+):
+    """
+    Probeert Groq als fallback nadat Gemini is mislukt.
+
+    Dezelfde Pydantic-structuur wordt gebruikt, zodat de rest
+    van de pipeline provider-onafhankelijk blijft.
+    """
+
+    api_key = os.environ.get(
+        "GROQ_API_KEY"
+    )
+
+    if not api_key:
+        raise RuntimeError(
+            "GROQ_API_KEY ontbreekt."
+        )
+
+    client = Groq(
+        api_key=api_key
+    )
+
+    laatste_fout = None
+
+    for model in GROQ_MODELLEN:
+        print(
+            f"Groq-model proberen: {model}"
+        )
+
+        for poging in range(
+            1,
+            MAX_POGINGEN_PER_MODEL + 1,
+        ):
+            try:
+                response = (
+                    client.chat.completions.create(
+                        model=model,
+                        messages=[
+                            {
+                                "role": "system",
+                                "content": (
+                                    "Je beoordeelt openbare "
+                                    "parlementaire documenten "
+                                    "nauwkeurig en conservatief. "
+                                    "Volg exact het opgegeven "
+                                    "JSON-schema."
+                                ),
+                            },
+                            {
+                                "role": "user",
+                                "content": prompt,
+                            },
+                        ],
+                        temperature=0,
+                        max_completion_tokens=(
+                            MAX_OUTPUT_TOKENS
+                        ),
+                        response_format=(
+                            maak_groq_response_format()
+                        ),
+                    )
+                )
+
+                content = (
+                    response
+                    .choices[0]
+                    .message
+                    .content
+                )
+
+                if not content:
+                    raise RuntimeError(
+                        "Groq gaf een lege response."
+                    )
+
+                beoordeling = (
+                    BeoordelingSO
+                    .model_validate_json(
+                        content
+                    )
+                )
+
+                print(
+                    f"Groq geslaagd met {model}"
+                )
+
+                return {
+                    "beoordeling": beoordeling,
+                    "provider": "groq",
+                    "model": model,
+                }
+
+            except Exception as exc:
+                laatste_fout = exc
+
+                print(
+                    f"Groq-fout met {model}, "
+                    f"poging {poging}/"
+                    f"{MAX_POGINGEN_PER_MODEL}: "
+                    f"{type(exc).__name__}: {exc}"
+                )
+
+                if is_model_niet_beschikbaar(
+                    exc
+                ):
+                    print(
+                        "Groq-model niet beschikbaar; "
+                        "volgend Groq-model proberen."
+                    )
+
+                    break
+
+                if not is_tijdelijke_fout(
+                    exc
+                ):
+                    print(
+                        "Niet-tijdelijke Groq-fout; "
+                        "volgend Groq-model proberen."
+                    )
+
+                    break
+
+                if (
+                    poging
+                    < MAX_POGINGEN_PER_MODEL
+                ):
+                    wacht_voor_retry()
+
+        print(
+            f"Groq-model {model} heeft geen "
+            "beoordeling opgeleverd."
+        )
+
+    raise RuntimeError(
+        "Alle Groq-modellen zijn mislukt. "
+        f"Laatste fout: {laatste_fout}"
+    )
+
+
+# ============================================================
+# Providerfallback
+# ============================================================
+
+def beoordeel_met_fallback(
+    prompt,
+):
+    """
+    Volledige providerketen:
+
+        Gemini-modellen
+        -> bij volledige mislukking
+        Groq-modellen
+    """
+
+    fouten = []
+
+    try:
+        return beoordeel_met_gemini(
+            prompt
+        )
+
+    except Exception as exc:
+        fouten.append(
+            {
+                "provider": "gemini",
+                "fout": (
+                    f"{type(exc).__name__}: "
+                    f"{exc}"
+                ),
+            }
+        )
+
+        print()
+        print(
+            "Alle Gemini-modellen zijn mislukt. "
+            "Overschakelen naar Groq."
+        )
+
+    try:
+        return beoordeel_met_groq(
+            prompt
+        )
+
+    except Exception as exc:
+        fouten.append(
+            {
+                "provider": "groq",
+                "fout": (
+                    f"{type(exc).__name__}: "
+                    f"{exc}"
+                ),
+            }
+        )
+
+    raise RuntimeError(
+        "Zowel Gemini als Groq zijn mislukt. "
+        f"Fouten: {json.dumps(fouten, ensure_ascii=False)}"
+    )
+
+
+# ============================================================
+# Bewijs valideren
+# ============================================================
+
+def vereenvoudig_voor_validatie(
+    tekst,
+):
+    """
+    Normaliseert uitsluitend witruimte.
+
+    Woorden en interpunctie worden niet inhoudelijk gewijzigd.
+    """
+
+    if not tekst:
+        return ""
+
+    return " ".join(
+        str(tekst).split()
+    )
+
+
+def valideer_bewijsfragmenten(
+    fragmenten,
+    documenttekst,
+):
+    """
+    Controleert of bewijsfragmenten letterlijk in het
+    betreffende document voorkomen.
+
+    Witruimte en PDF-regelafbrekingen worden genegeerd.
+    """
+
+    genormaliseerd_document = (
+        vereenvoudig_voor_validatie(
+            documenttekst
+        )
+    )
+
+    resultaten = []
+
+    for bewijs in fragmenten:
+        fragment = bewijs.fragment
+
+        genormaliseerd_fragment = (
+            vereenvoudig_voor_validatie(
+                fragment
+            )
+        )
+
+        geldig = bool(
+            genormaliseerd_fragment
+            and genormaliseerd_fragment
+            in genormaliseerd_document
+        )
+
+        resultaten.append(
+            {
+                "pagina": bewijs.pagina,
+                "fragment": fragment,
+                "geldig": geldig,
+            }
+        )
+
+    return resultaten
+
+
+# ============================================================
+# Acceptatieregel
+# ============================================================
+
+def bepaal_acceptatie(
+    beoordeling,
+    validatie_inbreng,
+    validatie_verslag,
+):
+    """
+    Conservatieve acceptatieregel.
+
+    Een SO wordt uitsluitend automatisch als beantwoord
+    gemarkeerd bij:
+
+      - hetzelfde schriftelijk overleg;
+      - inhoudelijk beantwoord;
+      - zekerheid hoog;
+      - letterlijk geldig bewijs uit beide documenten;
+      - geen ontbrekende wezenlijke onderdelen.
+    """
+
+    bewijs_inbreng_aanwezig = bool(
+        validatie_inbreng
+    )
+
+    bewijs_verslag_aanwezig = bool(
+        validatie_verslag
+    )
+
+    bewijs_inbreng_geldig = (
+        bewijs_inbreng_aanwezig
+        and all(
+            item["geldig"]
+            for item in validatie_inbreng
+        )
+    )
+
+    bewijs_verslag_geldig = (
+        bewijs_verslag_aanwezig
+        and all(
+            item["geldig"]
+            for item in validatie_verslag
+        )
+    )
+
+    accepteer = (
+        beoordeling
+        .zelfde_schriftelijk_overleg
+        and beoordeling.beantwoord
+        and beoordeling.zekerheid == "hoog"
+        and bewijs_inbreng_geldig
+        and bewijs_verslag_geldig
+        and not beoordeling
+        .ontbrekende_onderdelen
+    )
+
+    afwijsredenen = []
+
+    if not beoordeling.zelfde_schriftelijk_overleg:
+        afwijsredenen.append(
+            "niet_hetzelfde_schriftelijk_overleg"
+        )
+
+    if not beoordeling.beantwoord:
+        afwijsredenen.append(
+            "niet_voldoende_beantwoord"
+        )
+
+    if beoordeling.zekerheid != "hoog":
+        afwijsredenen.append(
+            "zekerheid_niet_hoog"
+        )
+
+    if not bewijs_inbreng_geldig:
+        afwijsredenen.append(
+            "bewijs_inbreng_ongeldig_of_ontbreekt"
+        )
+
+    if not bewijs_verslag_geldig:
+        afwijsredenen.append(
+            "bewijs_verslag_ongeldig_of_ontbreekt"
+        )
+
+    if beoordeling.ontbrekende_onderdelen:
+        afwijsredenen.append(
+            "wezenlijke_onderdelen_ontbreken"
+        )
+
+    return {
+        "beantwoord_ai": accepteer,
+        "bewijs_inbreng_geldig": (
+            bewijs_inbreng_geldig
+        ),
+        "bewijs_verslag_geldig": (
+            bewijs_verslag_geldig
+        ),
+        "afwijsredenen": (
+            afwijsredenen
+        ),
+    }
+
+
+# ============================================================
+# Eén kandidaatpaar beoordelen
+# ============================================================
+
+def beoordeel_paar(
+    paar,
+    documentteksten,
+):
+    """
+    Beoordeelt één inbreng-verslagpaar.
+    """
+
+    inbreng_id = paar.get(
+        "inbreng_document_id"
+    )
+
+    verslag_id = paar.get(
+        "verslag_document_id"
+    )
+
+    inbreng_document = (
+        documentteksten.get(
+            inbreng_id,
+            {},
+        )
+    )
+
+    verslag_document = (
+        documentteksten.get(
+            verslag_id,
+            {},
+        )
+    )
+
+    inbrengtekst = (
+        inbreng_document.get(
+            "tekst"
+        )
+    )
+
+    verslagtekst = (
+        verslag_document.get(
+            "tekst"
+        )
+    )
+
+    if (
+        not inbrengtekst
+        or not verslagtekst
+    ):
+        return {
+            **paar,
+            "status": "niet_beoordeeld",
+            "fout": (
+                "Volledige documenttekst ontbreekt."
+            ),
+        }
+
+    prompt = maak_prompt(
+        paar=paar,
+        inbrengtekst=inbrengtekst,
+        verslagtekst=verslagtekst,
+    )
+
+    try:
+        ai_resultaat = (
+            beoordeel_met_fallback(
+                prompt
+            )
+        )
+
+    except Exception as exc:
+        return {
+            **paar,
+            "status": "ai_fout",
+            "fout": (
+                f"{type(exc).__name__}: "
+                f"{exc}"
+            ),
+        }
+
+    beoordeling = ai_resultaat[
+        "beoordeling"
+    ]
+
+    validatie_inbreng = (
+        valideer_bewijsfragmenten(
+            beoordeling.bewijs_inbreng,
+            inbrengtekst,
+        )
+    )
+
+    validatie_verslag = (
+        valideer_bewijsfragmenten(
+            beoordeling.bewijs_verslag,
+            verslagtekst,
+        )
+    )
+
+    acceptatie = bepaal_acceptatie(
+        beoordeling=beoordeling,
+        validatie_inbreng=(
+            validatie_inbreng
+        ),
+        validatie_verslag=(
+            validatie_verslag
+        ),
+    )
+
+    return {
+        **paar,
+        "status": "beoordeeld",
+        "provider": ai_resultaat[
+            "provider"
+        ],
+        "model": ai_resultaat[
+            "model"
+        ],
+        "zelfde_schriftelijk_overleg": (
+            beoordeling
+            .zelfde_schriftelijk_overleg
+        ),
+        "beantwoord": (
+            beoordeling.beantwoord
+        ),
+        "zekerheid": (
+            beoordeling.zekerheid
+        ),
+        "ontbrekende_onderdelen": (
+            beoordeling
+            .ontbrekende_onderdelen
+        ),
+        "motivering": (
+            beoordeling.motivering
+        ),
+        "bewijs_inbreng": (
+            validatie_inbreng
+        ),
+        "bewijs_verslag": (
+            validatie_verslag
+        ),
+        **acceptatie,
+    }
+
+
+# ============================================================
+# Diagnostiek
+# ============================================================
+
+def print_resultaat(
+    resultaat,
+):
+    """
+    Print een compacte beoordeling voor de Actions-log.
+    """
+
+    print(
+        f"Status       : "
+        f"{resultaat.get('status')}"
+    )
+
+    if resultaat.get(
+        "status"
+    ) == "beoordeeld":
+        print(
+            f"Provider     : "
+            f"{resultaat.get('provider')}"
+        )
+
+        print(
+            f"Model        : "
+            f"{resultaat.get('model')}"
+        )
+
+        print(
+            f"Zelfde SO    : "
+            f"{resultaat.get('zelfde_schriftelijk_overleg')}"
+        )
+
+        print(
+            f"Beantwoord   : "
+            f"{resultaat.get('beantwoord')}"
+        )
+
+        print(
+            f"Zekerheid    : "
+            f"{resultaat.get('zekerheid')}"
+        )
+
+        print(
+            f"Beantwoord AI: "
+            f"{resultaat.get('beantwoord_ai')}"
+        )
+
+        print(
+            "Afwijsredenen: "
+            + (
+                ", ".join(
+                    resultaat.get(
+                        "afwijsredenen",
+                        [],
+                    )
+                )
+                or "GEEN"
+            )
+        )
+
+        print(
+            f"Motivering   : "
+            f"{resultaat.get('motivering')}"
+        )
+
+    if resultaat.get(
+        "fout"
+    ):
+        print(
+            f"Fout         : "
+            f"{resultaat.get('fout')}"
+        )
+
+
+# ============================================================
+# Main
+# ============================================================
+
+def main():
+    if not INPUT_PATH.exists():
+        raise FileNotFoundError(
+            f"Inputbestand ontbreekt: "
+            f"{INPUT_PATH}. "
+            "Voer eerst "
+            "src/prepare_ai_documents.py uit."
+        )
+
+    with INPUT_PATH.open(
+        "r",
+        encoding="utf-8",
+    ) as bestand:
+        data = json.load(
+            bestand
+        )
+
+    documentteksten = data.get(
+        "documentteksten",
+        {},
+    )
+
+    paren = [
+        paar
+        for paar in data.get(
+            "paren",
+            [],
+        )
+        if paar.get(
+            "status"
+        ) == "klaar_voor_ai"
+    ]
+
+    print(
+        f"Paren klaar voor AI: "
+        f"{len(paren)}"
+    )
+
+    resultaten = []
+
+    for index, paar in enumerate(
+        paren,
+        start=1,
+    ):
+        print()
+        print("=" * 80)
+
+        print(
+            f"[{index}/{len(paren)}] "
+            "Schriftelijk overleg beoordelen"
+        )
+
+        print(
+            f"Inbreng : "
+            f"{paar.get('inbreng_onderwerp')}"
+        )
+
+        print(
+            f"Verslag : "
+            f"{paar.get('verslag_onderwerp')}"
+        )
+
+        resultaat = beoordeel_paar(
+            paar=paar,
+            documentteksten=documentteksten,
+        )
+
+        resultaten.append(
+            resultaat
+        )
+
+        print_resultaat(
+            resultaat
+        )
+
+    OUTPUT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    with OUTPUT_PATH.open(
+        "w",
+        encoding="utf-8",
+    ) as bestand:
+        json.dump(
+            resultaten,
+            bestand,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    print()
+    print("=" * 80)
+    print("SAMENVATTING")
+    print("=" * 80)
+
+    print(
+        f"paren: {len(resultaten)}"
+    )
+
+    print(
+        "beantwoord_ai: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if item.get(
+                    "beantwoord_ai"
+                )
+            )
+        )
+    )
+
+    print(
+        "beoordeeld_niet_geaccepteerd: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if (
+                    item.get(
+                        "status"
+                    ) == "beoordeeld"
+                    and not item.get(
+                        "beantwoord_ai"
+                    )
+                )
+            )
+        )
+    )
+
+    print(
+        "via_gemini: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if item.get(
+                    "provider"
+                ) == "gemini"
+            )
+        )
+    )
+
+    print(
+        "via_groq: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if item.get(
+                    "provider"
+                ) == "groq"
+            )
+        )
+    )
+
+    print(
+        "ai_fouten: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if item.get(
+                    "status"
+                ) == "ai_fout"
+            )
+        )
+    )
+
+    print()
+    print(
+        f"Resultaten opgeslagen in "
+        f"{OUTPUT_PATH}"
+    )
+
+
+if __name__ == "__main__":
+    main()

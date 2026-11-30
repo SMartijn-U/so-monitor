@@ -12,6 +12,10 @@ from extract_eerste_pagina import (
     extract_eerste_pagina_pdf,
 )
 
+from combine_kamerstuknummers import (
+    verwijder_onvolledige_deelmatches,
+)
+
 import tempfile
 
 
@@ -375,10 +379,43 @@ def combineer_nummers(
             )
         )
 
+    # De bestaande helper verwacht dezelfde basisstructuur
+    # als onze kandidaatdictionary. We vullen daarom tijdelijk
+    # de benodigde velden aan.
+    kandidaten_voor_filter = {}
+
+    for nummer, item in gecombineerd.items():
+        kandidaten_voor_filter[
+            nummer
+        ] = {
+            "kamerstuknummer": nummer,
+            "gevonden_via": item[
+                "gevonden_via"
+            ],
+            "contexten": [],
+            "originele_teksten": [],
+            "automatisch_geagendeerd": True,
+        }
+
+    kandidaten_voor_filter = (
+        verwijder_onvolledige_deelmatches(
+            kandidaten_voor_filter
+        )
+    )
+
+    toegestane_nummers = set(
+        kandidaten_voor_filter.keys()
+    )
+
+    gecombineerd = {
+        nummer: item
+        for nummer, item in gecombineerd.items()
+        if nummer in toegestane_nummers
+    }
+
     return list(
         gecombineerd.values()
     )
-
 
 # ============================================================
 # Eén verslag verwerken

@@ -30,6 +30,10 @@ TIMEOUT = 30
 def odata_get(endpoint, params=None):
     """
     Voert een GET-request uit op de OData API.
+
+    Bij een HTTP-fout wordt ook de responsebody opgenomen,
+    zodat een foutieve OData-query gericht kan worden
+    onderzocht.
     """
 
     url = f"{ODATA_BASE_URL}/{endpoint}"
@@ -40,7 +44,16 @@ def odata_get(endpoint, params=None):
         timeout=TIMEOUT,
     )
 
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+
+    except requests.HTTPError as exc:
+        raise requests.HTTPError(
+            "OData-request mislukt. "
+            f"URL: {response.url}. "
+            f"Status: {response.status_code}. "
+            f"Response: {response.text[:2000]}"
+        ) from exc
 
     return response.json()
 
@@ -180,12 +193,25 @@ def zoek_kamerstukdossiers(
     toevoeging=None,
 ):
     """
-    Zoekt het Kamerstukdossier dat bij Nummer en eventueel
-    Toevoeging hoort.
+    Zoekt Kamerstukdossiers op dossiernummer en eventuele
+    toevoeging.
+
+    Kamerstukdossier.Nummer is in OData een numeriek veld.
+    Daarom wordt het dossiernummer zonder aanhalingstekens
+    in het filter opgenomen.
     """
 
+    try:
+        dossiernummer_int = int(dossiernummer)
+
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "Ongeldig dossiernummer: "
+            f"{dossiernummer}"
+        ) from exc
+
     filters = [
-        f"Nummer eq '{dossiernummer}'",
+        f"Nummer eq {dossiernummer_int}",
         "Verwijderd eq false",
     ]
 
@@ -193,9 +219,13 @@ def zoek_kamerstukdossiers(
         filters.append(
             "(Toevoeging eq null or Toevoeging eq '')"
         )
+
     else:
-        escaped_toevoeging = (
-            toevoeging.replace("'", "''")
+        escaped_toevoeging = str(
+            toevoeging
+        ).replace(
+            "'",
+            "''",
         )
 
         filters.append(
@@ -212,7 +242,6 @@ def zoek_kamerstukdossiers(
     )
 
     return data.get("value", [])
-
 
 # ============================================================
 # Zaken van dossier ophalen

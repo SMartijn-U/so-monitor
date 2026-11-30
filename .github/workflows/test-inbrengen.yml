@@ -26,3 +26,6 @@ jobs:
 
       - name: Extract Kamerstuk numbers
         run: python src/extract_kamerstuknummers.py
+
+      - name: Extract first pages
+        run: python src/extract_eerste_pagina.py

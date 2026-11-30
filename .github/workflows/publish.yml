@@ -65,3 +65,6 @@ jobs:
 
       - name: Build AI candidates
         run: python src/build_ai_candidates.py
+
+      - name: Prepare AI documents
+        run: python src/prepare_ai_documents.py

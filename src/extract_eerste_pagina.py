@@ -374,8 +374,15 @@ def extract_eerste_pagina_pdf(pdf_content):
 
 def maak_pagina_kamerstukresultaten(tekst):
     """
-    Gebruikt dezelfde gevalideerde extractor als stap 2a om
-    Kamerstuknummers uit pagina 1 te halen.
+    Gebruikt de gedeelde extractor om Kamerstuknummers uit
+    pagina 1 te halen.
+
+    Alle gevonden verwijzingen worden bewaard.
+
+    Verwijzingen uit een herkenbare voetnoot krijgen
+    automatisch_geagendeerd = false en worden dus later niet
+    zonder aanvullende bevestiging als geagendeerde zaak
+    gebruikt.
     """
 
     extracties = extract_kamerstuknummers(
@@ -393,14 +400,27 @@ def maak_pagina_kamerstukresultaten(tekst):
                 "gevonden_via": [
                     "eerste_pagina"
                 ],
-                "originele_teksten": [
-                    extractie["originele_tekst"]
+                "context": extractie[
+                    "context"
+                ],
+                "automatisch_geagendeerd": (
+                    extractie[
+                        "automatisch_geagendeerd"
+                    ]
+                ),
+                "originele_tekst": extractie[
+                    "originele_tekst"
+                ],
+                "regel": extractie[
+                    "regel"
+                ],
+                "patroon": extractie[
+                    "patroon"
                 ],
             }
         )
 
     return resultaten
-
 
 # ============================================================
 # Eén inbreng verwerken
@@ -646,7 +666,10 @@ def get_nummers_via_titel_onderwerp(inbreng):
 
 def get_nummers_eerste_pagina(inbreng):
     """
-    Geeft de op pagina 1 gevonden Kamerstuknummers.
+    Geeft alleen pagina-1-verwijzingen die automatisch als
+    geagendeerde zaak mogen worden gebruikt.
+
+    Voetnootverwijzingen blijven wel in de JSON bewaard.
     """
 
     eerste_pagina = inbreng.get(
@@ -660,8 +683,30 @@ def get_nummers_eerste_pagina(inbreng):
             "kamerstuknummers",
             [],
         )
+        if item.get(
+            "automatisch_geagendeerd",
+            False,
+        )
     ]
 
+def get_voetnootnummers_eerste_pagina(inbreng):
+    """
+    Geeft apart de op pagina 1 gevonden voetnootverwijzingen.
+    """
+
+    eerste_pagina = inbreng.get(
+        "eerste_pagina",
+        {},
+    )
+
+    return [
+        item["kamerstuknummer"]
+        for item in eerste_pagina.get(
+            "kamerstuknummers",
+            [],
+        )
+        if item.get("context") == "voetnoot"
+    ]
 
 def print_lijst(label, waarden):
     """
@@ -754,6 +799,13 @@ def print_diagnostiek(inbreng):
     print_lijst(
         "Via eerste pagina",
         get_nummers_eerste_pagina(
+            inbreng
+        ),
+    )
+
+    print_lijst(
+        "Via voetnoten",
+        get_voetnootnummers_eerste_pagina(
             inbreng
         ),
     )

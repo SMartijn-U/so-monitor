@@ -16,10 +16,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer \
+            fonts-crosextra-carlito \
+            fonts-crosextra-caladea
+          soffice --version
+
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+
+      - name: Compile Python files
+        run: python -m compileall -q src
 
       - name: Get inbrengen
         run: python src/get_inbrengen.py

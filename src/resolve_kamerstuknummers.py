@@ -261,6 +261,348 @@ def get_zaken_van_dossier(dossier_id):
 
     return data.get("value", [])
 
+def get_documenten_van_dossier(dossier_id):
+    """
+    Haalt alle documenten op die aan een Kamerstukdossier
+    zijn gekoppeld.
+
+    Het Kamerstuknummer is primair een documentnummer.
+    Daarom zoeken we eerst naar een Document met het juiste
+    Document.Volgnummer.
+    """
+
+    endpoint = (
+        f"Kamerstukdossier({dossier_id})/Document"
+    )
+
+    data = odata_get(endpoint)
+
+    return data.get("value", [])
+
+
+def get_zaken_van_document(document_id):
+    """
+    Haalt alle zaken op die aan een Document zijn gekoppeld.
+    """
+
+    endpoint = (
+        f"Document({document_id})/Zaak"
+    )
+
+    data = odata_get(endpoint)
+
+    return data.get("value", [])
+
+
+def normaliseer_document(document):
+    """
+    Maakt een compacte weergave van een Document dat bij het
+    gezochte Kamerstuknummer is gevonden.
+    """
+
+    return {
+        "document_id": document.get("Id"),
+        "documentnummer": document.get(
+            "DocumentNummer"
+        ),
+        "soort": document.get("Soort"),
+        "titel": document.get("Titel"),
+        "onderwerp": document.get("Onderwerp"),
+        "datum": document.get("Datum"),
+        "vergaderjaar": document.get(
+            "Vergaderjaar"
+        ),
+        "volgnummer": document.get(
+            "Volgnummer"
+        ),
+    }
+
+def resolve_via_document(
+    dossiers,
+    verwacht_volgnummer,
+):
+    """
+    Probeert een Kamerstuknummer te resolveren via:
+
+        Kamerstukdossier
+        -> Document.Volgnummer
+        -> Document
+        -> Zaak
+
+    Geeft alle gevonden documenten, gekoppelde zaken en
+    eventuele fouten terug.
+    """
+
+    gevonden_documenten = []
+    gevonden_zaken = []
+    fouten = []
+
+    for dossier in dossiers:
+        dossier_id = dossier.get("Id")
+
+        if not dossier_id:
+            continue
+
+        try:
+            documenten = get_documenten_van_dossier(
+                dossier_id
+            )
+
+        except requests.RequestException as exc:
+            fouten.append(
+                {
+                    "stap": (
+                        "documenten_van_dossier_ophalen"
+                    ),
+                    "kamerstukdossier_id": dossier_id,
+                    "fout": str(exc),
+                }
+            )
+
+            continue
+
+        for document in documenten:
+            if document.get(
+                "Verwijderd",
+                False,
+            ):
+                continue
+
+            document_volgnummer = document.get(
+                "Volgnummer"
+            )
+
+            # Sommige API-responses kunnen een getal als string
+            # leveren. Daarom vergelijken we via int.
+            try:
+                document_volgnummer_int = int(
+                    document_volgnummer
+                )
+
+            except (TypeError, ValueError):
+                continue
+
+            if (
+                document_volgnummer_int
+                != verwacht_volgnummer
+            ):
+                continue
+
+            document_info = normaliseer_document(
+                document
+            )
+
+            document_info[
+                "kamerstukdossier_id"
+            ] = dossier_id
+
+            document_info[
+                "dossiernummer"
+            ] = dossier.get("Nummer")
+
+            document_info[
+                "toevoeging"
+            ] = dossier.get("Toevoeging")
+
+            gevonden_documenten.append(
+                document_info
+            )
+
+            document_id = document.get("Id")
+
+            if not document_id:
+                continue
+
+            try:
+                zaken = get_zaken_van_document(
+                    document_id
+                )
+
+            except requests.RequestException as exc:
+                fouten.append(
+                    {
+                        "stap": (
+                            "zaken_van_document_ophalen"
+                        ),
+                        "document_id": document_id,
+                        "fout": str(exc),
+                    }
+                )
+
+                continue
+
+            for zaak in zaken:
+                if zaak.get(
+                    "Verwijderd",
+                    False,
+                ):
+                    continue
+
+                gevonden_zaken.append(
+                    {
+                        "zaak_id": zaak.get("Id"),
+                        "zaaknummer": zaak.get(
+                            "Nummer"
+                        ),
+                        "soort": zaak.get("Soort"),
+                        "titel": zaak.get("Titel"),
+                        "onderwerp": zaak.get(
+                            "Onderwerp"
+                        ),
+                        "vergaderjaar": zaak.get(
+                            "Vergaderjaar"
+                        ),
+                        "volgnummer": zaak.get(
+                            "Volgnummer"
+                        ),
+                        "kamerstukdossier_id": (
+                            dossier_id
+                        ),
+                        "dossiernummer": dossier.get(
+                            "Nummer"
+                        ),
+                        "toevoeging": dossier.get(
+                            "Toevoeging"
+                        ),
+                        "document_id": document_id,
+                        "documentnummer": document.get(
+                            "DocumentNummer"
+                        ),
+                        "documentsoort": document.get(
+                            "Soort"
+                        ),
+                        "documentonderwerp": (
+                            document.get("Onderwerp")
+                        ),
+                        "resolutiebron": (
+                            "odata_document_en_zaakrelatie"
+                        ),
+                    }
+                )
+
+    # Dubbele documenten verwijderen.
+    unieke_documenten = {}
+
+    for document in gevonden_documenten:
+        document_id = document.get(
+            "document_id"
+        )
+
+        if document_id:
+            unieke_documenten[
+                document_id
+            ] = document
+
+    # Dubbele zaken verwijderen.
+    unieke_zaken = {}
+
+    for zaak in gevonden_zaken:
+        zaak_id = zaak.get("zaak_id")
+
+        if zaak_id:
+            unieke_zaken[
+                zaak_id
+            ] = zaak
+
+    return {
+        "documenten": list(
+            unieke_documenten.values()
+        ),
+        "zaken": list(
+            unieke_zaken.values()
+        ),
+        "fouten": fouten,
+    }
+
+def resolve_via_zaak_volgnummer(
+    dossiers,
+    verwacht_volgnummer,
+):
+    """
+    Fallbackroute:
+
+        Kamerstukdossier
+        -> Zaak.Volgnummer
+
+    Deze route wordt alleen gebruikt wanneer de documentroute
+    geen gekoppelde zaak heeft opgeleverd.
+    """
+
+    matches = []
+    fouten = []
+
+    for dossier in dossiers:
+        dossier_id = dossier.get("Id")
+
+        if not dossier_id:
+            continue
+
+        try:
+            zaken = get_zaken_van_dossier(
+                dossier_id
+            )
+
+        except requests.RequestException as exc:
+            fouten.append(
+                {
+                    "stap": (
+                        "zaken_van_dossier_ophalen"
+                    ),
+                    "kamerstukdossier_id": dossier_id,
+                    "fout": str(exc),
+                }
+            )
+
+            continue
+
+        for zaak in zaken:
+            if zaak.get(
+                "Verwijderd",
+                False,
+            ):
+                continue
+
+            zaak_volgnummer = zaak.get(
+                "Volgnummer"
+            )
+
+            try:
+                zaak_volgnummer_int = int(
+                    zaak_volgnummer
+                )
+
+            except (TypeError, ValueError):
+                continue
+
+            if (
+                zaak_volgnummer_int
+                != verwacht_volgnummer
+            ):
+                continue
+
+            matches.append(
+                normaliseer_zaak(
+                    zaak=zaak,
+                    dossier=dossier,
+                )
+            )
+
+    unieke_matches = {}
+
+    for match in matches:
+        zaak_id = match.get("zaak_id")
+
+        if zaak_id:
+            unieke_matches[
+                zaak_id
+            ] = match
+
+    return {
+        "zaken": list(
+            unieke_matches.values()
+        ),
+        "fouten": fouten,
+    }
 
 # ============================================================
 # Zaak normaliseren
@@ -308,11 +650,20 @@ def resolve_kamerstuknummer(
     kamerstuknummer,
 ):
     """
-    Probeert één Kamerstuknummer naar een Zaak te resolveren.
+    Resolveert één Kamerstuknummer.
+
+    Volgorde:
+
+    1. bestaande bovenliggende zaak;
+    2. Kamerstukdossier -> Document.Volgnummer
+       -> Document -> Zaak;
+    3. fallback via Kamerstukdossier
+       -> Zaak.Volgnummer.
 
     Mogelijke statussen:
 
         resolved
+        document_found_no_case
         not_found
         multiple_matches
         invalid_number
@@ -320,7 +671,7 @@ def resolve_kamerstuknummer(
     """
 
     # --------------------------------------------------------
-    # 1. Hebben we deze zaak al?
+    # 1. Bestaande bovenliggende zaak hergebruiken
     # --------------------------------------------------------
 
     bestaande_matches = zoek_bestaande_zaakmatch(
@@ -332,6 +683,10 @@ def resolve_kamerstuknummer(
         return {
             "kamerstuknummer": kamerstuknummer,
             "status": "resolved",
+            "resolutiepad": (
+                "bestaande_bovenliggende_zaak"
+            ),
+            "documenten": [],
             "matches": bestaande_matches,
         }
 
@@ -339,11 +694,15 @@ def resolve_kamerstuknummer(
         return {
             "kamerstuknummer": kamerstuknummer,
             "status": "multiple_matches",
+            "resolutiepad": (
+                "bestaande_bovenliggende_zaak"
+            ),
+            "documenten": [],
             "matches": bestaande_matches,
         }
 
     # --------------------------------------------------------
-    # 2. Nummer ontleden
+    # 2. Kamerstuknummer ontleden
     # --------------------------------------------------------
 
     try:
@@ -355,6 +714,8 @@ def resolve_kamerstuknummer(
         return {
             "kamerstuknummer": kamerstuknummer,
             "status": "invalid_number",
+            "resolutiepad": None,
+            "documenten": [],
             "matches": [],
             "fout": str(exc),
         }
@@ -369,10 +730,17 @@ def resolve_kamerstuknummer(
             toevoeging=parsed["toevoeging"],
         )
 
-    except requests.RequestException as exc:
+    except (
+        requests.RequestException,
+        ValueError,
+    ) as exc:
         return {
             "kamerstuknummer": kamerstuknummer,
             "status": "api_error",
+            "resolutiepad": (
+                "kamerstukdossier_zoeken"
+            ),
+            "documenten": [],
             "matches": [],
             "fout": str(exc),
         }
@@ -381,98 +749,162 @@ def resolve_kamerstuknummer(
         return {
             "kamerstuknummer": kamerstuknummer,
             "status": "not_found",
+            "resolutiepad": (
+                "kamerstukdossier_zoeken"
+            ),
+            "documenten": [],
             "matches": [],
-            "reden": "kamerstukdossier_niet_gevonden",
+            "reden": (
+                "kamerstukdossier_niet_gevonden"
+            ),
         }
 
     # --------------------------------------------------------
-    # 4. Per gevonden dossier zaken ophalen
+    # 4. Eerst via Document.Volgnummer
     # --------------------------------------------------------
 
-    matches = []
-
-    for dossier in dossiers:
-        dossier_id = dossier.get("Id")
-
-        if not dossier_id:
-            continue
-
-        try:
-            zaken = get_zaken_van_dossier(
-                dossier_id
-            )
-
-        except requests.RequestException as exc:
-            return {
-                "kamerstuknummer": kamerstuknummer,
-                "status": "api_error",
-                "matches": matches,
-                "fout": str(exc),
-            }
-
-        for zaak in zaken:
-            if zaak.get(
-                "Verwijderd",
-                False,
-            ):
-                continue
-
-            if zaak.get("Volgnummer") != (
-                parsed["volgnummer"]
-            ):
-                continue
-
-            matches.append(
-                normaliseer_zaak(
-                    zaak=zaak,
-                    dossier=dossier,
-                )
-            )
-
-    # --------------------------------------------------------
-    # 5. Dubbele Zaak.Id's verwijderen
-    # --------------------------------------------------------
-
-    unieke_matches = {}
-
-    for match in matches:
-        zaak_id = match.get("zaak_id")
-
-        if zaak_id:
-            unieke_matches[
-                zaak_id
-            ] = match
-
-    matches = list(
-        unieke_matches.values()
+    documentresolutie = resolve_via_document(
+        dossiers=dossiers,
+        verwacht_volgnummer=(
+            parsed["volgnummer"]
+        ),
     )
 
+    document_matches = documentresolutie[
+        "zaken"
+    ]
+
+    documenten = documentresolutie[
+        "documenten"
+    ]
+
+    if len(document_matches) == 1:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "resolved",
+            "resolutiepad": (
+                "kamerstukdossier_document_zaak"
+            ),
+            "documenten": documenten,
+            "matches": document_matches,
+            "fouten": documentresolutie[
+                "fouten"
+            ],
+        }
+
+    if len(document_matches) > 1:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "multiple_matches",
+            "resolutiepad": (
+                "kamerstukdossier_document_zaak"
+            ),
+            "documenten": documenten,
+            "matches": document_matches,
+            "fouten": documentresolutie[
+                "fouten"
+            ],
+        }
+
     # --------------------------------------------------------
-    # 6. Status bepalen
+    # 5. Fallback via Zaak.Volgnummer
     # --------------------------------------------------------
 
-    if len(matches) == 1:
-        status = "resolved"
-
-    elif len(matches) == 0:
-        status = "not_found"
-
-    else:
-        status = "multiple_matches"
-
-    resultaat = {
-        "kamerstuknummer": kamerstuknummer,
-        "status": status,
-        "matches": matches,
-    }
-
-    if status == "not_found":
-        resultaat["reden"] = (
-            "geen_zaak_met_dit_volgnummer"
+    zaakresolutie = (
+        resolve_via_zaak_volgnummer(
+            dossiers=dossiers,
+            verwacht_volgnummer=(
+                parsed["volgnummer"]
+            ),
         )
+    )
 
-    return resultaat
+    zaak_matches = zaakresolutie[
+        "zaken"
+    ]
 
+    alle_fouten = (
+        documentresolutie["fouten"]
+        + zaakresolutie["fouten"]
+    )
+
+    if len(zaak_matches) == 1:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "resolved",
+            "resolutiepad": (
+                "fallback_zaak_volgnummer"
+            ),
+            "documenten": documenten,
+            "matches": zaak_matches,
+            "fouten": alle_fouten,
+        }
+
+    if len(zaak_matches) > 1:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "multiple_matches",
+            "resolutiepad": (
+                "fallback_zaak_volgnummer"
+            ),
+            "documenten": documenten,
+            "matches": zaak_matches,
+            "fouten": alle_fouten,
+        }
+
+    # --------------------------------------------------------
+    # 6. Document gevonden maar geen Zaakrelatie
+    # --------------------------------------------------------
+
+    if documenten:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "document_found_no_case",
+            "resolutiepad": (
+                "kamerstukdossier_document_zaak"
+            ),
+            "documenten": documenten,
+            "matches": [],
+            "fouten": alle_fouten,
+            "reden": (
+                "document_gevonden_maar_"
+                "geen_gekoppelde_zaak"
+            ),
+        }
+
+    # --------------------------------------------------------
+    # 7. Helemaal niet gevonden
+    # --------------------------------------------------------
+
+    if alle_fouten:
+        return {
+            "kamerstuknummer": kamerstuknummer,
+            "status": "api_error",
+            "resolutiepad": (
+                "document_en_zaak_fallback"
+            ),
+            "documenten": [],
+            "matches": [],
+            "fouten": alle_fouten,
+            "fout": (
+                "Een of meer OData-stappen zijn "
+                "mislukt."
+            ),
+        }
+
+    return {
+        "kamerstuknummer": kamerstuknummer,
+        "status": "not_found",
+        "resolutiepad": (
+            "document_en_zaak_fallback"
+        ),
+        "documenten": [],
+        "matches": [],
+        "reden": (
+            "geen_document_of_zaak_met_"
+            "dit_volgnummer"
+        ),
+    }
 
 # ============================================================
 # Eén inbreng resolveren
@@ -573,6 +1005,11 @@ def print_diagnostiek(inbreng):
             f"{resolutie.get('status')}"
         )
 
+        print(
+            f"Route       : "
+            f"{resolutie.get('resolutiepad')}"
+        )
+
         if resolutie.get("reden"):
             print(
                 f"Reden       : "
@@ -585,6 +1022,30 @@ def print_diagnostiek(inbreng):
                 f"{resolutie.get('fout')}"
             )
 
+        for document in resolutie.get(
+            "documenten",
+            [],
+        ):
+            print(
+                f"  Document-ID : "
+                f"{document.get('document_id')}"
+            )
+
+            print(
+                f"  Documentnr. : "
+                f"{document.get('documentnummer')}"
+            )
+
+            print(
+                f"  Doc.soort   : "
+                f"{document.get('soort')}"
+            )
+
+            print(
+                f"  Doc.onderw. : "
+                f"{document.get('onderwerp')}"
+            )
+        
         for match in resolutie.get(
             "matches",
             [],

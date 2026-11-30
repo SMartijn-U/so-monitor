@@ -72,6 +72,15 @@ STOPWOORDEN = {
     "overleg",
     "inbreng",
     "kamerstuk",
+
+    # generieke parlementaire formuleringen
+    "geannoteerde",
+    "agenda",
+    "raad",
+    "formele",
+    "informele",
+    "o.a.",
+    "d.d.",
 }
 
 
@@ -86,6 +95,21 @@ def normaliseer_tekst(tekst):
 
     tekst = tekst.lower()
 
+    # Datums zijn nuttig als tijdsfilter, maar slecht als
+    # inhoudelijke overeenkomstscore. Veel verschillende
+    # overleggen vinden immers rond dezelfde data plaats.
+    tekst = re.sub(
+        r"\b20\d{2}\b",
+        " ",
+        tekst,
+    )
+
+    tekst = re.sub(
+        r"\b\d{1,2}\b",
+        " ",
+        tekst,
+    )
+    
     tekst = re.sub(
         r"\bkamerstuk\b",
         " ",

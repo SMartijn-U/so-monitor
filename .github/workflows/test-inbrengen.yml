@@ -1,0 +1,36 @@
+name: Test inbrengen schriftelijke overleggen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-inbrengen:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run get_inbrengen
+        run: |
+          python src/get_inbrengen.py
+
+      - name: Show generated JSON
+        run: |
+          cat data/inbrengen.json
+
+      - name: Upload diagnostic output
+        uses: actions/upload-artifact@v4
+        with:
+          name: inbrengen-diagnostic
+          path: data/inbrengen.json

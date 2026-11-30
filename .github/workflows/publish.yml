@@ -56,3 +56,6 @@ jobs:
 
       - name: Process verslagen
         run: python src/process_verslagen.py
+
+      - name: Resolve verslagen
+        run: python src/resolve_verslagen.py

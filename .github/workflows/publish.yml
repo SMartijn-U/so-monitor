@@ -44,3 +44,6 @@ jobs:
 
       - name: Combine Kamerstuk candidates
         run: python src/combine_kamerstuknummers.py
+
+      - name: Resolve Kamerstuk numbers
+        run: python src/resolve_kamerstuknummers.py

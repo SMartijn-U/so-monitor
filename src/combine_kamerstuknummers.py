@@ -74,6 +74,103 @@ def voeg_kandidaat_toe(
 # Eén inbreng combineren
 # ============================================================
 
+def is_onvolledige_deelmatch(
+    kort_nummer,
+    lang_nummer,
+):
+    """
+    Controleert of een kort Kamerstuknummer een onvolledige
+    deelmatch is van een langer, volledig Kamerstuknummer.
+
+    Voorbeeld:
+        21501-04
+        21501-04-308
+
+    In dat geval is 21501-04 geen afzonderlijke kandidaat.
+    """
+
+    if not kort_nummer or not lang_nummer:
+        return False
+
+    korte_delen = kort_nummer.split("-")
+    lange_delen = lang_nummer.split("-")
+
+    if len(korte_delen) >= len(lange_delen):
+        return False
+
+    return lange_delen[:len(korte_delen)] == korte_delen
+
+
+def verwijder_onvolledige_deelmatches(kandidaten):
+    """
+    Verwijdert een korte kandidaat wanneer:
+
+    1. een langere kandidaat met dezelfde begindelen bestaat;
+    2. de korte kandidaat uitsluitend via de eerste pagina
+       is gevonden;
+    3. de langere kandidaat eveneens via de eerste pagina
+       is gevonden.
+
+    Hiermee wordt bijvoorbeeld 21501-04 verwijderd wanneer
+    21501-04-308 uit dezelfde pagina is gevonden.
+
+    Kandidaten uit de gestructureerde zaakroute of uit
+    Onderwerp/Titel worden nooit op deze manier verwijderd.
+    """
+
+    te_verwijderen = set()
+
+    nummers = list(kandidaten.keys())
+
+    for kort_nummer in nummers:
+        korte_kandidaat = kandidaten[
+            kort_nummer
+        ]
+
+        korte_routes = set(
+            korte_kandidaat.get(
+                "gevonden_via",
+                [],
+            )
+        )
+
+        # Alleen een zuivere pagina-1-deelmatch verwijderen.
+        if korte_routes != {"eerste_pagina"}:
+            continue
+
+        for lang_nummer in nummers:
+            if kort_nummer == lang_nummer:
+                continue
+
+            lange_kandidaat = kandidaten[
+                lang_nummer
+            ]
+
+            lange_routes = set(
+                lange_kandidaat.get(
+                    "gevonden_via",
+                    [],
+                )
+            )
+
+            if "eerste_pagina" not in lange_routes:
+                continue
+
+            if is_onvolledige_deelmatch(
+                kort_nummer=kort_nummer,
+                lang_nummer=lang_nummer,
+            ):
+                te_verwijderen.add(
+                    kort_nummer
+                )
+
+                break
+
+    for nummer in te_verwijderen:
+        del kandidaten[nummer]
+
+    return kandidaten
+
 def combineer_inbreng(inbreng):
     """
     Combineert de drie inhoudelijke routes en houdt voetnoten
@@ -183,6 +280,14 @@ def combineer_inbreng(inbreng):
                 "originele_tekst"
             ),
         )
+
+    # --------------------------------------------------------
+    # Onvolledige deelmatches verwijderen
+    # --------------------------------------------------------
+
+    kandidaten = verwijder_onvolledige_deelmatches(
+        kandidaten
+    )
 
     # --------------------------------------------------------
     # Dubbelen binnen metadata verwijderen

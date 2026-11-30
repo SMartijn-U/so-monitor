@@ -1,8 +1,8 @@
 import json
 import re
-from datetime import datetime, timedelta
-from pathlib import Path
+from datetime import datetime
 from difflib import SequenceMatcher
+from pathlib import Path
 
 
 # ============================================================
@@ -21,15 +21,13 @@ OUTPUT_PATH = Path(
     "data/ai_candidates.json"
 )
 
-# Alleen verslagen binnen deze periode na de inbreng.
-MAX_DAGEN_NA_INBRENG = 60
+# Alleen de hoogst scorende kandidaat wordt geselecteerd.
+TOP_N = 1
 
-# Hoogstens dit aantal kandidaat-verslagen per inbreng.
-TOP_N = 3
-
-# Zeer lage ondergrens. De score wordt alleen gebruikt voor
-# kandidaatselectie, niet om te beslissen dat iets beantwoord is.
-MIN_SCORE = 0.10
+# Deze score is uitsluitend een voorselectiedrempel.
+# De score bepaalt niet of een schriftelijk overleg
+# daadwerkelijk is beantwoord.
+MIN_SCORE = 0.50
 
 
 # ============================================================
@@ -37,22 +35,36 @@ MIN_SCORE = 0.10
 # ============================================================
 
 def parse_datum(waarde):
+    """
+    Zet een ISO-datum om naar een datetime.
+
+    Voorbeeld:
+        2026-11-25T00:00:00+01:00
+    """
+
     if not waarde:
         return None
 
-    return datetime.fromisoformat(
-        str(waarde).replace(
-            "Z",
-            "+00:00",
+    try:
+        return datetime.fromisoformat(
+            str(waarde).replace(
+                "Z",
+                "+00:00",
+            )
         )
-    )
+
+    except ValueError as exc:
+        raise ValueError(
+            f"Ongeldige datumwaarde: {waarde}"
+        ) from exc
 
 
 # ============================================================
-# Tekst normaliseren
+# Tekstnormalisatie
 # ============================================================
 
 STOPWOORDEN = {
+    # Algemene Nederlandse stopwoorden
     "de",
     "het",
     "een",
@@ -65,6 +77,16 @@ STOPWOORDEN = {
     "of",
     "aan",
     "met",
+    "naar",
+    "bij",
+    "uit",
+    "door",
+    "om",
+    "als",
+    "tot",
+    "te",
+
+    # Generieke parlementaire formuleringen
     "inzake",
     "betreffende",
     "verslag",
@@ -72,56 +94,114 @@ STOPWOORDEN = {
     "overleg",
     "inbreng",
     "kamerstuk",
-
-    # generieke parlementaire formuleringen
     "geannoteerde",
     "agenda",
     "raad",
     "formele",
     "informele",
-    "o.a.",
-    "d.d.",
+    "brief",
+    "reactie",
+
+    # Maanden leveren bij veel nabijgelegen overleggen
+    # weinig inhoudelijk onderscheid op.
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december",
 }
 
 
 def normaliseer_tekst(tekst):
     """
-    Maakt Onderwerp/Titel geschikt voor een eenvoudige
-    tekstuele voorselectie.
+    Normaliseert Titel of Onderwerp voor kandidaatselectie.
+
+    Kamerstuknummers, jaartallen, losse datumgetallen en
+    generieke parlementaire termen worden verwijderd.
+
+    De datum zelf wordt afzonderlijk als hard filter gebruikt
+    en hoeft daarom niet ook nog de inhoudelijke score te
+    beïnvloeden.
     """
 
     if not tekst:
         return ""
 
-    tekst = tekst.lower()
+    tekst = str(tekst).lower()
 
-    # Datums zijn nuttig als tijdsfilter, maar slecht als
-    # inhoudelijke overeenkomstscore. Veel verschillende
-    # overleggen vinden immers rond dezelfde data plaats.
+    # Verschillende vormen van "o.a." verwijderen.
+    tekst = re.sub(
+        r"\bo\s*\.\s*a\s*\.\s*",
+        " ",
+        tekst,
+    )
+
+    # Verschillende vormen van "d.d." verwijderen.
+    tekst = re.sub(
+        r"\bd\s*\.\s*d\s*\.\s*",
+        " ",
+        tekst,
+    )
+
+    # Jaartallen verwijderen.
     tekst = re.sub(
         r"\b20\d{2}\b",
         " ",
         tekst,
     )
 
+    # Expliciete Kamerstukverwijzingen verwijderen.
+    #
+    # Voorbeelden:
+    #   Kamerstuk 32011-140
+    #   Kamerstuk 21501-04-308
+    #   Kamerstuk 29398, nr. 1255
+    tekst = re.sub(
+        r"""
+        \bkamerstuk
+        \s+
+        \d{2}\s?\d{3}
+        (?:
+            \s*-\s*
+            [a-z0-9]+
+        ){0,2}
+        (?:
+            \s*,?\s*
+            nr\.?
+            \s*
+            \d+
+        )?
+        """,
+        " ",
+        tekst,
+        flags=re.IGNORECASE | re.VERBOSE,
+    )
+
+    # Losse genormaliseerde Kamerstuknummers verwijderen.
+    tekst = re.sub(
+        r"\b\d{4,6}(?:-[a-z0-9]+){1,2}\b",
+        " ",
+        tekst,
+    )
+
+    # Losse daggetallen verwijderen.
+    #
+    # Getallen van drie of meer cijfers blijven staan omdat
+    # die soms inhoudelijk onderdeel zijn van een naam.
     tekst = re.sub(
         r"\b\d{1,2}\b",
         " ",
         tekst,
     )
-    
-    tekst = re.sub(
-        r"\bkamerstuk\b",
-        " ",
-        tekst,
-    )
 
-    tekst = re.sub(
-        r"\b\d{4,6}(?:-[a-z0-9]+){0,2}\b",
-        " ",
-        tekst,
-    )
-
+    # Overige leestekens vervangen door spaties.
     tekst = re.sub(
         r"[^a-zà-ÿ0-9]+",
         " ",
@@ -137,13 +217,17 @@ def normaliseer_tekst(tekst):
         )
     ]
 
-    return " ".join(woorden)
+    return " ".join(
+        woorden
+    )
 
 
 def maak_vergelijkingstekst(item):
     """
-    Combineert Onderwerp en Titel zonder dezelfde tekst
-    onnodig dubbel op te nemen.
+    Combineert Onderwerp en Titel.
+
+    Dezelfde genormaliseerde tekst wordt niet dubbel
+    toegevoegd.
     """
 
     teksten = []
@@ -152,7 +236,9 @@ def maak_vergelijkingstekst(item):
         "onderwerp",
         "titel",
     ):
-        tekst = item.get(veld)
+        tekst = item.get(
+            veld
+        )
 
         genormaliseerd = normaliseer_tekst(
             tekst
@@ -166,14 +252,20 @@ def maak_vergelijkingstekst(item):
                 genormaliseerd
             )
 
-    return " ".join(teksten)
+    return " ".join(
+        teksten
+    )
 
 
 # ============================================================
-# Woordoverlap
+# Overeenkomstscores
 # ============================================================
 
 def token_set(tekst):
+    """
+    Geeft de unieke woorden in een tekst terug.
+    """
+
     return set(
         tekst.split()
     )
@@ -184,24 +276,35 @@ def jaccard_score(
     tekst_b,
 ):
     """
-    Jaccard-overlap van unieke woorden.
+    Meet de verhouding tussen gemeenschappelijke en alle
+    unieke woorden.
     """
 
-    a = token_set(
+    woorden_a = token_set(
         tekst_a
     )
 
-    b = token_set(
+    woorden_b = token_set(
         tekst_b
     )
 
-    if not a or not b:
+    if not woorden_a or not woorden_b:
         return 0.0
 
-    doorsnede = a & b
-    unie = a | b
+    doorsnede = (
+        woorden_a
+        & woorden_b
+    )
 
-    return len(doorsnede) / len(unie)
+    unie = (
+        woorden_a
+        | woorden_b
+    )
+
+    return (
+        len(doorsnede)
+        / len(unie)
+    )
 
 
 def containment_score(
@@ -209,29 +312,37 @@ def containment_score(
     tekst_b,
 ):
     """
-    Meet welk deel van de kortste tekst terugkomt in de andere.
+    Meet welk deel van de kortste tekst ook in de andere
+    tekst voorkomt.
 
-    Dit helpt wanneer een verslagonderwerp vrijwel dezelfde
-    kerntekst bevat, maar langer of korter is.
+    Dit helpt wanneer een verslagonderwerp iets korter is dan
+    het onderwerp van de inbreng, maar dezelfde inhoudelijke
+    kern bevat.
     """
 
-    a = token_set(
+    woorden_a = token_set(
         tekst_a
     )
 
-    b = token_set(
+    woorden_b = token_set(
         tekst_b
     )
 
-    if not a or not b:
+    if not woorden_a or not woorden_b:
         return 0.0
 
-    kleinste = min(
-        len(a),
-        len(b),
+    kleinste_aantal = min(
+        len(woorden_a),
+        len(woorden_b),
     )
 
-    return len(a & b) / kleinste
+    return (
+        len(
+            woorden_a
+            & woorden_b
+        )
+        / kleinste_aantal
+    )
 
 
 def sequence_score(
@@ -239,7 +350,8 @@ def sequence_score(
     tekst_b,
 ):
     """
-    Globale tekenreeks-overeenkomst.
+    Meet de globale volgorde-overeenkomst tussen twee
+    genormaliseerde tekenreeksen.
     """
 
     if not tekst_a or not tekst_b:
@@ -252,19 +364,16 @@ def sequence_score(
     ).ratio()
 
 
-# ============================================================
-# Totale kandidaat-score
-# ============================================================
-
 def bereken_score(
     inbreng,
     verslag,
 ):
     """
-    Voorselectiescore.
+    Berekent een voorselectiescore.
 
-    Dit is GEEN inhoudelijk oordeel of het schriftelijk overleg
-    is beantwoord.
+    De score is uitsluitend bedoeld om het meest plausibele
+    verslag te selecteren. Dit is geen oordeel over de vraag
+    of de antwoorden inhoudelijk volledig zijn.
 
     Gewichten:
         45% containment
@@ -272,23 +381,19 @@ def bereken_score(
         20% SequenceMatcher
     """
 
-    tekst_inbreng = (
-        maak_vergelijkingstekst(
-            {
-                "onderwerp": inbreng.get(
-                    "inbreng_onderwerp"
-                ),
-                "titel": inbreng.get(
-                    "inbreng_titel"
-                ),
-            }
-        )
+    tekst_inbreng = maak_vergelijkingstekst(
+        {
+            "onderwerp": inbreng.get(
+                "inbreng_onderwerp"
+            ),
+            "titel": inbreng.get(
+                "inbreng_titel"
+            ),
+        }
     )
 
-    tekst_verslag = (
-        maak_vergelijkingstekst(
-            verslag
-        )
+    tekst_verslag = maak_vergelijkingstekst(
+        verslag
     )
 
     containment = containment_score(
@@ -342,10 +447,19 @@ def bereken_score(
 # Datumfilter
 # ============================================================
 
-def verslag_binnen_venster(
+def verslag_is_niet_eerder(
     inbreng,
     verslag,
 ):
+    """
+    Een verslag kan kandidaat zijn wanneer het op of na de
+    inbrengdatum is gepubliceerd.
+
+    Er geldt bewust geen bovengrens meer. Ook een verslag dat
+    pas na zes maanden of langer verschijnt, moet een nog
+    openstaande inbreng alsnog kunnen afsluiten.
+    """
+
     inbreng_datum = parse_datum(
         inbreng.get(
             "inbreng_datum"
@@ -364,18 +478,9 @@ def verslag_binnen_venster(
     ):
         return False
 
-    vroegste = inbreng_datum
-
-    laatste = (
-        inbreng_datum
-        + timedelta(
-            days=MAX_DAGEN_NA_INBRENG
-        )
-    )
-
     return (
-        verslag_datum >= vroegste
-        and verslag_datum <= laatste
+        verslag_datum.date()
+        >= inbreng_datum.date()
     )
 
 
@@ -387,6 +492,11 @@ def maak_kandidaat(
     verslag,
     scores,
 ):
+    """
+    Maakt een compact kandidaatverslag voor de volgende
+    verwerkingsfase.
+    """
+
     return {
         "verslag_document_id": verslag.get(
             "document_id"
@@ -403,35 +513,37 @@ def maak_kandidaat(
         "verslag_onderwerp": verslag.get(
             "onderwerp"
         ),
-
-        # Dit hebben we straks nodig voor inhoudelijke AI-
-        # matching, ook als er geen zaken zijn gevonden.
         "eerste_pagina_tekst": verslag.get(
             "eerste_pagina",
             {},
         ).get(
             "tekst"
         ),
-
         "geagendeerde_zaken": verslag.get(
             "geagendeerde_zaken",
             [],
         ),
-
-        "kandidaatscore": scores[
+        "kandidaatscore": scores.get(
             "score"
-        ],
-
+        ),
         "score_details": {
-            "containment": scores[
+            "containment": scores.get(
                 "containment"
-            ],
-            "jaccard": scores[
+            ),
+            "jaccard": scores.get(
                 "jaccard"
-            ],
-            "sequence": scores[
+            ),
+            "sequence": scores.get(
                 "sequence"
-            ],
+            ),
+        },
+        "genormaliseerde_tekst": {
+            "inbreng": scores.get(
+                "tekst_inbreng"
+            ),
+            "verslag": scores.get(
+                "tekst_verslag"
+            ),
         },
     }
 
@@ -444,10 +556,17 @@ def build_candidates_for_inbreng(
     inbreng,
     verslagen,
 ):
+    """
+    Selecteert maximaal TOP_N kandidaatverslagen.
+
+    Alleen verslagen op of na de inbrengdatum worden bekeken.
+    Er geldt geen maximale tijd tussen inbreng en verslag.
+    """
+
     kandidaten = []
 
     for verslag in verslagen:
-        if not verslag_binnen_venster(
+        if not verslag_is_niet_eerder(
             inbreng=inbreng,
             verslag=verslag,
         ):
@@ -458,9 +577,10 @@ def build_candidates_for_inbreng(
             verslag=verslag,
         )
 
-        if scores[
-            "score"
-        ] < MIN_SCORE:
+        if (
+            scores["score"]
+            < MIN_SCORE
+        ):
             continue
 
         kandidaten.append(
@@ -487,11 +607,13 @@ def build_candidates_for_inbreng(
         )
     )
 
-    return kandidaten[:TOP_N]
+    return kandidaten[
+        :TOP_N
+    ]
 
 
 # ============================================================
-# Outputrecord
+# Outputrecord per inbreng
 # ============================================================
 
 def build_record(
@@ -504,6 +626,16 @@ def build_record(
             verslagen=verslagen,
         )
     )
+
+    if kandidaten:
+        voorselectiestatus = (
+            "kandidaat_gevonden"
+        )
+
+    else:
+        voorselectiestatus = (
+            "geen_voldoende_kandidaat"
+        )
 
     return {
         "inbreng_document_id": (
@@ -539,10 +671,18 @@ def build_record(
             )
         ),
         "voorselectiestatus": (
-            "kandidaten_gevonden"
-            if kandidaten
-            else "geen_kandidaten"
+            voorselectiestatus
         ),
+        "selectievoorwaarden": {
+            "minimumscore": MIN_SCORE,
+            "maximum_kandidaten": TOP_N,
+            "vroegste_verslagdatum": (
+                inbreng.get(
+                    "inbreng_datum"
+                )
+            ),
+            "maximum_verslagdatum": None,
+        },
         "aantal_kandidaten": len(
             kandidaten
         ),
@@ -555,6 +695,10 @@ def build_record(
 # ============================================================
 
 def print_diagnostiek(record):
+    """
+    Print de voorselectie per inbreng.
+    """
+
     print()
     print("=" * 80)
 
@@ -590,6 +734,11 @@ def print_diagnostiek(record):
             )
         )
 
+    else:
+        print(
+            "Voortouw   : NIET GEVONDEN"
+        )
+
     print(
         f"Status     : "
         f"{record.get('voorselectiestatus')}"
@@ -608,7 +757,6 @@ def print_diagnostiek(record):
         start=1,
     ):
         print()
-
         print(
             f"  Kandidaat {nummer}"
         )
@@ -632,6 +780,95 @@ def print_diagnostiek(record):
             f"    Onderwerp   : "
             f"{kandidaat.get('verslag_onderwerp')}"
         )
+
+        score_details = kandidaat.get(
+            "score_details",
+            {},
+        )
+
+        print(
+            "    Details     : "
+            f"containment="
+            f"{score_details.get('containment')}, "
+            f"jaccard="
+            f"{score_details.get('jaccard')}, "
+            f"sequence="
+            f"{score_details.get('sequence')}"
+        )
+
+
+# ============================================================
+# Samenvatting
+# ============================================================
+
+def maak_samenvatting(resultaten):
+    """
+    Maakt een samenvatting van de kandidaatselectie.
+    """
+
+    met_kandidaten = sum(
+        1
+        for item in resultaten
+        if item.get(
+            "kandidaten"
+        )
+    )
+
+    zonder_kandidaten = (
+        len(resultaten)
+        - met_kandidaten
+    )
+
+    totaal_kandidaten = sum(
+        len(
+            item.get(
+                "kandidaten",
+                [],
+            )
+        )
+        for item in resultaten
+    )
+
+    scores = [
+        kandidaat.get(
+            "kandidaatscore"
+        )
+        for item in resultaten
+        for kandidaat in item.get(
+            "kandidaten",
+            [],
+        )
+        if kandidaat.get(
+            "kandidaatscore"
+        ) is not None
+    ]
+
+    return {
+        "inbrengen_voor_ai": len(
+            resultaten
+        ),
+        "met_kandidaten": (
+            met_kandidaten
+        ),
+        "zonder_kandidaten": (
+            zonder_kandidaten
+        ),
+        "totaal_kandidaten": (
+            totaal_kandidaten
+        ),
+        "max_per_inbreng": TOP_N,
+        "minimumscore": MIN_SCORE,
+        "laagste_geselecteerde_score": (
+            min(scores)
+            if scores
+            else None
+        ),
+        "hoogste_geselecteerde_score": (
+            max(scores)
+            if scores
+            else None
+        ),
+    }
 
 
 # ============================================================
@@ -682,6 +919,20 @@ def main():
         f"{len(openstaande)}"
     )
 
+    print(
+        f"Minimumscore: {MIN_SCORE}"
+    )
+
+    print(
+        f"Maximaal aantal kandidaten per inbreng: "
+        f"{TOP_N}"
+    )
+
+    print(
+        "Tijdvenster: ieder verslag op of na de "
+        "inbrengdatum"
+    )
+
     resultaten = []
 
     for index, inbreng in enumerate(
@@ -691,7 +942,7 @@ def main():
         print()
         print(
             f"[{index}/{len(openstaande)}] "
-            "AI-kandidaten bouwen..."
+            "AI-kandidaat bouwen..."
         )
 
         record = build_record(
@@ -723,27 +974,8 @@ def main():
             indent=2,
         )
 
-    met_kandidaten = sum(
-        1
-        for item in resultaten
-        if item.get(
-            "kandidaten"
-        )
-    )
-
-    zonder_kandidaten = (
-        len(resultaten)
-        - met_kandidaten
-    )
-
-    totaal_kandidaten = sum(
-        len(
-            item.get(
-                "kandidaten",
-                [],
-            )
-        )
-        for item in resultaten
+    samenvatting = maak_samenvatting(
+        resultaten
     )
 
     print()
@@ -751,30 +983,12 @@ def main():
     print("SAMENVATTING")
     print("=" * 80)
 
-    print(
-        f"inbrengen_voor_ai: "
-        f"{len(resultaten)}"
-    )
-
-    print(
-        f"met_kandidaten: "
-        f"{met_kandidaten}"
-    )
-
-    print(
-        f"zonder_kandidaten: "
-        f"{zonder_kandidaten}"
-    )
-
-    print(
-        f"totaal_kandidaten: "
-        f"{totaal_kandidaten}"
-    )
-
-    print(
-        f"max_per_inbreng: "
-        f"{TOP_N}"
-    )
+    for naam, waarde in (
+        samenvatting.items()
+    ):
+        print(
+            f"{naam}: {waarde}"
+        )
 
     print()
     print(

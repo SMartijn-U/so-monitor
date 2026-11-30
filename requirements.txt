@@ -1,2 +1,5 @@
 requests>=2.31,<3
 pypdf>=5,<8
+google-genai
+groq
+pydantic>=2,<3

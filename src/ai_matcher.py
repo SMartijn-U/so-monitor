@@ -8,12 +8,7 @@ from typing import Literal
 from google import genai
 from google.genai import types
 from groq import Groq
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    ValidationError,
-)
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # ============================================================
@@ -28,21 +23,21 @@ OUTPUT_PATH = Path(
     "data/ai_matches.json"
 )
 
-# Gemini is de primaire provider.
+# Groq is primair.
 #
-# De lijst wordt in deze volgorde geprobeerd.
+# GPT-OSS 20B eerst vanwege de lagere belasting.
+# 120B is fallback binnen Groq.
+GROQ_MODELLEN = [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+]
+
+# Gemini wordt alleen gebruikt wanneer alle Groq-modellen
+# geen geldige beoordeling opleveren.
 GEMINI_MODELLEN = [
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
-]
-
-# Groq wordt alleen gebruikt als alle Gemini-modellen falen.
-#
-# GPT-OSS 20B ondersteunt structured output in strict mode.
-GROQ_MODELLEN = [
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b",
 ]
 
 MAX_POGINGEN_PER_MODEL = 2
@@ -58,10 +53,6 @@ MAX_OUTPUT_TOKENS = 3000
 # ============================================================
 
 class Bewijsfragment(BaseModel):
-    """
-    Eén letterlijk bewijsfragment uit een document.
-    """
-
     model_config = ConfigDict(
         extra="forbid",
     )
@@ -74,10 +65,6 @@ class Bewijsfragment(BaseModel):
 
 
 class BeoordelingSO(BaseModel):
-    """
-    Gestructureerde beoordeling van één kandidaatpaar.
-    """
-
     model_config = ConfigDict(
         extra="forbid",
     )
@@ -114,13 +101,6 @@ def maak_prompt(
     inbrengtekst,
     verslagtekst,
 ):
-    """
-    Maakt de beoordelingsprompt.
-
-    Onderwerpovereenkomst is niet voldoende. Het model moet
-    de gestelde vragen en de gegeven antwoorden vergelijken.
-    """
-
     return f"""
 Je beoordeelt of een verslag van een schriftelijk overleg
 daadwerkelijk antwoord geeft op een eerdere inbreng voor een
@@ -237,13 +217,7 @@ VERSLAG VOLLEDIGE TEKST
 # ============================================================
 
 def is_tijdelijke_fout(exc):
-    """
-    Herkent fouten waarbij retry of providerfallback zinvol is.
-    """
-
-    fouttekst = str(
-        exc
-    ).lower()
+    fouttekst = str(exc).lower()
 
     signalen = [
         "429",
@@ -276,14 +250,7 @@ def is_tijdelijke_fout(exc):
 
 
 def is_model_niet_beschikbaar(exc):
-    """
-    Herkent een ontbrekend, gedeactiveerd of ontoegankelijk
-    model. In dat geval gaan we direct naar het volgende model.
-    """
-
-    fouttekst = str(
-        exc
-    ).lower()
+    fouttekst = str(exc).lower()
 
     signalen = [
         "model_not_found",
@@ -305,10 +272,6 @@ def is_model_niet_beschikbaar(exc):
 
 
 def wacht_voor_retry():
-    """
-    Wacht met lichte willekeur voor een nieuwe poging.
-    """
-
     wachttijd = random.uniform(
         WACHTTIJD_MIN,
         WACHTTIJD_MAX,
@@ -324,149 +287,10 @@ def wacht_voor_retry():
 
 
 # ============================================================
-# Gemini
-# ============================================================
-
-def beoordeel_met_gemini(
-    prompt,
-):
-    """
-    Probeert alle geconfigureerde Gemini-modellen.
-
-    Bij tijdelijke fouten wordt per model opnieuw geprobeerd.
-    Als alle modellen falen, geeft deze functie een fout terug
-    en wordt vervolgens Groq aangeroepen.
-    """
-
-    api_key = os.environ.get(
-        "GEMINI_API_KEY"
-    )
-
-    if not api_key:
-        raise RuntimeError(
-            "GEMINI_API_KEY ontbreekt."
-        )
-
-    client = genai.Client(
-        api_key=api_key
-    )
-
-    laatste_fout = None
-
-    for model in GEMINI_MODELLEN:
-        print(
-            f"Gemini-model proberen: {model}"
-        )
-
-        for poging in range(
-            1,
-            MAX_POGINGEN_PER_MODEL + 1,
-        ):
-            try:
-                response = (
-                    client.models.generate_content(
-                        model=model,
-                        contents=prompt,
-                        config=(
-                            types.GenerateContentConfig(
-                                response_mime_type=(
-                                    "application/json"
-                                ),
-                                response_json_schema=(
-                                    BeoordelingSO
-                                    .model_json_schema()
-                                ),
-                                temperature=0,
-                                max_output_tokens=(
-                                    MAX_OUTPUT_TOKENS
-                                ),
-                            )
-                        ),
-                    )
-                )
-
-                if not response.text:
-                    raise RuntimeError(
-                        "Gemini gaf een lege response."
-                    )
-
-                beoordeling = (
-                    BeoordelingSO
-                    .model_validate_json(
-                        response.text
-                    )
-                )
-
-                print(
-                    f"Gemini geslaagd met {model}"
-                )
-
-                return {
-                    "beoordeling": beoordeling,
-                    "provider": "gemini",
-                    "model": model,
-                }
-
-            except Exception as exc:
-                laatste_fout = exc
-
-                print(
-                    f"Gemini-fout met {model}, "
-                    f"poging {poging}/"
-                    f"{MAX_POGINGEN_PER_MODEL}: "
-                    f"{type(exc).__name__}: {exc}"
-                )
-
-                if is_model_niet_beschikbaar(
-                    exc
-                ):
-                    print(
-                        "Model niet beschikbaar; "
-                        "volgend Gemini-model proberen."
-                    )
-
-                    break
-
-                if not is_tijdelijke_fout(
-                    exc
-                ):
-                    print(
-                        "Niet-tijdelijke Gemini-fout; "
-                        "volgend Gemini-model proberen."
-                    )
-
-                    break
-
-                if (
-                    poging
-                    < MAX_POGINGEN_PER_MODEL
-                ):
-                    wacht_voor_retry()
-
-        print(
-            f"Gemini-model {model} heeft geen "
-            "beoordeling opgeleverd."
-        )
-
-    raise RuntimeError(
-        "Alle Gemini-modellen zijn mislukt. "
-        f"Laatste fout: {laatste_fout}"
-    )
-
-
-# ============================================================
-# Groq
+# Groq - PRIMAIRE PROVIDER
 # ============================================================
 
 def maak_groq_response_format():
-    """
-    Maakt het strict JSON-schema voor Groq.
-
-    Pydantic levert dankzij extra='forbid' objecten met
-    additionalProperties=false. Alle velden van de modellen
-    zijn verplicht; pagina mag wel null zijn.
-    """
-
     return {
         "type": "json_schema",
         "json_schema": {
@@ -483,10 +307,9 @@ def beoordeel_met_groq(
     prompt,
 ):
     """
-    Probeert Groq als fallback nadat Gemini is mislukt.
+    Primaire beoordelingsroute.
 
-    Dezelfde Pydantic-structuur wordt gebruikt, zodat de rest
-    van de pipeline provider-onafhankelijk blijft.
+    Probeert eerst GPT-OSS 20B en daarna GPT-OSS 120B.
     """
 
     api_key = os.environ.get(
@@ -589,7 +412,6 @@ def beoordeel_met_groq(
                         "Groq-model niet beschikbaar; "
                         "volgend Groq-model proberen."
                     )
-
                     break
 
                 if not is_tijdelijke_fout(
@@ -599,7 +421,6 @@ def beoordeel_met_groq(
                         "Niet-tijdelijke Groq-fout; "
                         "volgend Groq-model proberen."
                     )
-
                     break
 
                 if (
@@ -620,43 +441,151 @@ def beoordeel_met_groq(
 
 
 # ============================================================
-# Providerfallback
+# Gemini - FALLBACK
+# ============================================================
+
+def beoordeel_met_gemini(
+    prompt,
+):
+    """
+    Wordt pas aangeroepen als alle Groq-modellen zijn mislukt.
+    """
+
+    api_key = os.environ.get(
+        "GEMINI_API_KEY"
+    )
+
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY ontbreekt."
+        )
+
+    client = genai.Client(
+        api_key=api_key
+    )
+
+    laatste_fout = None
+
+    for model in GEMINI_MODELLEN:
+        print(
+            f"Gemini-model proberen: {model}"
+        )
+
+        for poging in range(
+            1,
+            MAX_POGINGEN_PER_MODEL + 1,
+        ):
+            try:
+                response = (
+                    client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=(
+                            types.GenerateContentConfig(
+                                response_mime_type=(
+                                    "application/json"
+                                ),
+                                response_json_schema=(
+                                    BeoordelingSO
+                                    .model_json_schema()
+                                ),
+                                temperature=0,
+                                max_output_tokens=(
+                                    MAX_OUTPUT_TOKENS
+                                ),
+                            )
+                        ),
+                    )
+                )
+
+                if not response.text:
+                    raise RuntimeError(
+                        "Gemini gaf een lege response."
+                    )
+
+                beoordeling = (
+                    BeoordelingSO
+                    .model_validate_json(
+                        response.text
+                    )
+                )
+
+                print(
+                    f"Gemini geslaagd met {model}"
+                )
+
+                return {
+                    "beoordeling": beoordeling,
+                    "provider": "gemini",
+                    "model": model,
+                }
+
+            except Exception as exc:
+                laatste_fout = exc
+
+                print(
+                    f"Gemini-fout met {model}, "
+                    f"poging {poging}/"
+                    f"{MAX_POGINGEN_PER_MODEL}: "
+                    f"{type(exc).__name__}: {exc}"
+                )
+
+                if is_model_niet_beschikbaar(
+                    exc
+                ):
+                    print(
+                        "Gemini-model niet beschikbaar; "
+                        "volgend Gemini-model proberen."
+                    )
+                    break
+
+                if not is_tijdelijke_fout(
+                    exc
+                ):
+                    print(
+                        "Niet-tijdelijke Gemini-fout; "
+                        "volgend Gemini-model proberen."
+                    )
+                    break
+
+                if (
+                    poging
+                    < MAX_POGINGEN_PER_MODEL
+                ):
+                    wacht_voor_retry()
+
+        print(
+            f"Gemini-model {model} heeft geen "
+            "beoordeling opgeleverd."
+        )
+
+    raise RuntimeError(
+        "Alle Gemini-modellen zijn mislukt. "
+        f"Laatste fout: {laatste_fout}"
+    )
+
+
+# ============================================================
+# Providerfallback: GROQ -> GEMINI
 # ============================================================
 
 def beoordeel_met_fallback(
     prompt,
 ):
     """
-    Volledige providerketen:
+    Volledige keten:
 
+        Groq GPT-OSS 20B
+        ↓
+        Groq GPT-OSS 120B
+        ↓
         Gemini-modellen
-        -> bij volledige mislukking
-        Groq-modellen
+
+    Gemini wordt dus alleen gebruikt wanneer Groq geen geldige
+    beoordeling oplevert.
     """
 
     fouten = []
-
-    try:
-        return beoordeel_met_gemini(
-            prompt
-        )
-
-    except Exception as exc:
-        fouten.append(
-            {
-                "provider": "gemini",
-                "fout": (
-                    f"{type(exc).__name__}: "
-                    f"{exc}"
-                ),
-            }
-        )
-
-        print()
-        print(
-            "Alle Gemini-modellen zijn mislukt. "
-            "Overschakelen naar Groq."
-        )
 
     try:
         return beoordeel_met_groq(
@@ -674,9 +603,32 @@ def beoordeel_met_fallback(
             }
         )
 
+        print()
+        print(
+            "Alle Groq-modellen zijn mislukt. "
+            "Overschakelen naar Gemini."
+        )
+
+    try:
+        return beoordeel_met_gemini(
+            prompt
+        )
+
+    except Exception as exc:
+        fouten.append(
+            {
+                "provider": "gemini",
+                "fout": (
+                    f"{type(exc).__name__}: "
+                    f"{exc}"
+                ),
+            }
+        )
+
     raise RuntimeError(
-        "Zowel Gemini als Groq zijn mislukt. "
-        f"Fouten: {json.dumps(fouten, ensure_ascii=False)}"
+        "Zowel Groq als Gemini zijn mislukt. "
+        f"Fouten: "
+        f"{json.dumps(fouten, ensure_ascii=False)}"
     )
 
 
@@ -687,12 +639,6 @@ def beoordeel_met_fallback(
 def vereenvoudig_voor_validatie(
     tekst,
 ):
-    """
-    Normaliseert uitsluitend witruimte.
-
-    Woorden en interpunctie worden niet inhoudelijk gewijzigd.
-    """
-
     if not tekst:
         return ""
 
@@ -706,10 +652,11 @@ def valideer_bewijsfragmenten(
     documenttekst,
 ):
     """
-    Controleert of bewijsfragmenten letterlijk in het
-    betreffende document voorkomen.
+    Controleert of elk bewijsfragment letterlijk terugkomt in
+    het document.
 
-    Witruimte en PDF-regelafbrekingen worden genegeerd.
+    Alleen witruimteverschillen door PDF-layout worden
+    genegeerd.
     """
 
     genormaliseerd_document = (
@@ -756,16 +703,8 @@ def bepaal_acceptatie(
     validatie_verslag,
 ):
     """
-    Conservatieve acceptatieregel.
-
-    Een SO wordt uitsluitend automatisch als beantwoord
-    gemarkeerd bij:
-
-      - hetzelfde schriftelijk overleg;
-      - inhoudelijk beantwoord;
-      - zekerheid hoog;
-      - letterlijk geldig bewijs uit beide documenten;
-      - geen ontbrekende wezenlijke onderdelen.
+    Alleen een zeer stevig onderbouwde positieve AI-match kan
+    een SO automatisch van het openstaande dashboard halen.
     """
 
     bewijs_inbreng_aanwezig = bool(
@@ -850,17 +789,13 @@ def bepaal_acceptatie(
 
 
 # ============================================================
-# Eén kandidaatpaar beoordelen
+# Eén paar beoordelen
 # ============================================================
 
 def beoordeel_paar(
     paar,
     documentteksten,
 ):
-    """
-    Beoordeelt één inbreng-verslagpaar.
-    """
-
     inbreng_id = paar.get(
         "inbreng_document_id"
     )
@@ -961,12 +896,12 @@ def beoordeel_paar(
     return {
         **paar,
         "status": "beoordeeld",
-        "provider": ai_resultaat[
-            "provider"
-        ],
-        "model": ai_resultaat[
-            "model"
-        ],
+        "provider": (
+            ai_resultaat["provider"]
+        ),
+        "model": (
+            ai_resultaat["model"]
+        ),
         "zelfde_schriftelijk_overleg": (
             beoordeling
             .zelfde_schriftelijk_overleg
@@ -1001,10 +936,6 @@ def beoordeel_paar(
 def print_resultaat(
     resultaat,
 ):
-    """
-    Print een compacte beoordeling voor de Actions-log.
-    """
-
     print(
         f"Status       : "
         f"{resultaat.get('status')}"
@@ -1078,9 +1009,7 @@ def main():
     if not INPUT_PATH.exists():
         raise FileNotFoundError(
             f"Inputbestand ontbreekt: "
-            f"{INPUT_PATH}. "
-            "Voer eerst "
-            "src/prepare_ai_documents.py uit."
+            f"{INPUT_PATH}."
         )
 
     with INPUT_PATH.open(
@@ -1110,6 +1039,10 @@ def main():
     print(
         f"Paren klaar voor AI: "
         f"{len(paren)}"
+    )
+
+    print(
+        "Provider-volgorde: Groq -> Gemini"
     )
 
     resultaten = []
@@ -1206,19 +1139,6 @@ def main():
     )
 
     print(
-        "via_gemini: "
-        + str(
-            sum(
-                1
-                for item in resultaten
-                if item.get(
-                    "provider"
-                ) == "gemini"
-            )
-        )
-    )
-
-    print(
         "via_groq: "
         + str(
             sum(
@@ -1227,6 +1147,19 @@ def main():
                 if item.get(
                     "provider"
                 ) == "groq"
+            )
+        )
+    )
+
+    print(
+        "via_gemini: "
+        + str(
+            sum(
+                1
+                for item in resultaten
+                if item.get(
+                    "provider"
+                ) == "gemini"
             )
         )
     )

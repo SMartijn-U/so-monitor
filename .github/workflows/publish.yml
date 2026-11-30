@@ -50,3 +50,6 @@ jobs:
 
       - name: Finalize inbrengen
         run: python src/finalize_inbrengen.py
+
+      - name: Get verslagen
+        run: python src/get_verslagen.py

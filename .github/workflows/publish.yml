@@ -62,3 +62,6 @@ jobs:
 
       - name: Match written consultations
         run: python src/match_overleggen.py
+
+      - name: Build AI candidates
+        run: python src/build_ai_candidates.py

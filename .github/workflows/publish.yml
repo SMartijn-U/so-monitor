@@ -68,3 +68,9 @@ jobs:
 
       - name: Prepare AI documents
         run: python src/prepare_ai_documents.py
+
+      - name: Assess AI candidates
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python src/ai_matcher.py

@@ -41,3 +41,6 @@ jobs:
 
       - name: Extract first pages
         run: python src/extract_eerste_pagina.py
+
+      - name: Combine Kamerstuk candidates
+        run: python src/combine_kamerstuknummers.py

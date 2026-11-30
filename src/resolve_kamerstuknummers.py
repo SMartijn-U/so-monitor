@@ -247,35 +247,66 @@ def zoek_kamerstukdossiers(
 # Zaken van dossier ophalen
 # ============================================================
 
-def get_zaken_van_dossier(dossier_id):
+def get_zaken_van_dossier(
+    dossier_id,
+    volgnummer=None,
+):
     """
-    Haalt alle zaken op die aan het Kamerstukdossier zijn
-    gekoppeld.
+    Haalt zaken uit een Kamerstukdossier.
+
+    Wanneer een volgnummer is opgegeven, gebeurt de filtering
+    direct in OData.
     """
 
     endpoint = (
         f"Kamerstukdossier({dossier_id})/Zaak"
     )
 
-    data = odata_get(endpoint)
+    params = None
+
+    if volgnummer is not None:
+        params = {
+            "$filter": (
+                f"Volgnummer eq {int(volgnummer)} "
+                "and Verwijderd eq false"
+            )
+        }
+
+    data = odata_get(
+        endpoint,
+        params=params,
+    )
 
     return data.get("value", [])
 
-def get_documenten_van_dossier(dossier_id):
+def get_documenten_van_dossier(
+    dossier_id,
+    volgnummer,
+):
     """
-    Haalt alle documenten op die aan een Kamerstukdossier
-    zijn gekoppeld.
+    Haalt uitsluitend documenten op die binnen het
+    Kamerstukdossier het gevraagde Volgnummer hebben.
 
-    Het Kamerstuknummer is primair een documentnummer.
-    Daarom zoeken we eerst naar een Document met het juiste
-    Document.Volgnummer.
+    De filtering gebeurt door OData, zodat ook zeer grote
+    Kamerstukdossiers zoals 22112 betrouwbaar doorzocht
+    kunnen worden.
     """
 
     endpoint = (
         f"Kamerstukdossier({dossier_id})/Document"
     )
 
-    data = odata_get(endpoint)
+    params = {
+        "$filter": (
+            f"Volgnummer eq {int(volgnummer)} "
+            "and Verwijderd eq false"
+        )
+    }
+
+    data = odata_get(
+        endpoint,
+        params=params,
+    )
 
     return data.get("value", [])
 
@@ -345,9 +376,9 @@ def resolve_via_document(
 
         try:
             documenten = get_documenten_van_dossier(
-                dossier_id
+                dossier_id=dossier_id,
+                volgnummer=verwacht_volgnummer,
             )
-
         except requests.RequestException as exc:
             fouten.append(
                 {
@@ -539,7 +570,8 @@ def resolve_via_zaak_volgnummer(
 
         try:
             zaken = get_zaken_van_dossier(
-                dossier_id
+                dossier_id=dossier_id,
+                volgnummer=verwacht_volgnummer,
             )
 
         except requests.RequestException as exc:

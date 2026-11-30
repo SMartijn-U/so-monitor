@@ -436,6 +436,57 @@ def finalize_inbreng(inbreng):
 
     definitieve_zaken = {}
 
+    # --------------------------------------------------------
+    # Bovenliggende zaken altijd opnemen
+    # --------------------------------------------------------
+    #
+    # Een zaak kan al aan de inbreng gekoppeld zijn terwijl
+    # nog geen Kamerstukdossier/volgnummer beschikbaar is.
+    # De directe Document -> Zaakrelatie is zelf een geldige
+    # route en mag daarom niet afhankelijk zijn van het bestaan
+    # van een Kamerstuknummer.
+
+    for zaak in inbreng.get(
+        "zaken",
+        [],
+    ):
+        zaak_id = zaak.get(
+            "zaak_id"
+        )
+
+        if not zaak_id:
+            continue
+
+        definitieve_zaken[
+            zaak_id
+        ] = {
+            "zaak_id": zaak_id,
+            "zaaknummer": zaak.get(
+                "zaaknummer"
+            ),
+            "soort": zaak.get(
+                "soort"
+            ),
+            "titel": zaak.get(
+                "titel"
+            ),
+            "onderwerp": zaak.get(
+                "onderwerp"
+            ),
+            "vergaderjaar": zaak.get(
+                "vergaderjaar"
+            ),
+            "kamerstuknummers": list(
+                zaak.get(
+                    "kamerstuknummers",
+                    [],
+                )
+            ),
+            "gevonden_via": [
+                "bovenliggende_zaak"
+            ],
+        }
+    
     for kamerstuknummer, kandidaat in (
         kandidatenindex.items()
     ):

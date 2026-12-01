@@ -796,9 +796,37 @@ def bepaal_acceptatie(
     validatie_verslag,
 ):
     """
-    Alleen een zeer stevig onderbouwde positieve AI-match kan
-    een SO automatisch van het openstaande dashboard halen.
+    Conservatieve acceptatieregel voor een AI-match.
+
+    Een schriftelijk overleg wordt alleen automatisch als
+    beantwoord aangemerkt wanneer:
+
+    1. het model vaststelt dat beide documenten bij hetzelfde
+       schriftelijk overleg horen;
+
+    2. het model vaststelt dat de vragen inhoudelijk zijn
+       beantwoord;
+
+    3. de zekerheid 'hoog' is;
+
+    4. minimaal één letterlijk gevalideerd bewijsfragment uit
+       de inbreng aanwezig is;
+
+    5. minimaal één letterlijk gevalideerd bewijsfragment uit
+       het verslag aanwezig is;
+
+    6. het model geen wezenlijke onbeantwoorde onderdelen
+       rapporteert.
+
+    Niet ieder door het model aangeleverd bewijsfragment hoeft
+    geldig te zijn. Een extra foutief of niet-letterlijk citaat
+    diskwalificeert de match dus niet zolang aan beide kanten
+    minimaal één geldig bewijsfragment beschikbaar is.
     """
+
+    # --------------------------------------------------------
+    # Is er überhaupt bewijs aangeleverd?
+    # --------------------------------------------------------
 
     bewijs_inbreng_aanwezig = bool(
         validatie_inbreng
@@ -808,21 +836,39 @@ def bepaal_acceptatie(
         validatie_verslag
     )
 
+    # --------------------------------------------------------
+    # Minimaal één geldig bewijsfragment uit de inbreng
+    # --------------------------------------------------------
+
     bewijs_inbreng_geldig = (
         bewijs_inbreng_aanwezig
-        and all(
-            item["geldig"]
+        and any(
+            item.get(
+                "geldig",
+                False,
+            )
             for item in validatie_inbreng
         )
     )
 
+    # --------------------------------------------------------
+    # Minimaal één geldig bewijsfragment uit het verslag
+    # --------------------------------------------------------
+
     bewijs_verslag_geldig = (
         bewijs_verslag_aanwezig
-        and all(
-            item["geldig"]
+        and any(
+            item.get(
+                "geldig",
+                False,
+            )
             for item in validatie_verslag
         )
     )
+
+    # --------------------------------------------------------
+    # Definitieve acceptatie
+    # --------------------------------------------------------
 
     accepteer = (
         beoordeling
@@ -834,6 +880,10 @@ def bepaal_acceptatie(
         and not beoordeling
         .ontbrekende_onderdelen
     )
+
+    # --------------------------------------------------------
+    # Redenen bewaren waarom een match NIET is geaccepteerd
+    # --------------------------------------------------------
 
     afwijsredenen = []
 
@@ -854,12 +904,12 @@ def bepaal_acceptatie(
 
     if not bewijs_inbreng_geldig:
         afwijsredenen.append(
-            "bewijs_inbreng_ongeldig_of_ontbreekt"
+            "geen_geldig_bewijs_uit_inbreng"
         )
 
     if not bewijs_verslag_geldig:
         afwijsredenen.append(
-            "bewijs_verslag_ongeldig_of_ontbreekt"
+            "geen_geldig_bewijs_uit_verslag"
         )
 
     if beoordeling.ontbrekende_onderdelen:
@@ -867,19 +917,67 @@ def bepaal_acceptatie(
             "wezenlijke_onderdelen_ontbreken"
         )
 
+    # --------------------------------------------------------
+    # Extra diagnostiek
+    # --------------------------------------------------------
+
+    aantal_bewijs_inbreng = len(
+        validatie_inbreng
+    )
+
+    aantal_geldig_inbreng = sum(
+        1
+        for item in validatie_inbreng
+        if item.get(
+            "geldig",
+            False,
+        )
+    )
+
+    aantal_bewijs_verslag = len(
+        validatie_verslag
+    )
+
+    aantal_geldig_verslag = sum(
+        1
+        for item in validatie_verslag
+        if item.get(
+            "geldig",
+            False,
+        )
+    )
+
     return {
         "beantwoord_ai": accepteer,
+
         "bewijs_inbreng_geldig": (
             bewijs_inbreng_geldig
         ),
+
         "bewijs_verslag_geldig": (
             bewijs_verslag_geldig
         ),
+
+        "aantal_bewijs_inbreng": (
+            aantal_bewijs_inbreng
+        ),
+
+        "aantal_geldig_bewijs_inbreng": (
+            aantal_geldig_inbreng
+        ),
+
+        "aantal_bewijs_verslag": (
+            aantal_bewijs_verslag
+        ),
+
+        "aantal_geldig_bewijs_verslag": (
+            aantal_geldig_verslag
+        ),
+
         "afwijsredenen": (
             afwijsredenen
         ),
     }
-
 
 # ============================================================
 # Eén paar beoordelen

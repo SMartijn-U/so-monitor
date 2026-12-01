@@ -368,6 +368,120 @@ def is_ruisblok(
 
     return False
 
+def maak_schone_antwoordtekst(
+    antwoordblokken,
+):
+    """
+    Verwijdert duidelijke kop-, adres- en voetnootblokken uit
+    een antwoord, zonder inhoudelijke antwoordblokken te
+    veranderen.
+    """
+
+    schone_blokken = [
+        blok
+        for blok in antwoordblokken
+        if not is_ruisblok(blok)
+    ]
+
+    return combineer_bloktekst(
+        schone_blokken
+    )
+
+
+def antwoord_lijkt_op_nieuwe_vraag(
+    antwoordtekst,
+):
+    """
+    Herkent dat de parser per ongeluk de volgende vraag als
+    antwoord heeft genomen.
+    """
+
+    tekst = antwoordtekst.strip()
+
+    if not tekst:
+        return True
+
+    if GENUMMERDE_VRAAG_PATROON.search(
+        tekst
+    ):
+        return True
+
+    eerste_deel = tekst[:500]
+
+    if (
+        "?" in eerste_deel
+        and not bevat_antwoordtaal(
+            eerste_deel
+        )
+    ):
+        return True
+
+    return False
+
+
+def bevat_antwoordtaal(
+    tekst,
+):
+    tekst_klein = tekst.lower()
+
+    signalen = [
+        "het kabinet",
+        "de minister",
+        "de staatssecretaris",
+        "ja,",
+        "nee,",
+        "zoals aangegeven",
+        "dit betekent",
+        "hierover",
+        "daarom",
+        "wordt",
+        "zal",
+        "zijn",
+    ]
+
+    return any(
+        signaal in tekst_klein
+        for signaal in signalen
+    )
+
+
+def valideer_qa_paar(
+    vraagtekst,
+    antwoordtekst,
+    inbrengmatch,
+):
+    """
+    Technische kwaliteitscontrole vóór een QA-paar in een
+    AI-chunk terechtkomt.
+    """
+
+    redenen = []
+
+    if not inbrengmatch.get(
+        "gevalideerd"
+    ):
+        redenen.append(
+            "vraag_niet_gevonden_in_inbreng"
+        )
+
+    if len(
+        antwoordtekst.strip()
+    ) < 80:
+        redenen.append(
+            "antwoord_te_kort"
+        )
+
+    if antwoord_lijkt_op_nieuwe_vraag(
+        antwoordtekst
+    ):
+        redenen.append(
+            "antwoord_lijkt_op_volgende_vraag"
+        )
+
+    return {
+        "geldig": not redenen,
+        "redenen": redenen,
+    }
 
 # ============================================================
 # Vraag vóór een antwoordmarker zoeken
@@ -658,7 +772,7 @@ def extraheer_qa_paren(
             vraagblokken
         )
 
-        antwoordtekst = combineer_bloktekst(
+        antwoordtekst = maak_schone_antwoordtekst(
             antwoordblokken
         )
 
@@ -677,6 +791,12 @@ def extraheer_qa_paren(
             )
         )
 
+        kwaliteitscontrole = valideer_qa_paar(
+            vraagtekst=vraagtekst,
+            antwoordtekst=antwoordtekst,
+            inbrengmatch=inbrengmatch,
+        )
+        
         qa_paren.append(
             {
                 "qa_id": (
@@ -733,6 +853,16 @@ def extraheer_qa_paren(
                 "vraag_gevalideerd": (
                     inbrengmatch[
                         "gevalideerd"
+                    ]
+                ),
+                "qa_geldig": (
+                    kwaliteitscontrole[
+                        "geldig"
+                    ]
+                ),
+                "qa_afwijsredenen": (
+                    kwaliteitscontrole[
+                        "redenen"
                     ]
                 ),
             }
@@ -948,8 +1078,16 @@ def verwerk_paar(
         verslagblokken=verslagblokken,
     )
 
+    geldige_qa_paren = [
+        qa_paar
+        for qa_paar in qa_paren
+        if qa_paar.get(
+            "qa_geldig"
+        )
+    ]
+
     chunks = maak_chunks(
-        qa_paren
+        geldige_qa_paren
     )
 
     gevalideerde_vragen = sum(
@@ -1022,6 +1160,14 @@ def verwerk_paar(
                     ),
                     default=0,
                 )
+            ),
+            "qa_paren_geldig": len(
+                geldige_qa_paren
+            ),
+
+            "qa_paren_afgewezen": (
+                len(qa_paren)
+                - len(geldige_qa_paren)
             ),
         },
     }

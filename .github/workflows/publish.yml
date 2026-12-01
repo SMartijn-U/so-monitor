@@ -72,7 +72,7 @@ jobs:
       - name: Prepare compact AI input
         run: python src/prepare_ai_compact.py
 
-      - name: Inspect compact AI packages
+      - name: Inspect compact AI input
         run: |
           python - <<'PY'
           import json
@@ -85,12 +85,26 @@ jobs:
                   "data/ai_compact.json is niet aangemaakt."
               )
 
-          data = json.loads(path.read_text(encoding="utf-8"))
+          data = json.loads(
+              path.read_text(
+                  encoding="utf-8"
+              )
+          )
 
-          print(f"Aantal pakketten: {len(data)}")
+          paren = data.get(
+              "paren",
+              []
+          )
+
+          print(
+              f"Aantal pakketten: {len(paren)}"
+          )
           print("=" * 100)
 
-          for i, item in enumerate(data, start=1):
+          for i, item in enumerate(
+              paren,
+              start=1,
+          ):
               print()
               print(f"PAKKET {i}")
               print("=" * 100)

@@ -248,6 +248,27 @@ def is_tijdelijke_fout(exc):
         for signaal in signalen
     )
 
+def is_verzoek_te_groot(exc):
+    """
+    Herkent een Groq 413 waarbij het verzoek structureel
+    groter is dan de beschikbare tokenlimiet.
+
+    Opnieuw proberen heeft dan geen zin.
+    """
+
+    fouttekst = str(exc).lower()
+
+    signalen = [
+        "413",
+        "request too large",
+        "tokens per minute",
+        "reduce your message size",
+    ]
+
+    return any(
+        signaal in fouttekst
+        for signaal in signalen
+    )
 
 def is_model_niet_beschikbaar(exc):
     fouttekst = str(exc).lower()
@@ -405,6 +426,14 @@ def beoordeel_met_groq(
                     f"{type(exc).__name__}: {exc}"
                 )
 
+                if is_verzoek_te_groot(
+                    exc
+                ):
+                    raise RuntimeError(
+                        "Groq-verzoek is groter dan de "
+                        "beschikbare tokenlimiet."
+                    ) from exc
+                
                 if is_model_niet_beschikbaar(
                     exc
                 ):
@@ -991,6 +1020,46 @@ def print_resultaat(
             f"Motivering   : "
             f"{resultaat.get('motivering')}"
         )
+
+        print()
+        print("Bewijs inbreng:")
+
+        bewijs_inbreng = resultaat.get(
+            "bewijs_inbreng",
+            [],
+        )
+
+        if not bewijs_inbreng:
+            print("  GEEN")
+
+        for bewijs in bewijs_inbreng:
+            print(
+                f"  pagina={bewijs.get('pagina')} "
+                f"geldig={bewijs.get('geldig')}"
+            )
+            print(
+                f"  fragment={bewijs.get('fragment')!r}"
+            )
+
+        print()
+        print("Bewijs verslag:")
+
+        bewijs_verslag = resultaat.get(
+            "bewijs_verslag",
+            [],
+        )
+
+        if not bewijs_verslag:
+            print("  GEEN")
+
+        for bewijs in bewijs_verslag:
+            print(
+                f"  pagina={bewijs.get('pagina')} "
+                f"geldig={bewijs.get('geldig')}"
+            )
+            print(
+                f"  fragment={bewijs.get('fragment')!r}"
+            )
 
     if resultaat.get(
         "fout"

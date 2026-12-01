@@ -72,8 +72,53 @@ jobs:
       - name: Prepare compact AI input
         run: python src/prepare_ai_compact.py
 
+      - name: Inspect compact AI packages
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/ai_compact.json")
+
+          if not path.exists():
+              raise FileNotFoundError(
+                  "data/ai_compact.json is niet aangemaakt."
+              )
+
+          data = json.loads(path.read_text(encoding="utf-8"))
+
+          print(f"Aantal pakketten: {len(data)}")
+          print("=" * 100)
+
+          for i, item in enumerate(data, start=1):
+              print()
+              print(f"PAKKET {i}")
+              print("=" * 100)
+
+              print(
+                  json.dumps(
+                      item,
+                      ensure_ascii=False,
+                      indent=2,
+                  )
+              )
+
+              print()
+              print("=" * 100)
+          PY
+
       - name: Assess AI candidates
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python src/ai_matcher.py
+
+      - name: Upload diagnostic files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schriftelijke-overleggen-diagnostics
+          path: |
+            data/ai_candidates.json
+            data/ai_compact.json
+          if-no-files-found: warn

@@ -180,22 +180,51 @@ REGELS
    uit de documenten blijkt.
 
 10. Geef bij een positieve beoordeling bewijs uit BEIDE
-    documenten.
+    VOLLEDIGE DOCUMENTTEKSTEN.
 
-11. Ieder bewijsfragment moet een exacte, letterlijke en
-    aaneengesloten passage uit het betreffende document zijn.
+11. De metadata boven de documentteksten, zoals Onderwerp,
+    Document-ID, Documentnummer en Datum, zijn uitsluitend
+    context. Deze metadata mogen NOOIT als bewijsfragment
+    worden gebruikt.
 
-12. Je mag bewijsfragmenten niet:
-    - parafraseren;
-    - corrigeren;
-    - zelf aanvullen;
-    - uit meerdere passages samenvoegen;
-    - inkorten met "..." of "…".
+12. Ieder bewijsfragment moet door letterlijk kopiëren worden
+    overgenomen uit de tekst die staat tussen:
 
-13. Gebruik de markeringen "===== PAGINA N =====" om waar
-    mogelijk het juiste paginanummer te vermelden.
+    ====================
+    INBRENG VOLLEDIGE TEKST
+    ====================
 
-14. Baseer het oordeel uitsluitend op de twee hieronder
+    respectievelijk:
+
+    ====================
+    VERSLAG VOLLEDIGE TEKST
+    ====================
+
+13. Het bewijsfragment moet een exacte, letterlijke en
+    aaneengesloten passage zijn. Verander geen enkel woord,
+    teken, hoofdletter of interpunctieteken.
+
+14. VERBODEN bij bewijsfragmenten:
+    - een titel zelf reconstrueren;
+    - metadata gebruiken;
+    - tekst parafraseren;
+    - spelling of hoofdletters corrigeren;
+    - tekst zelf aanvullen;
+    - verschillende passages samenvoegen;
+    - tekst inkorten met "..." of "…".
+
+15. Kopieer bij voorkeur een korte passage van één of twee
+    volledige zinnen rechtstreeks uit het document. Kies bij
+    de INBRENG bij voorkeur een passage waarin daadwerkelijk
+    een vraag wordt gesteld. Kies bij het VERSLAG bij voorkeur
+    de passage waarin die vraag daadwerkelijk wordt
+    beantwoord.
+
+16. Gebruik de markeringen "===== PAGINA N =====" uitsluitend
+    om het paginanummer vast te stellen. Neem de markering zelf
+    niet op in het bewijsfragment.
+
+17. Baseer het oordeel uitsluitend op de twee hieronder
     opgenomen documentteksten.
 
 ====================
@@ -268,6 +297,31 @@ def is_verzoek_te_groot(exc):
     return any(
         signaal in fouttekst
         for signaal in signalen
+    )
+
+def is_dagquotum_bereikt(exc):
+    """
+    Herkent een expliciet uitgeput Gemini-dagquotum.
+
+    Een korte retry heeft dan geen nut. We gaan direct naar
+    het volgende Gemini-model.
+    """
+
+    fouttekst = str(exc).lower()
+
+    signalen = [
+        "requests per day limit exceeded",
+        "generaterequestsperday",
+        "per day",
+        "daily quota",
+    ]
+
+    return (
+        "429" in fouttekst
+        and any(
+            signaal in fouttekst
+            for signaal in signalen
+        )
     )
 
 def is_model_niet_beschikbaar(exc):
@@ -559,6 +613,16 @@ def beoordeel_met_gemini(
                     f"{type(exc).__name__}: {exc}"
                 )
 
+                if is_dagquotum_bereikt(
+                    exc
+                ):
+                    print(
+                        "Gemini-dagquotum voor dit model "
+                        "bereikt; direct volgend "
+                        "Gemini-model proberen."
+                    )
+                    break
+                
                 if is_model_niet_beschikbaar(
                     exc
                 ):

@@ -1,4 +1,5 @@
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 import requests
@@ -8,29 +9,40 @@ import requests
 # Configuratie
 # ============================================================
 
-ODATA_BASE_URL = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0"
+ODATA_BASE_URL = (
+    "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0"
+)
 
-DOCUMENTSOORT = "Inbreng verslag schriftelijk overleg"
+DOCUMENTSOORT = (
+    "Inbreng verslag schriftelijk overleg"
+)
 
-# Tijdens de diagnostische fase bewust beperken.
-MAX_INBRENGEN = 20
-
-OUTPUT_PATH = Path("data/inbrengen.json")
+OUTPUT_PATH = Path(
+    "data/inbrengen.json"
+)
 
 TIMEOUT = 30
+
+# De monitor kijkt voorlopig één jaar terug.
+TERUGKIJKDAGEN = 365
 
 
 # ============================================================
 # Algemene OData-helper
 # ============================================================
 
-def odata_get(endpoint, params=None):
+def odata_get(
+    endpoint,
+    params=None,
+):
     """
-    Voert een GET-request uit op de OData API van de Tweede Kamer
-    en geeft de JSON-response terug.
+    Voert één GET-request uit op de OData API van de
+    Tweede Kamer en geeft de JSON-response terug.
     """
 
-    url = f"{ODATA_BASE_URL}/{endpoint}"
+    url = (
+        f"{ODATA_BASE_URL}/{endpoint}"
+    )
 
     response = requests.get(
         url,
@@ -38,9 +50,127 @@ def odata_get(endpoint, params=None):
         timeout=TIMEOUT,
     )
 
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+
+    except requests.HTTPError as exc:
+        raise requests.HTTPError(
+            "OData-request mislukt. "
+            f"URL: {response.url}. "
+            f"Status: {response.status_code}. "
+            f"Response: {response.text[:2000]}"
+        ) from exc
 
     return response.json()
+
+
+def odata_get_all(
+    endpoint,
+    params=None,
+):
+    """
+    Haalt ALLE pagina's van een OData-collectie op.
+
+    De eerste pagina wordt met endpoint + params opgehaald.
+    Als de API daarna een @odata.nextLink teruggeeft, volgen
+    we die URL totdat er geen volgende pagina meer is.
+
+    Dit is belangrijk nu we niet meer slechts 20 recente
+    documenten ophalen, maar een volledig jaar.
+    """
+
+    volgende_url = (
+        f"{ODATA_BASE_URL}/{endpoint}"
+    )
+
+    volgende_params = params
+
+    resultaten = []
+
+    pagina_nummer = 0
+
+    while volgende_url:
+        pagina_nummer += 1
+
+        print(
+            f"OData-pagina {pagina_nummer} ophalen..."
+        )
+
+        response = requests.get(
+            volgende_url,
+            params=volgende_params,
+            timeout=TIMEOUT,
+        )
+
+        try:
+            response.raise_for_status()
+
+        except requests.HTTPError as exc:
+            raise requests.HTTPError(
+                "OData-request mislukt. "
+                f"URL: {response.url}. "
+                f"Status: {response.status_code}. "
+                f"Response: {response.text[:2000]}"
+            ) from exc
+
+        data = response.json()
+
+        pagina_resultaten = data.get(
+            "value",
+            [],
+        )
+
+        resultaten.extend(
+            pagina_resultaten
+        )
+
+        print(
+            f"  Deze pagina: "
+            f"{len(pagina_resultaten)} records"
+        )
+
+        print(
+            f"  Totaal tot nu toe: "
+            f"{len(resultaten)} records"
+        )
+
+        volgende_url = data.get(
+            "@odata.nextLink"
+        )
+
+        # Een nextLink bevat zelf de benodigde querystring.
+        # Daarom mogen de oorspronkelijke params vanaf pagina
+        # 2 niet opnieuw worden toegevoegd.
+        volgende_params = None
+
+    print(
+        f"OData-paginering voltooid: "
+        f"{pagina_nummer} pagina('s), "
+        f"{len(resultaten)} records."
+    )
+
+    return resultaten
+
+
+# ============================================================
+# Datumbereik
+# ============================================================
+
+def get_startdatum():
+    """
+    Berekent dynamisch de oudste documentdatum die in de
+    monitor wordt meegenomen.
+
+    Bij een run op 2 december 2026 is dit bijvoorbeeld
+    2 december 2025.
+    """
+
+    return (
+        date.today()
+        - timedelta(
+            days=TERUGKIJKDAGEN
+        )
+    )
 
 
 # ============================================================
@@ -49,57 +179,75 @@ def odata_get(endpoint, params=None):
 
 def get_inbrengen():
     """
-    Haalt de meest recente documenten op van het type
-    'Inbreng verslag schriftelijk overleg'.
+    Haalt alle documenten van het type
+    'Inbreng verslag schriftelijk overleg' op vanaf de
+    dynamische startdatum.
+
+    Er geldt geen vaste top-N-limiet meer.
     """
+
+    startdatum = get_startdatum()
 
     params = {
         "$filter": (
             f"Soort eq '{DOCUMENTSOORT}' "
+            f"and Datum ge {startdatum.isoformat()} "
             "and Verwijderd eq false"
         ),
-        "$orderby": "Datum desc",
-        "$top": MAX_INBRENGEN,
+        "$orderby": (
+            "Datum desc"
+        ),
     }
 
-    data = odata_get(
+    return odata_get_all(
         "Document",
         params=params,
     )
-
-    return data.get("value", [])
 
 
 # ============================================================
 # Gerelateerde zaken ophalen
 # ============================================================
 
-def get_zaken_van_document(document_id):
+def get_zaken_van_document(
+    document_id,
+):
     """
-    Haalt de zaken op die via de OData-relatie aan het document
-    zijn gekoppeld.
+    Haalt de zaken op die via de OData-relatie aan het
+    document zijn gekoppeld.
     """
 
-    endpoint = f"Document({document_id})/Zaak"
+    endpoint = (
+        f"Document({document_id})/Zaak"
+    )
 
     try:
-        data = odata_get(endpoint)
+        data = odata_get(
+            endpoint
+        )
 
     except requests.RequestException as exc:
         print(
-            f"WAARSCHUWING: zaken konden niet worden opgehaald "
-            f"voor document {document_id}: {exc}"
+            "WAARSCHUWING: zaken konden niet worden "
+            f"opgehaald voor document "
+            f"{document_id}: {exc}"
         )
+
         return []
 
-    return data.get("value", [])
+    return data.get(
+        "value",
+        [],
+    )
 
 
 # ============================================================
 # Kamerstukdossiers ophalen
 # ============================================================
 
-def get_kamerstukdossiers(zaak_id):
+def get_kamerstukdossiers(
+    zaak_id,
+):
     """
     Haalt alle Kamerstukdossiers op die via de OData-relatie
     aan een zaak zijn gekoppeld.
@@ -108,29 +256,50 @@ def get_kamerstukdossiers(zaak_id):
     aan meerdere dossiers gekoppeld kan zijn.
     """
 
-    endpoint = f"Zaak({zaak_id})/Kamerstukdossier"
+    endpoint = (
+        f"Zaak({zaak_id})/Kamerstukdossier"
+    )
 
     try:
-        data = odata_get(endpoint)
+        data = odata_get(
+            endpoint
+        )
 
     except requests.RequestException as exc:
         print(
-            f"WAARSCHUWING: Kamerstukdossiers konden niet worden "
-            f"opgehaald voor zaak {zaak_id}: {exc}"
+            "WAARSCHUWING: Kamerstukdossiers konden niet "
+            f"worden opgehaald voor zaak "
+            f"{zaak_id}: {exc}"
         )
+
         return []
 
     dossiers = []
 
-    for dossier in data.get("value", []):
+    for dossier in data.get(
+        "value",
+        [],
+    ):
         dossiers.append(
             {
-                "kamerstukdossier_id": dossier.get("Id"),
-                "nummer": dossier.get("Nummer"),
-                "toevoeging": dossier.get("Toevoeging"),
-                "titel": dossier.get("Titel"),
-                "citeertitel": dossier.get("Citeertitel"),
-                "afgesloten": dossier.get("Afgesloten"),
+                "kamerstukdossier_id": (
+                    dossier.get("Id")
+                ),
+                "nummer": (
+                    dossier.get("Nummer")
+                ),
+                "toevoeging": (
+                    dossier.get("Toevoeging")
+                ),
+                "titel": (
+                    dossier.get("Titel")
+                ),
+                "citeertitel": (
+                    dossier.get("Citeertitel")
+                ),
+                "afgesloten": (
+                    dossier.get("Afgesloten")
+                ),
             }
         )
 
@@ -141,7 +310,9 @@ def get_kamerstukdossiers(zaak_id):
 # Voortouwcommissie ophalen
 # ============================================================
 
-def get_voortouwcommissie(zaak_id):
+def get_voortouwcommissie(
+    zaak_id,
+):
     """
     Zoekt bij een zaak naar ZaakActor-records met de relatie
     'Voortouwcommissie'.
@@ -163,20 +334,33 @@ def get_voortouwcommissie(zaak_id):
 
     except requests.RequestException as exc:
         print(
-            f"WAARSCHUWING: voortouwcommissie kon niet worden "
-            f"opgehaald voor zaak {zaak_id}: {exc}"
+            "WAARSCHUWING: voortouwcommissie kon niet "
+            f"worden opgehaald voor zaak "
+            f"{zaak_id}: {exc}"
         )
+
         return []
 
     commissies = []
 
-    for actor in data.get("value", []):
+    for actor in data.get(
+        "value",
+        [],
+    ):
         commissies.append(
             {
-                "commissie_id": actor.get("Commissie_Id"),
-                "naam": actor.get("ActorNaam"),
-                "afkorting": actor.get("ActorAfkorting"),
-                "relatie": actor.get("Relatie"),
+                "commissie_id": (
+                    actor.get("Commissie_Id")
+                ),
+                "naam": (
+                    actor.get("ActorNaam")
+                ),
+                "afkorting": (
+                    actor.get("ActorAfkorting")
+                ),
+                "relatie": (
+                    actor.get("Relatie")
+                ),
             }
         )
 
@@ -187,18 +371,21 @@ def get_voortouwcommissie(zaak_id):
 # Kamerstuknummer samenstellen
 # ============================================================
 
-def maak_kamerstuknummer(dossier, volgnummer):
+def maak_kamerstuknummer(
+    dossier,
+    volgnummer,
+):
     """
     Stelt uit Kamerstukdossier en zaakvolgnummer een
     genormaliseerd Kamerstuknummer samen.
 
     Voorbeelden:
 
-    dossier 29398 + volgnummer 1255
-    -> 29398-1255
+        dossier 29398 + volgnummer 1255
+        -> 29398-1255
 
-    dossier 21501 + toevoeging 04 + volgnummer 308
-    -> 21501-04-308
+        dossier 21501 + toevoeging 04 + volgnummer 308
+        -> 21501-04-308
 
     Bij volgnummer -1 maken we bewust geen Kamerstuknummer.
     """
@@ -206,73 +393,139 @@ def maak_kamerstuknummer(dossier, volgnummer):
     if not dossier:
         return None
 
-    nummer = dossier.get("nummer")
-    toevoeging = dossier.get("toevoeging")
+    nummer = dossier.get(
+        "nummer"
+    )
+
+    toevoeging = dossier.get(
+        "toevoeging"
+    )
 
     if nummer is None:
         return None
 
-    if volgnummer is None or volgnummer == -1:
+    if (
+        volgnummer is None
+        or volgnummer == -1
+    ):
         return None
 
-    delen = [str(nummer)]
+    delen = [
+        str(nummer)
+    ]
 
-    if toevoeging is not None and str(toevoeging).strip():
-        delen.append(str(toevoeging).strip())
+    if (
+        toevoeging is not None
+        and str(
+            toevoeging
+        ).strip()
+    ):
+        delen.append(
+            str(
+                toevoeging
+            ).strip()
+        )
 
-    delen.append(str(volgnummer))
+    delen.append(
+        str(
+            volgnummer
+        )
+    )
 
-    return "-".join(delen)
+    return "-".join(
+        delen
+    )
 
 
 # ============================================================
 # Zaak normaliseren
 # ============================================================
 
-def normaliseer_zaak(zaak):
+def normaliseer_zaak(
+    zaak,
+):
     """
-    Zet een Zaak uit OData om naar de structuur die de monitor
-    verder kan gebruiken.
+    Zet een Zaak uit OData om naar de structuur die de
+    monitor verder kan gebruiken.
     """
 
-    zaak_id = zaak.get("Id")
-    volgnummer = zaak.get("Volgnummer")
+    zaak_id = zaak.get(
+        "Id"
+    )
+
+    volgnummer = zaak.get(
+        "Volgnummer"
+    )
 
     voortouwcommissies = []
     kamerstukdossiers = []
 
     if zaak_id:
-        voortouwcommissies = get_voortouwcommissie(zaak_id)
-        kamerstukdossiers = get_kamerstukdossiers(zaak_id)
+        voortouwcommissies = (
+            get_voortouwcommissie(
+                zaak_id
+            )
+        )
+
+        kamerstukdossiers = (
+            get_kamerstukdossiers(
+                zaak_id
+            )
+        )
 
     kamerstuknummers = []
 
     for dossier in kamerstukdossiers:
-        kamerstuknummer = maak_kamerstuknummer(
-            dossier=dossier,
-            volgnummer=volgnummer,
+        kamerstuknummer = (
+            maak_kamerstuknummer(
+                dossier=dossier,
+                volgnummer=volgnummer,
+            )
         )
 
         if kamerstuknummer:
-            kamerstuknummers.append(kamerstuknummer)
+            kamerstuknummers.append(
+                kamerstuknummer
+            )
 
-    # Eventuele dubbelen verwijderen, maar bestaande volgorde bewaren.
+    # Dubbelen verwijderen met behoud van oorspronkelijke
+    # volgorde.
     kamerstuknummers = list(
-        dict.fromkeys(kamerstuknummers)
+        dict.fromkeys(
+            kamerstuknummers
+        )
     )
 
     return {
         "zaak_id": zaak_id,
-        "zaaknummer": zaak.get("Nummer"),
-        "soort": zaak.get("Soort"),
-        "titel": zaak.get("Titel"),
-        "onderwerp": zaak.get("Onderwerp"),
-        "gestart_op": zaak.get("GestartOp"),
-        "vergaderjaar": zaak.get("Vergaderjaar"),
+        "zaaknummer": zaak.get(
+            "Nummer"
+        ),
+        "soort": zaak.get(
+            "Soort"
+        ),
+        "titel": zaak.get(
+            "Titel"
+        ),
+        "onderwerp": zaak.get(
+            "Onderwerp"
+        ),
+        "gestart_op": zaak.get(
+            "GestartOp"
+        ),
+        "vergaderjaar": zaak.get(
+            "Vergaderjaar"
+        ),
         "volgnummer": volgnummer,
-        "kamerstukdossiers": kamerstukdossiers,
-        "kamerstuknummers": kamerstuknummers,
-        "voortouwcommissies": voortouwcommissies,
+        "kamerstukdossiers": (
+            kamerstukdossiers
+        ),
+        "kamerstuknummers": (
+            kamerstuknummers
+        ),
+        "voortouwcommissies": (
+            voortouwcommissies
+        ),
     }
 
 
@@ -280,30 +533,50 @@ def normaliseer_zaak(zaak):
 # Inbreng verwerken
 # ============================================================
 
-def verwerk_inbreng(document):
+def verwerk_inbreng(
+    document,
+):
     """
     Verwerkt één document en haalt de bijbehorende zaken,
     dossiers en voortouwcommissie(s) op.
     """
 
-    document_id = document.get("Id")
+    document_id = document.get(
+        "Id"
+    )
 
     zaken = []
 
     if document_id:
-        ruwe_zaken = get_zaken_van_document(document_id)
+        ruwe_zaken = (
+            get_zaken_van_document(
+                document_id
+            )
+        )
 
         for zaak in ruwe_zaken:
             zaken.append(
-                normaliseer_zaak(zaak)
+                normaliseer_zaak(
+                    zaak
+                )
             )
 
     return {
-        "document_id": document_id,
-        "datum": document.get("Datum"),
-        "soort": document.get("Soort"),
-        "titel": document.get("Titel"),
-        "onderwerp": document.get("Onderwerp"),
+        "document_id": (
+            document_id
+        ),
+        "datum": document.get(
+            "Datum"
+        ),
+        "soort": document.get(
+            "Soort"
+        ),
+        "titel": document.get(
+            "Titel"
+        ),
+        "onderwerp": document.get(
+            "Onderwerp"
+        ),
         "zaken": zaken,
     }
 
@@ -312,7 +585,9 @@ def verwerk_inbreng(document):
 # Diagnostische uitvoer
 # ============================================================
 
-def print_diagnostiek(inbreng):
+def print_diagnostiek(
+    inbreng,
+):
     """
     Print de belangrijkste gegevens leesbaar naar de
     GitHub Actions-log.
@@ -321,31 +596,87 @@ def print_diagnostiek(inbreng):
     print()
     print("=" * 80)
 
-    print(f"Document-ID     : {inbreng.get('document_id')}")
-    print(f"Datum           : {inbreng.get('datum')}")
-    print(f"Titel           : {inbreng.get('titel')}")
-    print(f"Onderwerp       : {inbreng.get('onderwerp')}")
+    print(
+        f"Document-ID     : "
+        f"{inbreng.get('document_id')}"
+    )
 
-    zaken = inbreng.get("zaken", [])
+    print(
+        f"Datum           : "
+        f"{inbreng.get('datum')}"
+    )
 
-    print(f"Aantal zaken    : {len(zaken)}")
+    print(
+        f"Titel           : "
+        f"{inbreng.get('titel')}"
+    )
+
+    print(
+        f"Onderwerp       : "
+        f"{inbreng.get('onderwerp')}"
+    )
+
+    zaken = inbreng.get(
+        "zaken",
+        [],
+    )
+
+    print(
+        f"Aantal zaken    : "
+        f"{len(zaken)}"
+    )
 
     if not zaken:
         print()
-        print("GEEN GERELATEERDE ZAKEN GEVONDEN")
+        print(
+            "GEEN GERELATEERDE ZAKEN GEVONDEN"
+        )
+
         return
 
-    for nummer, zaak in enumerate(zaken, start=1):
+    for nummer, zaak in enumerate(
+        zaken,
+        start=1,
+    ):
         print()
-        print(f"Zaak {nummer}")
+        print(
+            f"Zaak {nummer}"
+        )
 
-        print(f"  Zaak-ID       : {zaak.get('zaak_id')}")
-        print(f"  Zaaknummer    : {zaak.get('zaaknummer')}")
-        print(f"  Soort         : {zaak.get('soort')}")
-        print(f"  Titel         : {zaak.get('titel')}")
-        print(f"  Onderwerp     : {zaak.get('onderwerp')}")
-        print(f"  Vergaderjaar  : {zaak.get('vergaderjaar')}")
-        print(f"  Volgnummer    : {zaak.get('volgnummer')}")
+        print(
+            f"  Zaak-ID       : "
+            f"{zaak.get('zaak_id')}"
+        )
+
+        print(
+            f"  Zaaknummer    : "
+            f"{zaak.get('zaaknummer')}"
+        )
+
+        print(
+            f"  Soort         : "
+            f"{zaak.get('soort')}"
+        )
+
+        print(
+            f"  Titel         : "
+            f"{zaak.get('titel')}"
+        )
+
+        print(
+            f"  Onderwerp     : "
+            f"{zaak.get('onderwerp')}"
+        )
+
+        print(
+            f"  Vergaderjaar  : "
+            f"{zaak.get('vergaderjaar')}"
+        )
+
+        print(
+            f"  Volgnummer    : "
+            f"{zaak.get('volgnummer')}"
+        )
 
         dossiers = zaak.get(
             "kamerstukdossiers",
@@ -353,25 +684,48 @@ def print_diagnostiek(inbreng):
         )
 
         if not dossiers:
-            print("  Dossier        : NIET GEVONDEN")
+            print(
+                "  Dossier        : NIET GEVONDEN"
+            )
 
         else:
             for dossier in dossiers:
-                dossiernummer = dossier.get("nummer")
-                toevoeging = dossier.get("toevoeging")
-
-                dossierweergave = str(dossiernummer)
-
-                if toevoeging is not None and str(toevoeging).strip():
-                    dossierweergave += f"-{str(toevoeging).strip()}"
-
-                print(
-                    f"  Dossier        : {dossierweergave}"
+                dossiernummer = dossier.get(
+                    "nummer"
                 )
 
-                if dossier.get("titel"):
+                toevoeging = dossier.get(
+                    "toevoeging"
+                )
+
+                dossierweergave = str(
+                    dossiernummer
+                )
+
+                if (
+                    toevoeging is not None
+                    and str(
+                        toevoeging
+                    ).strip()
+                ):
+                    dossierweergave += (
+                        "-"
+                        + str(
+                            toevoeging
+                        ).strip()
+                    )
+
+                print(
+                    f"  Dossier        : "
+                    f"{dossierweergave}"
+                )
+
+                if dossier.get(
+                    "titel"
+                ):
                     print(
-                        f"  Dossiertitel   : {dossier.get('titel')}"
+                        f"  Dossiertitel   : "
+                        f"{dossier.get('titel')}"
                     )
 
         kamerstuknummers = zaak.get(
@@ -381,13 +735,17 @@ def print_diagnostiek(inbreng):
 
         if not kamerstuknummers:
             print(
-                "  Kamerstuknr.   : NIET BESCHIKBAAR"
+                "  Kamerstuknr.   : "
+                "NIET BESCHIKBAAR"
             )
 
         else:
-            for kamerstuknummer in kamerstuknummers:
+            for kamerstuknummer in (
+                kamerstuknummers
+            ):
                 print(
-                    f"  Kamerstuknr.   : {kamerstuknummer}"
+                    f"  Kamerstuknr.   : "
+                    f"{kamerstuknummer}"
                 )
 
         commissies = zaak.get(
@@ -397,7 +755,8 @@ def print_diagnostiek(inbreng):
 
         if not commissies:
             print(
-                "  Voortouw       : NIET GEVONDEN"
+                "  Voortouw       : "
+                "NIET GEVONDEN"
             )
 
         else:
@@ -414,15 +773,25 @@ def print_diagnostiek(inbreng):
 # ============================================================
 
 def main():
+    startdatum = get_startdatum()
+
     print(
-        f"Ophalen van maximaal {MAX_INBRENGEN} recente documenten "
-        f"van type '{DOCUMENTSOORT}'..."
+        "Ophalen van alle documenten van type "
+        f"'{DOCUMENTSOORT}' vanaf "
+        f"{startdatum.isoformat()}..."
+    )
+
+    print(
+        f"Terugkijkperiode: "
+        f"{TERUGKIJKDAGEN} dagen"
     )
 
     documenten = get_inbrengen()
 
+    print()
     print(
-        f"Gevonden: {len(documenten)} documenten"
+        f"Gevonden over {TERUGKIJKDAGEN} dagen: "
+        f"{len(documenten)} documenten"
     )
 
     resultaten = []
@@ -431,7 +800,9 @@ def main():
         documenten,
         start=1,
     ):
-        onderwerp = document.get("Onderwerp")
+        onderwerp = document.get(
+            "Onderwerp"
+        )
 
         print()
         print(
@@ -439,11 +810,17 @@ def main():
             f"Verwerken: {onderwerp}"
         )
 
-        inbreng = verwerk_inbreng(document)
+        inbreng = verwerk_inbreng(
+            document
+        )
 
-        resultaten.append(inbreng)
+        resultaten.append(
+            inbreng
+        )
 
-        print_diagnostiek(inbreng)
+        print_diagnostiek(
+            inbreng
+        )
 
     # Zorg dat data/ bestaat.
     OUTPUT_PATH.parent.mkdir(
@@ -451,7 +828,6 @@ def main():
         exist_ok=True,
     )
 
-    # JSON schrijven.
     with OUTPUT_PATH.open(
         "w",
         encoding="utf-8",
@@ -467,18 +843,19 @@ def main():
     print("=" * 80)
 
     print(
-        f"Klaar. {len(resultaten)} inbrengen opgeslagen in "
-        f"{OUTPUT_PATH}"
+        f"Klaar. {len(resultaten)} inbrengen "
+        f"opgeslagen in {OUTPUT_PATH}"
     )
 
-    # Extra harde controle voor onze diagnostische fase.
     if not OUTPUT_PATH.exists():
         raise RuntimeError(
-            f"Outputbestand is niet aangemaakt: {OUTPUT_PATH}"
+            "Outputbestand is niet aangemaakt: "
+            f"{OUTPUT_PATH}"
         )
 
     print(
-        f"Outputbestand gecontroleerd: {OUTPUT_PATH}"
+        f"Outputbestand gecontroleerd: "
+        f"{OUTPUT_PATH}"
     )
 
 

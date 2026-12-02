@@ -2,829 +2,1131 @@ import json
 from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any
 
 
-# ============================================================================
+# ============================================================
 # Configuratie
-# ============================================================================
+# ============================================================
 
-DATA_DIR = Path("data")
+DATA_DIR = Path(
+    "data"
+)
 
-INBRENGEN_CANDIDATES = [
-    DATA_DIR / "inbrengen_final.json",
-    DATA_DIR / "inbrengen.json",
-]
+INBRENGEN_PATH = DATA_DIR / (
+    "inbrengen_definitief.json"
+)
 
-EXACT_MATCH_CANDIDATES = [
-    DATA_DIR / "matches.json",
-    DATA_DIR / "overleggen_matches.json",
-    DATA_DIR / "matched_overleggen.json",
-]
+EXACTE_MATCHES_PATH = DATA_DIR / (
+    "matches.json"
+)
 
-AI_ASSESSMENT_CANDIDATES = [
-    DATA_DIR / "ai_assessments.json",
-    DATA_DIR / "ai_matches.json",
-    DATA_DIR / "ai_results.json",
-]
+QUESTION_SETS_PATH = DATA_DIR / (
+    "question_sets.json"
+)
 
-OUTPUT_PATH = DATA_DIR / "final_matches.json"
-OPENSTAAND_PATH = DATA_DIR / "openstaande_overleggen.json"
+OUTPUT_PATH = DATA_DIR / (
+    "final_matches.json"
+)
 
-# Alleen een expliciet positieve AI-beoordeling met voldoende zekerheid
-# mag een inbreng als beantwoord markeren.
-ACCEPTED_AI_CONFIDENCE = {
-    "hoog",
-    "high",
-}
+OPENSTAAND_PATH = DATA_DIR / (
+    "openstaande_overleggen.json"
+)
 
-POSITIVE_AI_STATUSES = {
-    "beantwoord_ai",
-    "ai_match",
-    "match",
-    "matched",
-    "zelfde_overleg",
-    "same_consultation",
-    "beantwoord",
-    "answered",
-    "true",
-    "ja",
-    "yes",
-}
-
-EXACT_MATCH_STATUSES = {
-    "beantwoord_exact",
-    "exact_match",
-    "matched",
-    "beantwoord",
-    "answered",
-}
+# Minimaal dit aantal unieke vragen moet overeenkomen om vast
+# te stellen dat een verslag bij de inbreng hoort.
+DEFAULT_VRAAGMATCHDREMPEL = 5
 
 
-# ============================================================================
-# JSON-helpers
-# ============================================================================
+# ============================================================
+# JSON inlezen
+# ============================================================
 
-def load_json(path: Path) -> Any:
+def load_json(path):
     """
-    Leest een JSON-bestand.
+    Leest een vereist JSON-bestand.
     """
 
-    try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError as exc:
+    if not path.exists():
         raise FileNotFoundError(
-            f"Vereist bestand niet gevonden: {path}"
-        ) from exc
+            f"Vereist bestand ontbreekt: {path}"
+        )
 
     try:
-        return json.loads(text)
+        return json.loads(
+            path.read_text(
+                encoding="utf-8"
+            )
+        )
+
     except json.JSONDecodeError as exc:
         raise ValueError(
             f"Ongeldige JSON in {path}: "
-            f"regel {exc.lineno}, kolom {exc.colno}: {exc.msg}"
+            f"regel {exc.lineno}, "
+            f"kolom {exc.colno}: "
+            f"{exc.msg}"
         ) from exc
 
 
-def find_existing_path(
-    candidates: list[Path],
-    required: bool = True,
-) -> Path | None:
+def verwacht_lijst(
+    data,
+    bronnaam,
+):
     """
-    Geeft het eerste bestaande bestand uit een lijst terug.
+    Controleert dat een invoerbestand een lijst bevat.
     """
 
-    for path in candidates:
-        if path.exists():
-            return path
-
-    if required:
-        options = "\n".join(f"  - {path}" for path in candidates)
-
-        raise FileNotFoundError(
-            "Geen geschikt invoerbestand gevonden. "
-            "Gecontroleerde paden:\n"
-            f"{options}"
+    if not isinstance(
+        data,
+        list,
+    ):
+        raise TypeError(
+            f"{bronnaam} moet op hoofdniveau "
+            "een JSON-lijst bevatten."
         )
+
+    return [
+        item
+        for item in data
+        if isinstance(
+            item,
+            dict,
+        )
+    ]
+
+
+def haal_paren_uit_question_sets(
+    data,
+):
+    """
+    Haalt de kandidatenparen uit question_sets.json.
+    """
+
+    if not isinstance(
+        data,
+        dict,
+    ):
+        raise TypeError(
+            "question_sets.json moet op "
+            "hoofdniveau een object bevatten."
+        )
+
+    paren = data.get(
+        "paren",
+        [],
+    )
+
+    if not isinstance(
+        paren,
+        list,
+    ):
+        raise TypeError(
+            "Het veld 'paren' in "
+            "question_sets.json moet een lijst zijn."
+        )
+
+    return [
+        paar
+        for paar in paren
+        if isinstance(
+            paar,
+            dict,
+        )
+    ]
+
+
+# ============================================================
+# Algemene helpers
+# ============================================================
+
+def normaliseer_id(
+    waarde,
+):
+    """
+    Normaliseert een document-ID voor indexering.
+    """
+
+    if waarde is None:
+        return None
+
+    resultaat = str(
+        waarde
+    ).strip().lower()
+
+    return resultaat or None
+
+
+def get_inbreng_id(
+    item,
+):
+    """
+    Leest het inbreng-ID uit de structuren die de huidige
+    pipeline produceert.
+    """
+
+    waarde = (
+        item.get(
+            "inbreng_document_id"
+        )
+        or item.get(
+            "document_id"
+        )
+    )
+
+    return normaliseer_id(
+        waarde
+    )
+
+
+def parse_datum(
+    waarde,
+):
+    """
+    Ondersteunt ISO-datums met of zonder tijdzone.
+    """
+
+    if not waarde:
+        return None
+
+    tekst = str(
+        waarde
+    ).strip()
+
+    try:
+        return datetime.fromisoformat(
+            tekst.replace(
+                "Z",
+                "+00:00",
+            )
+        ).date()
+
+    except ValueError:
+        pass
+
+    for formaat in (
+        "%Y-%m-%d",
+        "%d-%m-%Y",
+    ):
+        try:
+            return datetime.strptime(
+                tekst,
+                formaat,
+            ).date()
+
+        except ValueError:
+            continue
 
     return None
 
 
-def extract_list(
-    data: Any,
-    possible_keys: tuple[str, ...],
-    source_name: str,
-) -> list[dict]:
+def bereken_dagen_open(
+    inbreng,
+):
     """
-    Normaliseert verschillende mogelijke JSON-topstructuren naar een lijst.
-
-    Ondersteund:
-    - een JSON-lijst;
-    - een object met bijvoorbeeld 'inbrengen';
-    - een object met bijvoorbeeld 'matches' of 'results'.
+    Berekent het aantal kalenderdagen sinds de inbrengdatum.
     """
 
-    if isinstance(data, list):
-        return [
-            item
-            for item in data
-            if isinstance(item, dict)
-        ]
-
-    if isinstance(data, dict):
-        for key in possible_keys:
-            value = data.get(key)
-
-            if isinstance(value, list):
-                return [
-                    item
-                    for item in value
-                    if isinstance(item, dict)
-                ]
-
-    raise ValueError(
-        f"Onverwachte JSON-structuur in {source_name}. "
-        "Verwacht een lijst of een object met een van deze velden: "
-        f"{', '.join(possible_keys)}"
-    )
-
-
-def first_present(
-    item: dict,
-    paths: tuple[tuple[str, ...], ...],
-    default: Any = None,
-) -> Any:
-    """
-    Zoekt achtereenvolgens in mogelijke geneste veldpaden.
-
-    Voorbeeld:
-        first_present(
-            item,
-            (
-                ("inbreng_document_id",),
-                ("inbreng", "document_id"),
-            )
-        )
-    """
-
-    for path in paths:
-        current: Any = item
-        found = True
-
-        for key in path:
-            if not isinstance(current, dict) or key not in current:
-                found = False
-                break
-
-            current = current[key]
-
-        if found and current not in (None, ""):
-            return current
-
-    return default
-
-
-def normalize_text(value: Any) -> str:
-    """
-    Zet waarden om naar een gestandaardiseerde kleine tekstwaarde.
-    """
-
-    if value is None:
-        return ""
-
-    if isinstance(value, bool):
-        return "true" if value else "false"
-
-    return str(value).strip().lower()
-
-
-def normalize_id(value: Any) -> str | None:
-    """
-    Normaliseert een document-ID naar een vergelijkbare string.
-    """
-
-    if value is None:
-        return None
-
-    normalized = str(value).strip().lower()
-
-    return normalized or None
-
-
-# ============================================================================
-# Identifiers ophalen
-# ============================================================================
-
-INBRENG_ID_PATHS = (
-    ("inbreng_document_id",),
-    ("inbreng_id",),
-    ("document_id",),
-    ("inbreng", "document_id"),
-    ("inbreng", "id"),
-    ("inbreng", "Id"),
-)
-
-VERSLAG_ID_PATHS = (
-    ("verslag_document_id",),
-    ("verslag_id",),
-    ("antwoord_document_id",),
-    ("verslag", "document_id"),
-    ("verslag", "id"),
-    ("verslag", "Id"),
-)
-
-
-def get_inbreng_id(item: dict) -> str | None:
-    return normalize_id(
-        first_present(item, INBRENG_ID_PATHS)
-    )
-
-
-def get_verslag_id(item: dict) -> str | None:
-    return normalize_id(
-        first_present(item, VERSLAG_ID_PATHS)
-    )
-
-
-# ============================================================================
-# Datums
-# ============================================================================
-
-def parse_date(value: Any) -> date | None:
-    """
-    Ondersteunt onder meer:
-    - 2026-11-24
-    - 2026-11-24T00:00:00
-    - 2026-11-24T00:00:00Z
-    - 24-11-2026
-    """
-
-    if not value:
-        return None
-
-    text = str(value).strip()
-
-    formats = (
-        "%Y-%m-%d",
-        "%Y-%m-%dT%H:%M:%S",
-        "%Y-%m-%dT%H:%M:%S.%f",
-        "%Y-%m-%dT%H:%M:%SZ",
-        "%Y-%m-%dT%H:%M:%S.%fZ",
-        "%d-%m-%Y",
-    )
-
-    for fmt in formats:
-        try:
-            return datetime.strptime(text, fmt).date()
-        except ValueError:
-            pass
-
-    # Ondersteun ook ISO-waarden met tijdzone.
-    try:
-        return datetime.fromisoformat(
-            text.replace("Z", "+00:00")
-        ).date()
-    except ValueError:
-        return None
-
-
-def get_inbreng_date(inbreng: dict) -> date | None:
-    value = first_present(
-        inbreng,
-        (
-            ("datum",),
-            ("documentdatum",),
-            ("inbrengdatum",),
-            ("Date",),
-            ("Datum",),
-        ),
-    )
-
-    return parse_date(value)
-
-
-def calculate_days_open(inbreng: dict) -> int | None:
-    inbreng_date = get_inbreng_date(inbreng)
-
-    if inbreng_date is None:
-        return None
-
-    return max(0, (date.today() - inbreng_date).days)
-
-
-# ============================================================================
-# Exacte matches normaliseren
-# ============================================================================
-
-def exact_match_is_positive(match: dict) -> bool:
-    """
-    Bepaalt of een record een positieve deterministische match beschrijft.
-
-    Een expliciet false-resultaat wint altijd.
-    Als geen status aanwezig is, geldt de aanwezigheid van een verslag-ID
-    als positieve match. Daarmee ondersteunen we ook bestanden die alleen
-    gevonden matches bevatten.
-    """
-
-    explicit_boolean = first_present(
-        match,
-        (
-            ("is_match",),
-            ("matched",),
-            ("beantwoord",),
-            ("exact_match",),
-        ),
-    )
-
-    if explicit_boolean is not None:
-        if isinstance(explicit_boolean, bool):
-            return explicit_boolean
-
-        normalized = normalize_text(explicit_boolean)
-
-        if normalized in {"false", "nee", "no", "0"}:
-            return False
-
-        if normalized in {"true", "ja", "yes", "1"}:
-            return True
-
-    status = normalize_text(
-        first_present(
-            match,
-            (
-                ("status",),
-                ("match_status",),
-                ("resultaat",),
-            ),
+    inbrengdatum = parse_datum(
+        inbreng.get(
+            "datum"
         )
     )
 
-    if status:
-        return status in EXACT_MATCH_STATUSES
+    if inbrengdatum is None:
+        return None
 
-    return get_verslag_id(match) is not None
+    return max(
+        0,
+        (
+            date.today()
+            - inbrengdatum
+        ).days,
+    )
 
 
-def build_exact_match_index(
-    matches: list[dict],
-) -> dict[str, list[dict]]:
+def ouderdomscategorie(
+    dagen_open,
+):
     """
-    Groepeert positieve exacte matches per inbreng-ID.
+    Maakt een bruikbare categorie voor het toekomstige
+    dashboard.
     """
 
-    index: dict[str, list[dict]] = {}
+    if dagen_open is None:
+        return "datum_onbekend"
 
-    for position, match in enumerate(matches, start=1):
-        inbreng_id = get_inbreng_id(match)
+    if dagen_open <= 30:
+        return "0_30_dagen"
+
+    if dagen_open <= 60:
+        return "31_60_dagen"
+
+    if dagen_open <= 90:
+        return "61_90_dagen"
+
+    if dagen_open <= 180:
+        return "91_180_dagen"
+
+    if dagen_open <= 365:
+        return "181_365_dagen"
+
+    return "meer_dan_365_dagen"
+
+
+# ============================================================
+# Inbrengen valideren
+# ============================================================
+
+def valideer_unieke_inbrengen(
+    inbrengen,
+):
+    """
+    Iedere inbreng moet precies één document-ID hebben.
+    """
+
+    telling = Counter()
+    ontbrekend = []
+
+    for positie, inbreng in enumerate(
+        inbrengen,
+        start=1,
+    ):
+        inbreng_id = get_inbreng_id(
+            inbreng
+        )
 
         if inbreng_id is None:
-            print(
-                "WAARSCHUWING: exacte match overgeslagen, "
-                f"geen inbreng-ID gevonden op positie {position}."
+            ontbrekend.append(
+                positie
             )
             continue
 
-        if not exact_match_is_positive(match):
-            continue
+        telling[
+            inbreng_id
+        ] += 1
 
-        index.setdefault(inbreng_id, []).append(match)
-
-    return index
-
-
-# ============================================================================
-# AI-beoordelingen normaliseren
-# ============================================================================
-
-def get_ai_decision(assessment: dict) -> bool:
-    """
-    Leest een positieve/negatieve AI-beslissing uit verschillende mogelijke
-    veldnamen.
-    """
-
-    value = first_present(
-        assessment,
-        (
-            ("zelfde_overleg",),
-            ("same_consultation",),
-            ("is_match",),
-            ("match",),
-            ("beantwoord",),
-            ("resultaat",),
-            ("decision",),
-            ("status",),
-            ("beoordeling",),
-        ),
-    )
-
-    if isinstance(value, bool):
-        return value
-
-    normalized = normalize_text(value)
-
-    return normalized in POSITIVE_AI_STATUSES
-
-
-def get_ai_confidence(assessment: dict) -> str:
-    return normalize_text(
-        first_present(
-            assessment,
-            (
-                ("zekerheid",),
-                ("confidence",),
-                ("confidence_level",),
-            ),
-            default="",
-        )
-    )
-
-
-def ai_assessment_is_accepted(assessment: dict) -> bool:
-    """
-    Een AI-beoordeling wordt alleen geaccepteerd als:
-    1. het model expliciet een match vaststelt; en
-    2. de zekerheid 'hoog' of 'high' is.
-
-    Ontbrekende zekerheid wordt dus niet stilzwijgend geaccepteerd.
-    """
-
-    if not get_ai_decision(assessment):
-        return False
-
-    confidence = get_ai_confidence(assessment)
-
-    return confidence in ACCEPTED_AI_CONFIDENCE
-
-
-def build_ai_match_index(
-    assessments: list[dict],
-) -> dict[str, list[dict]]:
-    """
-    Groepeert geaccepteerde AI-matches per inbreng-ID.
-    """
-
-    index: dict[str, list[dict]] = {}
-
-    for position, assessment in enumerate(assessments, start=1):
-        inbreng_id = get_inbreng_id(assessment)
-
-        if inbreng_id is None:
-            print(
-                "WAARSCHUWING: AI-beoordeling overgeslagen, "
-                f"geen inbreng-ID gevonden op positie {position}."
-            )
-            continue
-
-        if not ai_assessment_is_accepted(assessment):
-            continue
-
-        index.setdefault(inbreng_id, []).append(assessment)
-
-    return index
-
-
-# ============================================================================
-# Matchinformatie bouwen
-# ============================================================================
-
-def get_match_reason(item: dict) -> Any:
-    return first_present(
-        item,
-        (
-            ("matchreden",),
-            ("match_reason",),
-            ("reden",),
-            ("motivering",),
-            ("reasoning",),
-            ("toelichting",),
-        ),
-    )
-
-
-def get_evidence(item):
-    """
-    Neemt beschikbaar bewijs over zonder nieuwe conclusies te construeren.
-    """
-
-    return {
-        "overlap_zaak_ids": first_present(
-            item,
-            (
-                ("overlap_zaak_ids",),
-                ("gemeenschappelijke_zaak_ids",),
-                ("matching_zaak_ids",),
-            ),
-            default=[],
-        ),
-        "overlap_kamerstuknummers": first_present(
-            item,
-            (
-                ("overlap_kamerstuknummers",),
-                ("matching_kamerstuknummers",),
-            ),
-            default=[],
-        ),
-        "bewijs_inbreng": first_present(
-            item,
-            (
-                ("bewijs_inbreng",),
-                ("evidence_inbreng",),
-            ),
-            default=[],
-        ),
-        "bewijs_verslag": first_present(
-            item,
-            (
-                ("bewijs_verslag",),
-                ("evidence_verslag",),
-            ),
-            default=[],
-        ),
-    }
-
-
-def compact_match_record(
-    item: dict,
-    method: str,
-) -> dict:
-    """
-    Bouwt één compacte matchverwijzing.
-    """
-
-    return {
-        "verslag_document_id": first_present(
-            item,
-            VERSLAG_ID_PATHS,
-        ),
-        "verslag_documentnummer": first_present(
-            item,
-            (
-                ("verslag_documentnummer",),
-                ("verslag", "documentnummer"),
-                ("verslag", "nummer"),
-                ("verslag", "Nummer"),
-            ),
-        ),
-        "verslag_titel": first_present(
-            item,
-            (
-                ("verslag_titel",),
-                ("verslag", "titel"),
-                ("verslag", "onderwerp"),
-                ("verslag", "Titel"),
-            ),
-        ),
-        "verslag_datum": first_present(
-            item,
-            (
-                ("verslag_datum",),
-                ("verslag", "datum"),
-                ("verslag", "documentdatum"),
-                ("verslag", "Datum"),
-            ),
-        ),
-        "methode": method,
-        "zekerheid": (
-            get_ai_confidence(item)
-            if method == "ai"
-            else "exact"
-        ),
-        "motivering": get_match_reason(item),
-        "bewijs": get_evidence(item),
-    }
-
-
-# ============================================================================
-# Definitieve records
-# ============================================================================
-
-def build_final_record(
-    inbreng: dict,
-    exact_matches: list[dict],
-    ai_matches: list[dict],
-) -> dict:
-    """
-    Prioriteit:
-    1. exacte match;
-    2. geaccepteerde AI-match;
-    3. geen antwoord gevonden.
-
-    AI overschrijft dus nooit een al gevonden exacte match.
-    """
-
-    result = dict(inbreng)
-
-    if exact_matches:
-        status = "beantwoord_exact"
-        selected_matches = [
-            compact_match_record(match, "exact")
-            for match in exact_matches
-        ]
-        match_method = "exact"
-
-    elif ai_matches:
-        status = "beantwoord_ai"
-        selected_matches = [
-            compact_match_record(match, "ai")
-            for match in ai_matches
-        ]
-        match_method = "ai"
-
-    else:
-        status = "geen_antwoord_gevonden"
-        selected_matches = []
-        match_method = None
-
-    result["definitieve_status"] = status
-    result["matchmethode"] = match_method
-    result["matches"] = selected_matches
-    result["aantal_matches"] = len(selected_matches)
-    result["dagen_open"] = (
-        calculate_days_open(inbreng)
-        if status == "geen_antwoord_gevonden"
-        else None
-    )
-
-    return result
-
-
-# ============================================================================
-# Validatie
-# ============================================================================
-
-def validate_unique_inbrengen(inbrengen: list[dict]) -> None:
-    ids: list[str] = []
-    missing_positions: list[int] = []
-
-    for position, inbreng in enumerate(inbrengen, start=1):
-        inbreng_id = get_inbreng_id(inbreng)
-
-        if inbreng_id is None:
-            missing_positions.append(position)
-        else:
-            ids.append(inbreng_id)
-
-    if missing_positions:
-        positions = ", ".join(
-            str(position)
-            for position in missing_positions[:20]
-        )
-
+    if ontbrekend:
         raise ValueError(
-            "Niet alle inbrengen hebben een document-ID. "
-            f"Ontbrekend op positie(s): {positions}"
+            "Niet alle definitieve inbrengen "
+            "hebben een document-ID. "
+            "Ontbrekend op positie(s): "
+            + ", ".join(
+                str(positie)
+                for positie in ontbrekend[
+                    :20
+                ]
+            )
         )
 
-    counts = Counter(ids)
-    duplicates = sorted(
+    dubbele_ids = [
         inbreng_id
-        for inbreng_id, count in counts.items()
-        if count > 1
-    )
+        for inbreng_id, aantal
+        in telling.items()
+        if aantal > 1
+    ]
 
-    if duplicates:
-        preview = ", ".join(duplicates[:10])
-
+    if dubbele_ids:
         raise ValueError(
             "Dubbele inbreng-ID's aangetroffen: "
-            f"{preview}"
+            + ", ".join(
+                dubbele_ids[
+                    :10
+                ]
+            )
         )
 
 
-# ============================================================================
-# Main
-# ============================================================================
+# ============================================================
+# Exacte matches
+# ============================================================
 
-def main() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+def bouw_exact_index(
+    matches,
+):
+    """
+    Indexeert records uit matches.json die door
+    match_overleggen.py als beantwoord_exact zijn aangemerkt.
+    """
 
-    inbrengen_path = find_existing_path(
-        INBRENGEN_CANDIDATES,
-        required=True,
-    )
-    exact_matches_path = find_existing_path(
-        EXACT_MATCH_CANDIDATES,
-        required=True,
-    )
-    ai_assessments_path = find_existing_path(
-        AI_ASSESSMENT_CANDIDATES,
-        required=False,
+    index = {}
+
+    for positie, match in enumerate(
+        matches,
+        start=1,
+    ):
+        inbreng_id = get_inbreng_id(
+            match
+        )
+
+        if inbreng_id is None:
+            print(
+                "WAARSCHUWING: matchrecord zonder "
+                f"inbreng-ID op positie {positie}."
+            )
+            continue
+
+        if (
+            match.get(
+                "status"
+            )
+            != "beantwoord_exact"
+        ):
+            continue
+
+        index[
+            inbreng_id
+        ] = match
+
+    return index
+
+
+def maak_exact_matchinformatie(
+    match,
+):
+    """
+    Maakt één compacte eindrepresentatie van een exacte match.
+    """
+
+    primair = match.get(
+        "primair_exact_antwoord"
     )
 
+    if not isinstance(
+        primair,
+        dict,
+    ):
+        antwoorden = match.get(
+            "exacte_antwoorden",
+            [],
+        )
+
+        if (
+            isinstance(
+                antwoorden,
+                list,
+            )
+            and antwoorden
+            and isinstance(
+                antwoorden[0],
+                dict,
+            )
+        ):
+            primair = antwoorden[
+                0
+            ]
+
+        else:
+            primair = {}
+
+    return {
+        "methode": "exact",
+        "verslag_document_id": (
+            primair.get(
+                "verslag_document_id"
+            )
+        ),
+        "verslag_documentnummer": (
+            primair.get(
+                "verslag_documentnummer"
+            )
+        ),
+        "verslag_datum": (
+            primair.get(
+                "verslag_datum"
+            )
+        ),
+        "verslag_titel": (
+            primair.get(
+                "verslag_titel"
+            )
+        ),
+        "verslag_onderwerp": (
+            primair.get(
+                "verslag_onderwerp"
+            )
+        ),
+        "matchende_zaak_ids": (
+            primair.get(
+                "matchende_zaak_ids",
+                [],
+            )
+        ),
+        "matchende_zaaknummers": (
+            primair.get(
+                "matchende_zaaknummers",
+                [],
+            )
+        ),
+        "matchende_kamerstuknummers": (
+            primair.get(
+                "matchende_kamerstuknummers",
+                [],
+            )
+        ),
+        "aantal_exacte_antwoorden": (
+            match.get(
+                "aantal_exacte_antwoorden",
+                len(
+                    match.get(
+                        "exacte_antwoorden",
+                        [],
+                    )
+                ),
+            )
+        ),
+    }
+
+
+# ============================================================
+# Deterministische vragenmatches
+# ============================================================
+
+def bouw_vragenmatch_index(
+    question_sets,
+    matchdrempel,
+):
+    """
+    Indexeert deterministische vragenmatches.
+
+    Alleen unieke matches uit letterlijke_matches tellen mee.
+    Dezelfde inbrengvraag of verslagvraag mag niet dubbel
+    worden gebruikt.
+    """
+
+    index = {}
+
+    for positie, paar in enumerate(
+        question_sets,
+        start=1,
+    ):
+        inbreng_id = get_inbreng_id(
+            paar
+        )
+
+        if inbreng_id is None:
+            print(
+                "WAARSCHUWING: vragenpaar zonder "
+                f"inbreng-ID op positie {positie}."
+            )
+            continue
+
+        if (
+            paar.get(
+                "status"
+            )
+            != "match_deterministisch"
+        ):
+            continue
+
+        matches = paar.get(
+            "letterlijke_matches",
+            [],
+        )
+
+        if not isinstance(
+            matches,
+            list,
+        ):
+            continue
+
+        geldige_matches = []
+        gebruikte_inbrengvragen = set()
+        gebruikte_verslagvragen = set()
+
+        for match in matches:
+            if not isinstance(
+                match,
+                dict,
+            ):
+                continue
+
+            inbreng_vraag_id = match.get(
+                "inbreng_vraag_id"
+            )
+
+            verslag_vraag_id = match.get(
+                "verslag_vraag_id"
+            )
+
+            if not inbreng_vraag_id:
+                continue
+
+            if not verslag_vraag_id:
+                continue
+
+            if (
+                inbreng_vraag_id
+                in gebruikte_inbrengvragen
+            ):
+                continue
+
+            if (
+                verslag_vraag_id
+                in gebruikte_verslagvragen
+            ):
+                continue
+
+            gebruikte_inbrengvragen.add(
+                inbreng_vraag_id
+            )
+
+            gebruikte_verslagvragen.add(
+                verslag_vraag_id
+            )
+
+            geldige_matches.append(
+                {
+                    "inbreng_vraag_id": (
+                        inbreng_vraag_id
+                    ),
+                    "verslag_vraag_id": (
+                        verslag_vraag_id
+                    ),
+                    "score": match.get(
+                        "score"
+                    ),
+                }
+            )
+
+        if (
+            len(geldige_matches)
+            < matchdrempel
+        ):
+            continue
+
+        index[
+            inbreng_id
+        ] = {
+            "paar": paar,
+            "geldige_matches": (
+                geldige_matches
+            ),
+        }
+
+    return index
+
+
+def maak_vragenmatchinformatie(
+    vragenmatch,
+    matchdrempel,
+):
+    """
+    Maakt één compacte eindrepresentatie van een
+    deterministische vragenmatch.
+    """
+
+    paar = vragenmatch[
+        "paar"
+    ]
+
+    geldige_matches = vragenmatch[
+        "geldige_matches"
+    ]
+
+    return {
+        "methode": "vragenmatch",
+        "verslag_document_id": (
+            paar.get(
+                "verslag_document_id"
+            )
+        ),
+        "verslag_documentnummer": (
+            paar.get(
+                "verslag_documentnummer"
+            )
+        ),
+        "verslag_datum": (
+            paar.get(
+                "verslag_datum"
+            )
+        ),
+        "verslag_titel": (
+            paar.get(
+                "verslag_titel"
+            )
+        ),
+        "verslag_onderwerp": (
+            paar.get(
+                "verslag_onderwerp"
+            )
+        ),
+        "kandidaatscore": (
+            paar.get(
+                "kandidaatscore"
+            )
+        ),
+        "matchdrempel": (
+            matchdrempel
+        ),
+        "aantal_vraagmatches": len(
+            geldige_matches
+        ),
+        "aantal_inbrengvragen": (
+            paar.get(
+                "aantal_inbrengvragen",
+                len(
+                    paar.get(
+                        "inbrengvragen",
+                        [],
+                    )
+                ),
+            )
+        ),
+        "aantal_verslagvragen": (
+            paar.get(
+                "aantal_verslagvragen",
+                len(
+                    paar.get(
+                        "verslagvragen",
+                        [],
+                    )
+                ),
+            )
+        ),
+        "vraagmatches": (
+            geldige_matches
+        ),
+    }
+
+
+# ============================================================
+# Definitieve records
+# ============================================================
+
+def maak_definitief_record(
+    inbreng,
+    exacte_match,
+    vragenmatch,
+    matchdrempel,
+):
+    """
+    Prioriteit:
+
+    1. exacte Zaak.Id-match;
+    2. deterministische vragenmatch;
+    3. openstaand.
+
+    Een vragenmatch overschrijft dus nooit een exacte match.
+    """
+
+    resultaat = dict(
+        inbreng
+    )
+
+    if exacte_match is not None:
+        status = "beantwoord_exact"
+
+        matchmethode = "exact"
+
+        matchinformatie = (
+            maak_exact_matchinformatie(
+                exacte_match
+            )
+        )
+
+    elif vragenmatch is not None:
+        status = (
+            "beantwoord_vragenmatch"
+        )
+
+        matchmethode = (
+            "vragenmatch"
+        )
+
+        matchinformatie = (
+            maak_vragenmatchinformatie(
+                vragenmatch=vragenmatch,
+                matchdrempel=matchdrempel,
+            )
+        )
+
+    else:
+        status = "openstaand"
+
+        matchmethode = None
+
+        matchinformatie = None
+
+    if status == "openstaand":
+        dagen_open = (
+            bereken_dagen_open(
+                inbreng
+            )
+        )
+
+        ouderdom = (
+            ouderdomscategorie(
+                dagen_open
+            )
+        )
+
+    else:
+        dagen_open = None
+        ouderdom = None
+
+    resultaat[
+        "definitieve_status"
+    ] = status
+
+    resultaat[
+        "matchmethode"
+    ] = matchmethode
+
+    resultaat[
+        "match"
+    ] = matchinformatie
+
+    resultaat[
+        "dagen_open"
+    ] = dagen_open
+
+    resultaat[
+        "ouderdomscategorie"
+    ] = ouderdom
+
+    return resultaat
+
+
+# ============================================================
+# Diagnostiek
+# ============================================================
+
+def print_diagnostiek(
+    record,
+):
+    """
+    Toont de definitieve status per inbreng.
+    """
+
+    print()
     print("=" * 80)
-    print("DEFINITIEVE MATCHES SAMENSTELLEN")
-    print("=" * 80)
-    print(f"Inbrengenbestand      : {inbrengen_path}")
-    print(f"Exacte matches        : {exact_matches_path}")
+
     print(
-        "AI-beoordelingen      : "
-        f"{ai_assessments_path or 'niet gevonden; lege AI-set gebruikt'}"
+        f"Inbreng-ID : "
+        f"{record.get('document_id')}"
     )
+
+    print(
+        f"Datum      : "
+        f"{record.get('datum')}"
+    )
+
+    print(
+        f"Onderwerp  : "
+        f"{record.get('onderwerp')}"
+    )
+
+    print(
+        f"Status     : "
+        f"{record.get('definitieve_status')}"
+    )
+
+    print(
+        f"Methode    : "
+        f"{record.get('matchmethode')}"
+    )
+
+    matchinformatie = record.get(
+        "match"
+    )
+
+    if isinstance(
+        matchinformatie,
+        dict,
+    ):
+        print(
+            f"Verslag    : "
+            f"{matchinformatie.get('verslag_documentnummer')}"
+        )
+
+        print(
+            f"Verslagdatum: "
+            f"{matchinformatie.get('verslag_datum')}"
+        )
+
+        if (
+            record.get(
+                "definitieve_status"
+            )
+            == "beantwoord_exact"
+        ):
+            print(
+                "Zaaknummers: "
+                + (
+                    ", ".join(
+                        matchinformatie.get(
+                            "matchende_zaaknummers",
+                            [],
+                        )
+                    )
+                    or "NIETS"
+                )
+            )
+
+        if (
+            record.get(
+                "definitieve_status"
+            )
+            == "beantwoord_vragenmatch"
+        ):
+            print(
+                "Vraagmatches: "
+                f"{matchinformatie.get('aantal_vraagmatches')}"
+            )
+
+            print(
+                "Matchdrempel: "
+                f"{matchinformatie.get('matchdrempel')}"
+            )
+
+    if (
+        record.get(
+            "definitieve_status"
+        )
+        == "openstaand"
+    ):
+        print(
+            f"Dagen open : "
+            f"{record.get('dagen_open')}"
+        )
+
+        print(
+            f"Categorie  : "
+            f"{record.get('ouderdomscategorie')}"
+        )
+
+
+# ============================================================
+# Main
+# ============================================================
+
+def main():
+    DATA_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    print("=" * 80)
+    print(
+        "DEFINITIEVE MATCHES SAMENSTELLEN"
+    )
+    print("=" * 80)
+
+    print(
+        f"Inbrengenbestand : "
+        f"{INBRENGEN_PATH}"
+    )
+
+    print(
+        f"Exacte matches   : "
+        f"{EXACTE_MATCHES_PATH}"
+    )
+
+    print(
+        f"Vragenmatches    : "
+        f"{QUESTION_SETS_PATH}"
+    )
+
     print()
 
-    inbrengen = extract_list(
-        load_json(inbrengen_path),
-        (
-            "inbrengen",
-            "results",
-            "items",
-            "data",
+    inbrengen = verwacht_lijst(
+        load_json(
+            INBRENGEN_PATH
         ),
-        str(inbrengen_path),
+        str(
+            INBRENGEN_PATH
+        ),
     )
 
-    exact_matches = extract_list(
-        load_json(exact_matches_path),
-        (
-            "matches",
-            "results",
-            "overleggen",
-            "items",
-            "data",
+    exacte_matches = verwacht_lijst(
+        load_json(
+            EXACTE_MATCHES_PATH
         ),
-        str(exact_matches_path),
+        str(
+            EXACTE_MATCHES_PATH
+        ),
     )
 
-    if ai_assessments_path:
-        ai_assessments = extract_list(
-            load_json(ai_assessments_path),
-            (
-                "assessments",
-                "matches",
-                "results",
-                "beoordelingen",
-                "items",
-                "data",
-            ),
-            str(ai_assessments_path),
+    question_sets_data = load_json(
+        QUESTION_SETS_PATH
+    )
+
+    question_sets = (
+        haal_paren_uit_question_sets(
+            question_sets_data
         )
-    else:
-        ai_assessments = []
+    )
 
-    validate_unique_inbrengen(inbrengen)
+    matchdrempel = (
+        question_sets_data.get(
+            "matchdrempel",
+            DEFAULT_VRAAGMATCHDREMPEL,
+        )
+    )
 
-    exact_index = build_exact_match_index(exact_matches)
-    ai_index = build_ai_match_index(ai_assessments)
+    if not isinstance(
+        matchdrempel,
+        int,
+    ):
+        raise TypeError(
+            "matchdrempel in question_sets.json "
+            "moet een geheel getal zijn."
+        )
 
-    final_records: list[dict] = []
+    if matchdrempel < 1:
+        raise ValueError(
+            "matchdrempel moet minimaal 1 zijn."
+        )
+
+    valideer_unieke_inbrengen(
+        inbrengen
+    )
+
+    exact_index = bouw_exact_index(
+        exacte_matches
+    )
+
+    vragenmatch_index = (
+        bouw_vragenmatch_index(
+            question_sets=question_sets,
+            matchdrempel=matchdrempel,
+        )
+    )
+
+    final_records = []
 
     for inbreng in inbrengen:
-        inbreng_id = get_inbreng_id(inbreng)
-
-        final_record = build_final_record(
-            inbreng=inbreng,
-            exact_matches=exact_index.get(inbreng_id, []),
-            ai_matches=ai_index.get(inbreng_id, []),
+        inbreng_id = get_inbreng_id(
+            inbreng
         )
 
-        final_records.append(final_record)
+        record = maak_definitief_record(
+            inbreng=inbreng,
+            exacte_match=exact_index.get(
+                inbreng_id
+            ),
+            vragenmatch=(
+                vragenmatch_index.get(
+                    inbreng_id
+                )
+            ),
+            matchdrempel=matchdrempel,
+        )
 
-    # Openstaande inbrengen: oudste eerst.
+        final_records.append(
+            record
+        )
+
+        print_diagnostiek(
+            record
+        )
+
     openstaande_records = [
         record
         for record in final_records
-        if record["definitieve_status"] == "geen_antwoord_gevonden"
+        if record.get(
+            "definitieve_status"
+        )
+        == "openstaand"
     ]
 
+    # Oudste openstaande inbreng eerst.
     openstaande_records.sort(
         key=lambda item: (
-            item.get("dagen_open") is None,
-            -(item.get("dagen_open") or 0),
-            str(item.get("documentnummer") or ""),
+            item.get(
+                "dagen_open"
+            )
+            is None,
+            -(
+                item.get(
+                    "dagen_open"
+                )
+                or 0
+            ),
+            str(
+                item.get(
+                    "document_id"
+                )
+                or ""
+            ),
         )
     )
 
-    generated_at = datetime.now(timezone.utc).isoformat()
+    gegenereerd_op = datetime.now(
+        timezone.utc
+    ).isoformat()
 
-    status_counts = Counter(
-        record["definitieve_status"]
+    statustelling = Counter(
+        record[
+            "definitieve_status"
+        ]
         for record in final_records
     )
 
+    ouderdomstelling = Counter(
+        record.get(
+            "ouderdomscategorie"
+        )
+        for record in openstaande_records
+    )
+
+    ouderdomstelling.pop(
+        None,
+        None,
+    )
+
     final_output = {
-        "gegenereerd_op": generated_at,
-        "aantal_inbrengen": len(final_records),
+        "gegenereerd_op": (
+            gegenereerd_op
+        ),
+        "matchdrempel_vragen": (
+            matchdrempel
+        ),
+        "aantal_inbrengen": len(
+            final_records
+        ),
         "samenvatting": {
-            "beantwoord_exact": status_counts.get(
-                "beantwoord_exact",
-                0,
+            "beantwoord_exact": (
+                statustelling.get(
+                    "beantwoord_exact",
+                    0,
+                )
             ),
-            "beantwoord_ai": status_counts.get(
-                "beantwoord_ai",
-                0,
+            "beantwoord_vragenmatch": (
+                statustelling.get(
+                    "beantwoord_vragenmatch",
+                    0,
+                )
             ),
-            "geen_antwoord_gevonden": status_counts.get(
-                "geen_antwoord_gevonden",
-                0,
+            "openstaand": (
+                statustelling.get(
+                    "openstaand",
+                    0,
+                )
             ),
         },
+        "openstaand_per_ouderdom": dict(
+            sorted(
+                ouderdomstelling.items()
+            )
+        ),
         "inbrengen": final_records,
     }
 
     openstaand_output = {
-        "gegenereerd_op": generated_at,
-        "aantal_openstaand": len(openstaande_records),
-        "inbrengen": openstaande_records,
+        "gegenereerd_op": (
+            gegenereerd_op
+        ),
+        "aantal_openstaand": len(
+            openstaande_records
+        ),
+        "openstaand_per_ouderdom": dict(
+            sorted(
+                ouderdomstelling.items()
+            )
+        ),
+        "inbrengen": (
+            openstaande_records
+        ),
     }
 
     OUTPUT_PATH.write_text(
@@ -845,24 +1147,46 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print("RESULTAAT")
-    print("-" * 80)
-    print(f"Inbrengen totaal      : {len(final_records)}")
-    print(
-        "Beantwoord exact      : "
-        f"{status_counts.get('beantwoord_exact', 0)}"
-    )
-    print(
-        "Beantwoord via AI     : "
-        f"{status_counts.get('beantwoord_ai', 0)}"
-    )
-    print(
-        "Geen antwoord gevonden: "
-        f"{status_counts.get('geen_antwoord_gevonden', 0)}"
-    )
     print()
-    print(f"Volledig resultaat    : {OUTPUT_PATH}")
-    print(f"Openstaand overzicht  : {OPENSTAAND_PATH}")
+    print("=" * 80)
+    print("RESULTAAT")
+    print("=" * 80)
+
+    print(
+        f"Inbrengen totaal         : "
+        f"{len(final_records)}"
+    )
+
+    print(
+        "Beantwoord exact         : "
+        f"{statustelling.get('beantwoord_exact', 0)}"
+    )
+
+    print(
+        "Beantwoord vragenmatch   : "
+        f"{statustelling.get('beantwoord_vragenmatch', 0)}"
+    )
+
+    print(
+        "Openstaand               : "
+        f"{statustelling.get('openstaand', 0)}"
+    )
+
+    print(
+        f"Matchdrempel vragen      : "
+        f"{matchdrempel}"
+    )
+
+    print()
+    print(
+        f"Volledig resultaat       : "
+        f"{OUTPUT_PATH}"
+    )
+
+    print(
+        f"Openstaand overzicht     : "
+        f"{OPENSTAAND_PATH}"
+    )
 
 
 if __name__ == "__main__":

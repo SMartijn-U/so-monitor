@@ -88,6 +88,9 @@ jobs:
       - name: Build question sets
         run: python src/build_question_sets.py
 
+      - name: Finalize matches
+        run: python src/finalize_matches.py
+
       # ======================================================
       # DIAGNOSTIEK
       # ======================================================

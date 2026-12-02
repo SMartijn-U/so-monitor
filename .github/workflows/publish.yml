@@ -91,6 +91,9 @@ jobs:
       - name: Finalize matches
         run: python src/finalize_matches.py
 
+      - name: Update match history
+        run: python src/update_match_history.py
+
       # ======================================================
       # DIAGNOSTIEK
       # ======================================================
@@ -108,4 +111,5 @@ jobs:
             data/ai_candidates.json
             data/ai_documents.json
             data/question_sets.json
+            data/match_history.json
           if-no-files-found: warn

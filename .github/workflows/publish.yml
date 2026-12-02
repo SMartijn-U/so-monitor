@@ -88,10 +88,11 @@ jobs:
       - name: Build question sets
         run: python src/build_question_sets.py
 
-      - name: Inspect question sets
+      - name: Summarize question sets
         run: |
           python - <<'PY'
           import json
+          from collections import Counter
           from pathlib import Path
 
           path = Path("data/question_sets.json")
@@ -103,10 +104,144 @@ jobs:
 
           data = json.loads(path.read_text(encoding="utf-8"))
 
+          if not isinstance(data, dict):
+              raise TypeError(
+                  "question_sets.json moet op hoofdniveau een object zijn."
+              )
+
+          paren = data.get("paren", [])
+
+          if not isinstance(paren, list):
+              raise TypeError(
+                  "Het veld 'paren' in question_sets.json moet een lijst zijn."
+              )
+
           print("=" * 100)
-          print("QUESTION SETS")
+          print("SAMENVATTING QUESTION SETS")
           print("=" * 100)
-          print(json.dumps(data, ensure_ascii=False, indent=2))
+          print(f"Matchdrempel : {data.get('matchdrempel')}")
+          print(f"Aantal paren : {len(paren)}")
+          print()
+
+          statussen = Counter(
+              paar.get("status", "status_ontbreekt")
+              for paar in paren
+          )
+
+          print("STATUSSEN")
+          print("-" * 100)
+
+          for status, aantal in sorted(statussen.items()):
+              print(f"{status}: {aantal}")
+
+          print()
+          print("=" * 100)
+          print("PAREN")
+          print("=" * 100)
+
+          for index, paar in enumerate(paren, start=1):
+              inbrengvragen = paar.get("inbrengvragen", [])
+              verslagvragen = paar.get("verslagvragen", [])
+
+              print()
+              print(f"PAAR {index}")
+              print("-" * 100)
+              print(
+                  "Inbreng-ID          : "
+                  f"{paar.get('inbreng_document_id')}"
+              )
+              print(
+                  "Verslag-ID          : "
+                  f"{paar.get('verslag_document_id')}"
+              )
+              print(
+                  "Inbreng             : "
+                  f"{paar.get('inbreng_onderwerp')}"
+              )
+              print(
+                  "Verslag             : "
+                  f"{paar.get('verslag_onderwerp')}"
+              )
+              print(
+                  "Kandidaatscore      : "
+                  f"{paar.get('kandidaatscore')}"
+              )
+              print(
+                  "Status              : "
+                  f"{paar.get('status')}"
+              )
+              print(
+                  "Aantal inbrengvragen: "
+                  f"{len(inbrengvragen)}"
+              )
+              print(
+                  "Aantal verslagvragen: "
+                  f"{len(verslagvragen)}"
+              )
+
+              print()
+              print("Velden op paarniveau:")
+
+              for key in paar.keys():
+                  value = paar.get(key)
+
+                  if isinstance(value, list):
+                      print(
+                          f"  - {key}: lijst met {len(value)} items"
+                      )
+                  elif isinstance(value, dict):
+                      print(
+                          f"  - {key}: object met velden "
+                          f"{list(value.keys())}"
+                      )
+                  else:
+                      text = str(value)
+
+                      if len(text) > 160:
+                          text = text[:157] + "..."
+
+                      print(f"  - {key}: {text}")
+
+              mogelijke_matchvelden = (
+                  "vraagmatches",
+                  "matches",
+                  "overeenkomsten",
+                  "matched_questions",
+                  "aantal_matches",
+                  "matchaantal",
+                  "matchscore",
+                  "redenen",
+                  "motivering",
+              )
+
+              gevonden_matchveld = False
+
+              for veld in mogelijke_matchvelden:
+                  if veld not in paar:
+                      continue
+
+                  gevonden_matchveld = True
+                  value = paar[veld]
+
+                  print()
+                  print(f"Inhoud veld '{veld}':")
+                  print(
+                      json.dumps(
+                          value,
+                          ensure_ascii=False,
+                          indent=2,
+                      )
+                  )
+
+              if not gevonden_matchveld:
+                  print()
+                  print(
+                      "Geen afzonderlijk matchveld aangetroffen "
+                      "onder de bekende veldnamen."
+                  )
+
+          print()
+          print("=" * 100)
           PY
 
       # ======================================================

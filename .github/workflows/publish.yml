@@ -69,6 +69,66 @@ jobs:
       - name: Prepare AI documents
         run: python src/prepare_ai_documents.py
 
+      - name: Inspect AI document pairs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/ai_documents.json")
+
+          data = json.loads(
+              path.read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          paren = data.get(
+              "paren",
+              []
+          )
+
+          print(f"Aantal paren: {len(paren)}")
+
+          for i, paar in enumerate(
+              paren,
+              start=1,
+          ):
+              print()
+              print("=" * 80)
+              print(f"PAAR {i}")
+              print(
+                  "Inbreng:",
+                  paar.get(
+                      "inbreng_onderwerp"
+                  )
+              )
+              print(
+                  "Verslag:",
+                  paar.get(
+                      "verslag_onderwerp"
+                  )
+              )
+              print(
+                  "Status:",
+                  paar.get(
+                      "status"
+                  )
+              )
+              print(
+                  "Inbreng-ID:",
+                  paar.get(
+                      "inbreng_document_id"
+                  )
+              )
+              print(
+                  "Verslag-ID:",
+                  paar.get(
+                      "verslag_document_id"
+                  )
+              )
+          PY
+
       - name: Build question sets
         run: python src/build_question_sets.py
 

@@ -501,7 +501,7 @@ def get_match_reason(item: dict) -> Any:
     )
 
 
-def get_evidence(item: t:
+def get_evidence(item):
     """
     Neemt beschikbaar bewijs over zonder nieuwe conclusies te construeren.
     """

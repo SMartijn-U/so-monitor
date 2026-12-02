@@ -69,6 +69,9 @@ jobs:
       - name: Prepare AI documents
         run: python src/prepare_ai_documents.py
 
+      - name: Build question sets
+        run: python src/build_question_sets.py
+
       - name: Upload diagnostic files
         if: always()
         uses: actions/upload-artifact@v4

@@ -88,8 +88,26 @@ jobs:
       - name: Build question sets
         run: python src/build_question_sets.py
 
-      - name: Finalize matches
-        run: python src/finalize_matches.py
+      - name: Inspect question sets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/question_sets.json")
+
+          if not path.exists():
+              raise FileNotFoundError(
+                  "data/question_sets.json is niet aangemaakt."
+              )
+
+          data = json.loads(path.read_text(encoding="utf-8"))
+
+          print("=" * 100)
+          print("QUESTION SETS")
+          print("=" * 100)
+          print(json.dumps(data, ensure_ascii=False, indent=2))
+          PY
 
       # ======================================================
       # DIAGNOSTIEK

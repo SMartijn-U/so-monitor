@@ -33,6 +33,10 @@ jobs:
       - name: Compile Python files
         run: python -m compileall -q src
 
+      # ======================================================
+      # INBRENGEN
+      # ======================================================
+
       - name: Get inbrengen
         run: python src/get_inbrengen.py
 
@@ -51,6 +55,10 @@ jobs:
       - name: Finalize inbrengen
         run: python src/finalize_inbrengen.py
 
+      # ======================================================
+      # VERSLAGEN
+      # ======================================================
+
       - name: Get verslagen
         run: python src/get_verslagen.py
 
@@ -60,8 +68,16 @@ jobs:
       - name: Resolve verslagen
         run: python src/resolve_verslagen.py
 
+      # ======================================================
+      # DETERMINISTISCHE MATCHING
+      # ======================================================
+
       - name: Match written consultations
         run: python src/match_overleggen.py
+
+      # ======================================================
+      # VERVOLGMATCHING VIA VRAGEN
+      # ======================================================
 
       - name: Build AI candidates
         run: python src/build_ai_candidates.py
@@ -69,68 +85,12 @@ jobs:
       - name: Prepare AI documents
         run: python src/prepare_ai_documents.py
 
-      - name: Inspect AI document pairs
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          path = Path("data/ai_documents.json")
-
-          data = json.loads(
-              path.read_text(
-                  encoding="utf-8"
-              )
-          )
-
-          paren = data.get(
-              "paren",
-              []
-          )
-
-          print(f"Aantal paren: {len(paren)}")
-
-          for i, paar in enumerate(
-              paren,
-              start=1,
-          ):
-              print()
-              print("=" * 80)
-              print(f"PAAR {i}")
-              print(
-                  "Inbreng:",
-                  paar.get(
-                      "inbreng_onderwerp"
-                  )
-              )
-              print(
-                  "Verslag:",
-                  paar.get(
-                      "verslag_onderwerp"
-                  )
-              )
-              print(
-                  "Status:",
-                  paar.get(
-                      "status"
-                  )
-              )
-              print(
-                  "Inbreng-ID:",
-                  paar.get(
-                      "inbreng_document_id"
-                  )
-              )
-              print(
-                  "Verslag-ID:",
-                  paar.get(
-                      "verslag_document_id"
-                  )
-              )
-          PY
-
       - name: Build question sets
         run: python src/build_question_sets.py
+
+      # ======================================================
+      # DIAGNOSTIEK
+      # ======================================================
 
       - name: Upload diagnostic files
         if: always()
@@ -138,6 +98,11 @@ jobs:
         with:
           name: schriftelijke-overleggen-diagnostics
           path: |
+            data/inbrengen_definitief.json
+            data/verslagen_met_zaken.json
+            data/matches.json
+            data/openstaande_inbrengen.json
             data/ai_candidates.json
-            data/ai_compact.json
+            data/ai_documents.json
+            data/question_sets.json
           if-no-files-found: warn

@@ -1,0 +1,2097 @@
+{
+  "versie": 1,
+  "bijgewerkt_op": "2026-12-03T10:18:30.532652+00:00",
+  "bewaarperiode_dagen": 365,
+  "aantal_inbrengen": 52,
+  "inbrengen": [
+    {
+      "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
+      "datum": "2026-12-02T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk over leg over monitoring Integraal Zorgakkoord (IZA) en Aanvullend Zorg- en Welzijnsakkoord (AZWA): 2-meting en vooruitblik (Kamerstuk 31765-1020)",
+      "zaken": [
+        {
+          "zaak_id": "2c190155-0cc9-4c30-b548-e1e4001b93b7",
+          "zaaknummer": "2026Z21032",
+          "soort": "Brief regering",
+          "titel": "Kwaliteit van zorg ",
+          "onderwerp": "Monitoring Integraal Zorgakkoord (IZA) en Aanvullend Zorg- en Welzijnsakkoord (AZWA): 2-meting en vooruitblik",
+          "gestart_op": "2026-10-05T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 1020,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "4e897532-2eb8-418e-9fae-f033c9eed743",
+              "nummer": 31765,
+              "toevoeging": null,
+              "titel": "Kwaliteit van zorg ",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "31765-1020"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "f2a245bf-1c96-4fd2-9ceb-f9ce77e4cd46",
+      "datum": "2026-12-02T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Geestelijke gezondheidszorg",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over o.a. de motie van het lid Vliegenthart c.s. over voor 2027 alsnog het aantal opleidingsplaatsen voor gz-psychologen vaststellen op 1.240 (Kamerstuk 25424-795)",
+      "zaken": [
+        {
+          "zaak_id": "04da2d5d-2f2d-49cc-9de7-cf841ff39baa",
+          "zaaknummer": "2026Z22015",
+          "soort": "Brief regering",
+          "titel": "Arbeidsmarktbeleid en opleidingen zorgsector",
+          "onderwerp": "Uitvoering van de motie van het lid Vliegenthart c.s. over voor 2027 alsnog het aantal opleidingsplaatsen voor gz-psychologen vaststellen op 1.240 (Kamerstuk 25424-795) en de motie van het lid Diederik van Dijk c.s. over een passende overgangsregeling voor de groep K&J-psychologen die niet aan de slag kunnen als gz-psycholoog (Kamerstuk 29282-638)",
+          "gestart_op": "2026-10-12T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 663,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "001a2730-0258-4e47-bae6-50d4e8edf8ff",
+              "nummer": 29282,
+              "toevoeging": null,
+              "titel": "Arbeidsmarktbeleid en opleidingen zorgsector",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29282-663"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "9917a08c-cebb-46f1-be0b-b4dc79595104",
+      "datum": "2026-12-01T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over het rapport van de Inspectie Overheidsinformatie en Erfgoed ‘Toegang tot overheidsinformatie in het gedrang; Urgente knelpunten in de overbrenging van papieren en digitale archieven’ (Kamerstuk 36889-16)",
+      "zaken": [
+        {
+          "zaak_id": "6050ff28-69b9-4c7e-9ee0-770cbfe569d4",
+          "zaaknummer": "2026Z24448",
+          "soort": "Brief regering",
+          "titel": "Wijziging van de Archiefwet 1995 ter verruiming van de mogelijkheden om archiefbescheiden die in een archiefbewaarplaats berusten en die persoonsgegevens bevatten, ter raadpleging en gebruik beschikbaar te stellen",
+          "onderwerp": "Rapport van de Inspectie Overheidsinformatie en Erfgoed ‘Toegang tot overheidsinformatie in het gedrang; Urgente knelpunten in de overbrenging van papieren en digitale archieven’ ",
+          "gestart_op": "2026-11-09T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 16,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "e57ec0f3-f54a-482c-8615-82088d8b4454",
+              "nummer": 36889,
+              "toevoeging": null,
+              "titel": "Wijziging van de Archiefwet 1995 ter verruiming van de mogelijkheden om archiefbescheiden die in een archiefbewaarplaats berusten en die persoonsgegevens bevatten, ter raadpleging en gebruik beschikbaar te stellen",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36889-16"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "95287bbc-85d2-41ec-9495-ce0a8570e183",
+      "datum": "2026-12-01T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Initiatiefnota van het lid Inge van Dijk over grip op de Kameragenda",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de initiatiefnota van het lid Inge van Dijk over grip op de Kameragenda (Kamerstuk 37050)",
+      "zaken": [
+        {
+          "zaak_id": "95111148-7a00-40b5-b6b5-79902f2cb39f",
+          "zaaknummer": "2026Z23468",
+          "soort": "Initiatiefnota",
+          "titel": "Initiatiefnota van het lid Inge van Dijk over grip op de Kameragenda",
+          "onderwerp": "Initiatiefnota van het lid Inge van Dijk over grip op de Kameragenda",
+          "gestart_op": "2026-10-29T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 0,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "41dbe459-0e47-469c-97b7-f8242f0c8569",
+              "nummer": 37050,
+              "toevoeging": null,
+              "titel": "Initiatiefnota van het lid Inge van Dijk over grip op de Kameragenda",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "37050-0"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3816ffe5-e8ae-478a-88b4-5901d43f1a60",
+              "naam": "commissie voor de Werkwijze",
+              "afkorting": "WERK",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "bfb9716f-9e5c-4107-a5d7-f8b2b081fb25",
+      "datum": "2026-12-01T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag schriftelijk overleg over de geannoteerde Agenda Milieuraad 11 december 2026",
+      "zaken": [
+        {
+          "zaak_id": "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae",
+          "zaaknummer": "2026Z26018",
+          "soort": "Brief regering",
+          "titel": null,
+          "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
+          "gestart_op": "2026-11-24T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": -1,
+          "kamerstukdossiers": [],
+          "kamerstuknummers": [],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
+              "afkorting": "I&W",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "dbc26212-1452-4728-afe3-4051a87c25c3",
+      "datum": "2026-11-27T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over verslag Energieraad 29 oktober 2026 (Luxemburg)",
+      "zaken": [
+        {
+          "zaak_id": "a9c88887-42ab-4c11-990c-7b89fefd3c1a",
+          "zaaknummer": "2026Z25462",
+          "soort": "Brief regering",
+          "titel": null,
+          "onderwerp": "Verslag Energieraad 29 oktober 2026 (Luxemburg)",
+          "gestart_op": "2026-11-18T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": -1,
+          "kamerstukdossiers": [],
+          "kamerstuknummers": [],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "4e2ced14-ec17-43f1-8b5f-4eadc05b4589",
+              "naam": "vaste commissie voor Klimaat en Groene Groei",
+              "afkorting": "K&GG",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "a3c3e658-7964-4362-a691-bba0a0307648",
+      "datum": "2026-11-26T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Tabaksbeleid",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over de verzamelbrief over tabaksontmoedigingsbeleid (Kamerstuk 32011-140)",
+      "zaken": [
+        {
+          "zaak_id": "1a883542-76f9-4201-9955-356a7a52ce91",
+          "zaaknummer": "2026Z21152",
+          "soort": "Brief regering",
+          "titel": "Tabaksbeleid",
+          "onderwerp": "Verzamelbrief tabaksontmoedigingsbeleid",
+          "gestart_op": "2026-10-06T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 140,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "5e47a85c-de1b-4455-9389-e3a01359abc7",
+              "nummer": 32011,
+              "toevoeging": null,
+              "titel": "Tabaksbeleid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "32011-140"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "588da4cc-31a9-47e7-a856-94081142c105",
+      "datum": "2026-11-25T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Geestelijke gezondheidszorg",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over toekomst mentale gezondheid en ggz (Kamerstuk 25424-820)",
+      "zaken": [
+        {
+          "zaak_id": "94f603ca-a283-4d38-8782-6afa918aa391",
+          "zaaknummer": "2026Z20938",
+          "soort": "Brief regering",
+          "titel": "Geestelijke gezondheidszorg",
+          "onderwerp": "Toekomst mentale gezondheid en ggz",
+          "gestart_op": "2026-10-02T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 820,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "46498ea8-4f0c-4067-9241-678cb564bb31",
+              "nummer": 25424,
+              "toevoeging": null,
+              "titel": "Geestelijke gezondheidszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "25424-820"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "d207d681-73ee-4e9a-8e1d-f6eba1cfc5ea",
+      "datum": "2026-11-25T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Maatregelen verkeersveiligheid",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over het ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen (Kamerstuk 29398, nr. 1255)",
+      "zaken": [
+        {
+          "zaak_id": "ae18c3e8-028e-4d41-819b-03033fe8de53",
+          "zaaknummer": "2026Z25093",
+          "soort": "Brief regering",
+          "titel": "Maatregelen verkeersveiligheid",
+          "onderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
+          "gestart_op": "2026-11-16T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 1255,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "967e86a3-2266-45a9-afad-43bcdd95f470",
+              "nummer": 29398,
+              "toevoeging": null,
+              "titel": "Maatregelen verkeersveiligheid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29398-1255"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
+              "afkorting": "I&W",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "ad97b205-701c-4ffa-88e6-0120f7e0c3c2",
+      "datum": "2026-11-23T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over de achtste rapportage Europees Handvest voor regionale talen of talen van minderheden (Kamerstuk 37020-VI-7)",
+      "zaken": [
+        {
+          "zaak_id": "94f04b1f-b661-4535-afbe-4ec4db5da545",
+          "zaaknummer": "2026Z21180",
+          "soort": "Brief regering",
+          "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027",
+          "onderwerp": "Achtste rapportage Europees Handvest voor regionale talen of talen van minderheden",
+          "gestart_op": "2026-10-06T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 7,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "bb13cc99-8243-43dc-9f3a-5658b0f22ded",
+              "nummer": 37020,
+              "toevoeging": "VII",
+              "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "37020-VII-7"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "177eb895-6307-4268-94f6-a0f80dc3e358",
+              "naam": "vaste commissie voor Binnenlandse Zaken",
+              "afkorting": "BiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "7d5b573e-661e-49c8-bfed-02e7696c9452",
+      "datum": "2026-11-19T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over beleidsagenda medische technologie - MedTech2035 (Kamerstuk 32805-191)",
+      "zaken": [
+        {
+          "zaak_id": "37c5d1bf-7254-4459-b3e2-7c7df417d087",
+          "zaaknummer": "2026Z22936",
+          "soort": "Brief regering",
+          "titel": "Hulpmiddelenbeleid in de gezondheidszorg",
+          "onderwerp": "Beleidsagenda medische technologie - MedTech2035",
+          "gestart_op": "2026-10-26T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 191,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "0241c7d7-071e-4a90-993c-45b100006ad9",
+              "nummer": 32805,
+              "toevoeging": null,
+              "titel": "Hulpmiddelenbeleid in de gezondheidszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "32805-191"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "67b17e19-89bc-45ac-9d68-bf6723e1b4e4",
+      "datum": "2026-11-19T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Wijziging van de Wet veiligheid en kwaliteit lichaamsmateriaal, de Wet op de orgaandonatie en enkele andere wetten in verband met ontwikkelingen in de lichaamsmateriaaldonatiepraktijk (Wet actualisering lichaamsmateriaalwetgeving)",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over ontwikkelingen op het gebied van lichaamsmateriaal (Kamerstuk 36516-19)",
+      "zaken": [
+        {
+          "zaak_id": "3a6fe88a-d741-495b-8df2-ebab671940dc",
+          "zaaknummer": "2026Z23001",
+          "soort": "Brief regering",
+          "titel": "Wijziging van de Wet veiligheid en kwaliteit lichaamsmateriaal, de Wet op de orgaandonatie en enkele andere wetten in verband met ontwikkelingen in de lichaamsmateriaaldonatiepraktijk (Wet actualisering lichaamsmateriaalwetgeving)",
+          "onderwerp": "Ontwikkelingen op het gebied van lichaamsmateriaal",
+          "gestart_op": "2026-10-26T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 19,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "c33bbbf2-7cb5-4644-950c-f6603c80ab2f",
+              "nummer": 36516,
+              "toevoeging": null,
+              "titel": "Wijziging van de Wet veiligheid en kwaliteit lichaamsmateriaal, de Wet op de orgaandonatie en enkele andere wetten in verband met ontwikkelingen in de lichaamsmateriaaldonatiepraktijk (Wet actualisering lichaamsmateriaalwetgeving)",
+              "citeertitel": "Wet actualisering lichaamsmateriaalwetgeving",
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36516-19"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "12762158-5ed7-46d1-86ba-e99e7917080e",
+      "datum": "2026-11-19T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Dierenwelzijn",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
+      "zaken": [
+        {
+          "zaak_id": "277f527c-9628-4ab8-a215-9a73f413ecbc",
+          "zaaknummer": "2026Z18668",
+          "soort": "Brief regering",
+          "titel": "Dierenwelzijn",
+          "onderwerp": "Voorhang ontwerp-AMvB dierwaardige veehouderij",
+          "gestart_op": "2026-09-11T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1481,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "317daec7-73bf-4e93-bb84-f8b47d860d43",
+              "nummer": 28286,
+              "toevoeging": null,
+              "titel": "Dierenwelzijn",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "28286-1481"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+              "afkorting": "LVVN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "7357f4e4-2490-42f4-88bc-bdeee8823ac1",
+      "datum": "2026-11-18T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over moties en toezegging over schoolpleinen, staat schooltoiletten, middelen verduurzaming schoolgebouwen (Kamerstuk 36692-29)",
+      "zaken": [
+        {
+          "zaak_id": "ec5ecda1-429e-49d8-918b-9adcd0f76b59",
+          "zaaknummer": "2026Z22406",
+          "soort": "Brief regering",
+          "titel": "Wijziging van diverse onderwijswetten voor een meer planmatige en doelmatige aanpak van de onderwijshuisvesting in het primair en het voortgezet onderwijs (Wet planmatige aanpak onderwijshuisvesting)",
+          "onderwerp": "Moties en toezegging over schoolpleinen, staat schooltoiletten, middelen verduurzaming schoolgebouwen",
+          "gestart_op": "2026-10-15T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 29,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "f0347090-74c2-4d5a-b54c-7e9682532c61",
+              "nummer": 36692,
+              "toevoeging": null,
+              "titel": "Wijziging van diverse onderwijswetten voor een meer planmatige en doelmatige aanpak van de onderwijshuisvesting in het primair en het voortgezet onderwijs (Wet planmatige aanpak onderwijshuisvesting)",
+              "citeertitel": "Wet planmatige aanpak onderwijshuisvesting",
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36692-29"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "c48bea53-e256-441b-91c0-064d76493d31",
+      "datum": "2026-11-17T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over uitkomst gesprekken over vertrouwelijk delen informatie aan de cao-tafel ter uitvoering van de motie van het lid Moorman (Kamerstuk 27923-541)",
+      "zaken": [
+        {
+          "zaak_id": "59c375ed-e260-4d68-ba8c-3da3f61e44d8",
+          "zaaknummer": "2026Z22434",
+          "soort": "Brief regering",
+          "titel": "Werken in het onderwijs",
+          "onderwerp": "Uitkomst gesprekken over vertrouwelijk delen informatie aan de cao-tafel ter uitvoering van de motie van het lid Moorman (Kamerstuk 27923-521)",
+          "gestart_op": "2026-10-15T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 541,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "6c07a8dc-2427-44eb-b010-2b58eee0e0e9",
+              "nummer": 27923,
+              "toevoeging": null,
+              "titel": "Werken in het onderwijs",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "27923-541"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "276e7ed6-f7b5-49cc-a321-d9f62aabceff",
+      "datum": "2026-11-17T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over voortgangsbrief Nationale Dementiestrategie (Kamerstuk 25424-822)",
+      "zaken": [
+        {
+          "zaak_id": "e984d274-be77-4f12-a13a-3803299132ae",
+          "zaaknummer": "2026Z21998",
+          "soort": "Brief regering",
+          "titel": "Geestelijke gezondheidszorg",
+          "onderwerp": "Voortgangsbrief Nationale Dementiestrategie",
+          "gestart_op": "2026-10-12T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 822,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "46498ea8-4f0c-4067-9241-678cb564bb31",
+              "nummer": 25424,
+              "toevoeging": null,
+              "titel": "Geestelijke gezondheidszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "25424-822"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "dcb4b75f-0ea6-4cd4-b932-98eb8d6b72b3",
+      "datum": "2026-11-12T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over rijksbrede Quantumstrategie (Kamerstuk 33009-192)",
+      "zaken": [
+        {
+          "zaak_id": "8b491e03-fe9e-4ae7-9e90-0abf6a5991c0",
+          "zaaknummer": "2026Z20997",
+          "soort": "Brief regering",
+          "titel": "Innovatiebeleid",
+          "onderwerp": "Rijksbrede Quantumstrategie",
+          "gestart_op": "2026-10-05T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 192,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "e9708c5d-0fc6-464b-bc1d-75f3ea595d0c",
+              "nummer": 33009,
+              "toevoeging": null,
+              "titel": "Innovatiebeleid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "33009-192"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "efa465a4-b808-48be-9717-7bc6be10a062",
+      "datum": "2026-11-10T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Gemeenschappelijke regelingen van Regionaal Historische Centra ",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over wijziging gemeenschappelijke regelingen elf Regionaal Historische Centra (Kamerstuk 36804-2)",
+      "zaken": [
+        {
+          "zaak_id": "a8b7e9a7-5119-4530-b3fb-55a15d0c46ed",
+          "zaaknummer": "2026Z21264",
+          "soort": "Brief regering",
+          "titel": "Gemeenschappelijke regelingen van Regionaal Historische Centra ",
+          "onderwerp": "Wijziging gemeenschappelijke regelingen elf Regionaal Historische Centra",
+          "gestart_op": "2026-10-06T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 2,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "b33f7543-d606-4f06-ba02-c101ee912d3f",
+              "nummer": 36804,
+              "toevoeging": null,
+              "titel": "Gemeenschappelijke regelingen van Regionaal Historische Centra ",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36804-2"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "91d230e9-c5a7-4ef4-8782-987c47582242",
+      "datum": "2026-11-06T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over RIVM-briefrapport 'PFAS in bloed van volwassenen in Nederland' (Kamerstuk 35334-484)",
+      "zaken": [
+        {
+          "zaak_id": "57b832eb-0a10-430d-9568-668113cc4e74",
+          "zaaknummer": "2026Z20399",
+          "soort": "Brief regering",
+          "titel": "Problematiek rondom stikstof en PFAS",
+          "onderwerp": "RIVM-briefrapport 'PFAS in bloed van volwassenen in Nederland'",
+          "gestart_op": "2026-09-29T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 484,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "120e72b4-99db-44a2-af37-970356753ce5",
+              "nummer": 35334,
+              "toevoeging": null,
+              "titel": "Problematiek rondom stikstof en PFAS",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "35334-484"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "9f3ca29c-771b-42d7-afd9-f81839854362",
+      "datum": "2026-11-06T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over strafrechtelijke aanpak Veilig Publieke Taak waaronder de herziene Eenduidige Landelijke Afspraken (Kamerstuk 28684-866)",
+      "zaken": [
+        {
+          "zaak_id": "b01da762-6aab-41f8-8fd4-63d92ada9903",
+          "zaaknummer": "2026Z20523",
+          "soort": "Brief regering",
+          "titel": "Naar een veiliger samenleving",
+          "onderwerp": "Strafrechtelijke aanpak Veilig Publieke Taak waaronder de herziene Eenduidige Landelijke Afspraken",
+          "gestart_op": "2026-09-30T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 866,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "c0b66ee7-11bf-4283-9491-7f4618df866e",
+              "nummer": 28684,
+              "toevoeging": null,
+              "titel": "Naar een veiliger samenleving",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "28684-866"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "14cac666-51cb-4154-80da-9b0e2eeb5014",
+              "naam": "vaste commissie voor Justitie en Veiligheid",
+              "afkorting": "J&V",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "33500dc9-9562-4e2c-a876-649fe5490a55",
+      "datum": "2026-11-05T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over RIVM-onderzoek naar vraaguitval in de ouderenzorg (Kamerstuk 29389-188)",
+      "zaken": [
+        {
+          "zaak_id": "4acbe297-1adc-486f-99ac-394f70f6a8db",
+          "zaaknummer": "2026Z17854",
+          "soort": "Brief regering",
+          "titel": "Vergrijzing en het integrale ouderenbeleid",
+          "onderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
+          "gestart_op": "2026-09-03T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 188,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "1fca74fe-db91-4085-87a2-82a9e66a44aa",
+              "nummer": 29389,
+              "toevoeging": null,
+              "titel": "Vergrijzing en het integrale ouderenbeleid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29389-188"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "331588a1-7b7a-4558-ac38-737b1ef0bbef",
+      "datum": "2026-11-05T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+      "zaken": [
+        {
+          "zaak_id": "6945b521-fac1-4172-8bc1-36ff1a6c5df7",
+          "zaaknummer": "2026Z23335",
+          "soort": "Brief regering",
+          "titel": "Europese Raad",
+          "onderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+          "gestart_op": "2026-10-28T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 2470,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "0eccfde6-9d74-4bf8-9fdb-9af73f6d8063",
+              "nummer": 21501,
+              "toevoeging": "20",
+              "titel": "Europese Raad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-20-2470"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "c58607ca-914d-4c14-b911-76ee39ca3dda",
+              "naam": "vaste commissie voor Europese Zaken",
+              "afkorting": "EU",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "11d20d54-4c9e-4fb0-b7d5-3a554afc495c",
+      "datum": "2026-11-04T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+      "zaken": [
+        {
+          "zaak_id": "cbc32c77-85f2-4961-b81a-bbf584e70b51",
+          "zaaknummer": "2026Z19295",
+          "soort": "Brief regering",
+          "titel": "Problematiek rondom asbest",
+          "onderwerp": "Voortgang implementatie Asbestrichtlijn",
+          "gestart_op": "2026-09-18T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 203,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "4a102135-a878-428b-9e6c-239561239cea",
+              "nummer": 25834,
+              "toevoeging": null,
+              "titel": "Problematiek rondom asbest",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "25834-203"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "b18e6abf-15b8-445f-a177-e1823ee63424",
+              "naam": "vaste commissie voor Sociale Zaken en Werkgelegenheid",
+              "afkorting": "SZW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "06379fe0-5ef7-4f5b-af69-690d495cf16b",
+      "datum": "2026-11-04T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over routekaart voor de toekomst van de postmarkt (Kamerstuk 35423-23)",
+      "zaken": [
+        {
+          "zaak_id": "4385b59e-921e-480b-a942-89d04e4a233f",
+          "zaaknummer": "2026Z17513",
+          "soort": "Brief regering",
+          "titel": "Wijziging van de Postwet 2009 in verband met de wijziging van de toegangsregulering van postvervoerders tot een landelijk netwerk voor postaanbieding, de borging van de continuïteit van de universele postdienst, de flexibilisering van de eisen aan de universele postdienst en de bescherming van de arbeidspositie van postbezorgers",
+          "onderwerp": "Routekaart voor de toekomst van de postmarkt",
+          "gestart_op": "2026-09-01T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 23,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "bc942858-607c-4ac7-86f8-db050f260142",
+              "nummer": 35423,
+              "toevoeging": null,
+              "titel": "Wijziging van de Postwet 2009 in verband met de wijziging van de toegangsregulering van postvervoerders tot een landelijk netwerk voor postaanbieding, de borging van de continuïteit van de universele postdienst, de flexibilisering van de eisen aan de universele postdienst en de bescherming van de arbeidspositie van postbezorgers",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "35423-23"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "b3418fdf-3caa-49ef-9270-6fe57a6a8501",
+              "naam": "vaste commissie voor Economische Zaken",
+              "afkorting": "EZ",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "7b825a89-a883-4b64-b07b-c674899241b4",
+      "datum": "2026-11-03T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over toegang tot nieuwe ziektemodificerende behandelingen voor de ziekte van Alzheimer (Kamerstuk 25424-818)",
+      "zaken": [
+        {
+          "zaak_id": "6a0185a1-3bbf-4277-9022-edefde34f1d2",
+          "zaaknummer": "2026Z17582",
+          "soort": "Brief regering",
+          "titel": "Geestelijke gezondheidszorg",
+          "onderwerp": "Toegang tot nieuwe ziektemodificerende behandelingen voor de ziekte van Alzheimer",
+          "gestart_op": "2026-09-01T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 818,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "46498ea8-4f0c-4067-9241-678cb564bb31",
+              "nummer": 25424,
+              "toevoeging": null,
+              "titel": "Geestelijke gezondheidszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "25424-818"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "ba34a1d9-72bd-48fc-925a-eacb4b1231a4",
+      "datum": "2026-11-02T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over gezamenlijke opgave Defensie en VWS (Kamerstuk 30821-355)",
+      "zaken": [
+        {
+          "zaak_id": "f9316a1d-8f57-4c80-8c7d-a0c30660abfb",
+          "zaaknummer": "2026Z20079",
+          "soort": "Brief regering",
+          "titel": "Nationale Veiligheid",
+          "onderwerp": "Gezamenlijke opgave Defensie en VWS",
+          "gestart_op": "2026-09-25T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 355,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "379b2a58-900a-4069-bdd0-b0e5724b7b44",
+              "nummer": 30821,
+              "toevoeging": null,
+              "titel": "Nationale Veiligheid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "30821-355"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "0a4cd602-3327-47e1-afa1-7c9c2276e368",
+      "datum": "2026-10-29T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Nieuwe bepalingen met betrekking tot de medezeggenschap van cliënten in zorginstellingen (Wet medezeggenschap cliënten zorginstellingen 2018) ",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de reactie op verzoek commissie over evaluatie van de Wet medezeggenschap cliënten zorginstellingen 2018 (Kamerstuk 34858-48)",
+      "zaken": [
+        {
+          "zaak_id": "cd425119-0c95-4a3e-9707-cbc42dfb16d9",
+          "zaaknummer": "2026Z17572",
+          "soort": "Brief regering",
+          "titel": "Nieuwe bepalingen met betrekking tot de medezeggenschap van cliënten in zorginstellingen (Wet medezeggenschap cliënten zorginstellingen 2018) ",
+          "onderwerp": "Reactie op verzoek commissie over evaluatie van de Wet medezeggenschap cliënten zorginstellingen 2018",
+          "gestart_op": "2026-09-01T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 48,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "b8c998a7-45cc-4619-8380-1066891c6e57",
+              "nummer": 34858,
+              "toevoeging": null,
+              "titel": "Nieuwe bepalingen met betrekking tot de medezeggenschap van cliënten in zorginstellingen (Wet medezeggenschap cliënten zorginstellingen 2018) ",
+              "citeertitel": "Wet medezeggenschap cliënten zorginstellingen 2018",
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "34858-48"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "f85546a2-8c67-430d-95e2-88c8e6ecf50a",
+      "datum": "2026-10-19T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over onderzoek vermogensgrenzen kwijtschelding lokale belastingen (Kamerstuk 24515-846)",
+      "zaken": [
+        {
+          "zaak_id": "a8f64a7c-0b82-44d8-800b-33f41a4b44a9",
+          "zaaknummer": "2026Z18770",
+          "soort": "Brief regering",
+          "titel": "Preventie en bestrijding van stille armoede en sociale uitsluiting",
+          "onderwerp": "Onderzoek vermogensgrenzen kwijtschelding lokale belastingen",
+          "gestart_op": "2026-09-14T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 846,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "c668df96-1f76-4f8d-8a33-f2790aef69b5",
+              "nummer": 24515,
+              "toevoeging": null,
+              "titel": "Preventie en bestrijding van stille armoede en sociale uitsluiting",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "24515-846"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "177eb895-6307-4268-94f6-a0f80dc3e358",
+              "naam": "vaste commissie voor Binnenlandse Zaken",
+              "afkorting": "BiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "91e13274-3360-4959-851d-55796a9d340c",
+      "datum": "2026-10-14T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over voortgang van de aanpak van geweld tegen vrouwen, huiselijk geweld en kindermishandeling (Kamerstuk 34843-133)",
+      "zaken": [
+        {
+          "zaak_id": "3d380e4e-9e17-4fc1-95d7-15e104931b29",
+          "zaaknummer": "2026Z15697",
+          "soort": "Brief regering",
+          "titel": "Seksuele intimidatie en geweld",
+          "onderwerp": "Voortgang van de aanpak van geweld tegen vrouwen, huiselijk geweld en kindermishandeling",
+          "gestart_op": "2026-07-03T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 133,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "53c0767a-a728-4632-8f54-018306dad70d",
+              "nummer": 34843,
+              "toevoeging": null,
+              "titel": "Seksuele intimidatie en geweld",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "34843-133"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "63939fbe-5073-467b-b599-310b83de22f3",
+      "datum": "2026-10-13T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over afspraken over het verscherpen van de aanspraak, een passende behandelduur en het verbeteren van het inzicht in de wachttijden met betrekking tot geestelijke gezondheidszorg (GGZ) (Kamerstuk 25424-817)",
+      "zaken": [
+        {
+          "zaak_id": "edb6583b-6088-499a-9f2e-7ea0484a81cb",
+          "zaaknummer": "2026Z16223",
+          "soort": "Brief regering",
+          "titel": "Geestelijke gezondheidszorg",
+          "onderwerp": "Afspraken over het verscherpen van de aanspraak, een passende behandelduur en het verbeteren van het inzicht in de wachttijden met betrekking tot geestelijke gezondheidszorg (GGZ)",
+          "gestart_op": "2026-07-14T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 817,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "46498ea8-4f0c-4067-9241-678cb564bb31",
+              "nummer": 25424,
+              "toevoeging": null,
+              "titel": "Geestelijke gezondheidszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "25424-817"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "da692298-5f35-4bb6-8aa8-57bf5a9b3eed",
+      "datum": "2026-10-12T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de toekomst palliatieve zorg en ondersteuning (Kamerstuk 29509-100)",
+      "zaken": [
+        {
+          "zaak_id": "5556e1ba-cba4-4e72-a7b8-e176cfc1780f",
+          "zaaknummer": "2026Z13248",
+          "soort": "Brief regering",
+          "titel": "Palliatieve zorg",
+          "onderwerp": "Toekomst palliatieve zorg en ondersteuning",
+          "gestart_op": "2026-06-16T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 100,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "070fcdb2-b4f4-44c3-b9e5-8cca1458817e",
+              "nummer": 29509,
+              "toevoeging": null,
+              "titel": "Palliatieve zorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29509-100"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "dee2bdff-f89f-4985-8cd9-796f104bb68d",
+      "datum": "2026-10-12T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over internationale AI Strategie (Kamerstuk 26643-1543)",
+      "zaken": [
+        {
+          "zaak_id": "5a481137-a1af-4cea-a247-e1d0a78cc556",
+          "zaaknummer": "2026Z15760",
+          "soort": "Brief regering",
+          "titel": "Informatie- en communicatietechnologie (ICT)",
+          "onderwerp": "Internationale AI Strategie",
+          "gestart_op": "2026-07-03T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1543,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "nummer": 26643,
+              "toevoeging": null,
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "26643-1543"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "420d57ec-c463-47be-8621-cb6e16d84c4b",
+      "datum": "2026-10-07T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Huwelijks- en gezinsmigratie",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over het plan tegen huwelijkse gevangenschap van Nederlanders in het buitenland (Kamerstuk 32175-72)",
+      "zaken": [
+        {
+          "zaak_id": "12232027-d78c-452d-87c0-19e6042bede2",
+          "zaaknummer": "2026Z17017",
+          "soort": "Brief regering",
+          "titel": "Huwelijks- en gezinsmigratie",
+          "onderwerp": "Plan tegen huwelijkse gevangenschap van Nederlanders in het buitenland",
+          "gestart_op": "2026-08-19T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 72,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "24c40143-ca1b-4db6-a8db-a375531f5012",
+              "nummer": 32175,
+              "toevoeging": null,
+              "titel": "Huwelijks- en gezinsmigratie",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "32175-72"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+              "naam": "vaste commissie voor Buitenlandse Zaken",
+              "afkorting": "BuZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "5f3d5084-fec4-4b64-8cc9-99054a4082e7",
+      "datum": "2026-10-01T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2026",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. onderwijs in Caribisch Nederland (Kamerstuk 36800-VIII-182)",
+      "zaken": [
+        {
+          "zaak_id": "1041115b-1c38-4412-9758-6bdb6ad54396",
+          "zaaknummer": "2026Z15773",
+          "soort": "Brief regering",
+          "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2026",
+          "onderwerp": "Onderwijs in Caribisch Nederland",
+          "gestart_op": "2026-07-03T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 182,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "9328b7e9-f9e5-4fdb-a380-1b64eac8417c",
+              "nummer": 36800,
+              "toevoeging": "VIII",
+              "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2026",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36800-VIII-182"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "1872331a-d924-43e5-b5dd-0ea8522f8354",
+      "datum": "2026-09-25T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over RIVM-rapport ‘Risicoscan internationale dreigingen voor de Nederlandse volksgezondheid’ (Kamerstuk 32793-912)",
+      "zaken": [
+        {
+          "zaak_id": "bbf11d02-cb60-4d2a-8b2f-43485a02dbe4",
+          "zaaknummer": "2026Z15023",
+          "soort": "Brief regering",
+          "titel": "Preventief gezondheidsbeleid",
+          "onderwerp": "RIVM-rapport ‘Risicoscan internationale dreigingen voor de Nederlandse volksgezondheid’",
+          "gestart_op": "2026-06-30T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 912,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "50d11205-3994-4165-aa30-92d018f02f02",
+              "nummer": 32793,
+              "toevoeging": null,
+              "titel": "Preventief gezondheidsbeleid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "32793-912"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "56e3ed73-5430-4e34-8965-b65ca315bfa8",
+      "datum": "2026-09-24T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over cloudbeleid (O.a. Kamerstuk 26643-1542)",
+      "zaken": [
+        {
+          "zaak_id": "a026d83d-df4b-49ae-8046-46aeb4be9a95",
+          "zaaknummer": "2026Z15745",
+          "soort": "Brief regering",
+          "titel": "Informatie- en communicatietechnologie (ICT)",
+          "onderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
+          "gestart_op": "2026-07-03T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1542,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "nummer": 26643,
+              "toevoeging": null,
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "26643-1542"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "7236bcee-45fc-4205-b530-ce84ab663f54",
+      "datum": "2026-09-23T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over uitkomsten van het bestuurlijk overleg over staalslakken op 18 juni 2026 (Kamerstuk 30015-153)",
+      "zaken": [
+        {
+          "zaak_id": "5c9411be-1457-4ae1-b714-2781ba2f726e",
+          "zaaknummer": "2026Z15528",
+          "soort": "Brief regering",
+          "titel": "Bodembeleid",
+          "onderwerp": "Uitkomsten van het bestuurlijk overleg over staalslakken op 18 juni 2026",
+          "gestart_op": "2026-07-02T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 153,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "e0308737-851a-4074-934f-2c193a4e3c44",
+              "nummer": 30015,
+              "toevoeging": null,
+              "titel": "Bodembeleid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "30015-153"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
+              "afkorting": "I&W",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "680bcda9-fc46-4b7a-8a6c-bd9f58456b42",
+      "datum": "2026-09-21T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de initiatiefnota van de leden Van der Werf, Becker, Mutluer en Bruyning over het stoppen van geweld tegen vrouwen (Kamerstuk 36811)",
+      "zaken": [
+        {
+          "zaak_id": "0cf339bd-deaf-4f2b-a6df-ee9ad2d6acf7",
+          "zaaknummer": "2025Z16804",
+          "soort": "Initiatiefnota",
+          "titel": "Initiatiefnota van de leden Van der Werf, Becker, Mutluer en Bruyning over het stoppen van geweld tegen vrouwen",
+          "onderwerp": "Initiatiefnota van de leden Van der Werf, Becker, Mutluer en Bruyning over het stoppen van geweld tegen vrouwen",
+          "gestart_op": "2025-09-12T00:00:00+02:00",
+          "vergaderjaar": "2024-2025",
+          "volgnummer": 0,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "09c08d50-72df-420e-9955-9b72feedc448",
+              "nummer": 36811,
+              "toevoeging": null,
+              "titel": "Initiatiefnota van de leden Van der Werf, Becker, Mutluer en Bruyning over het stoppen van geweld tegen vrouwen",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36811-0"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "14cac666-51cb-4154-80da-9b0e2eeb5014",
+              "naam": "vaste commissie voor Justitie en Veiligheid",
+              "afkorting": "J&V",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "5e300097-cc82-426c-a22e-d3032980e9ec",
+      "datum": "2026-09-21T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026 (Kamerstuk 21501-32-1834)",
+      "zaken": [
+        {
+          "zaak_id": "d61334a1-552d-4d66-a7a3-0d39199ae7ad",
+          "zaaknummer": "2026Z18748",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+          "gestart_op": "2026-09-14T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1834,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "nummer": 21501,
+              "toevoeging": "32",
+              "titel": "Landbouw- en Visserijraad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-32-1834"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+              "afkorting": "LVVN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "43d8d6a9-42c9-40d7-890c-5a115eed8d2f",
+      "datum": "2026-09-18T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over initiatiefnota van de leden Inge van Dijk Grinwis en Struijs over een toekomstbestendig giftenstelsel (002)",
+      "zaken": [
+        {
+          "zaak_id": "b5f1da68-3ee8-4d0d-adf7-b1e0af89087f",
+          "zaaknummer": "2026Z14369",
+          "soort": "Initiatiefnota",
+          "titel": "Initiatiefnota van de leden Inge van Dijk, Grinwis en Struijs over een toekomstbestendig giftenstelsel",
+          "onderwerp": "Initiatiefnota van de leden Inge van Dijk, Grinwis en Struijs over een toekomstbestendig giftenstelsel",
+          "gestart_op": "2026-06-24T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 0,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "a8a095d2-e7b2-43fb-92f4-194e02b32628",
+              "nummer": 36969,
+              "toevoeging": null,
+              "titel": "Initiatiefnota van de leden Inge van Dijk, Grinwis en Struijs over een toekomstbestendig giftenstelsel",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36969-0"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d38afba0-042f-4f3b-b0c8-b2df24eba6a7",
+              "naam": "vaste commissie voor Financiën",
+              "afkorting": "FIN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "cac805bb-9e66-44a8-8d2e-5fb91cf1430e",
+      "datum": "2026-09-18T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van schriftelijk overleg over initiatiefnota van het lid Dassen over kunstmatige intelligentie (Kamerstuk 36974)",
+      "zaken": [
+        {
+          "zaak_id": "a89e2aca-c90a-4335-b132-9cf33f869855",
+          "zaaknummer": "2026Z14609",
+          "soort": "Initiatiefnota",
+          "titel": "Initiatiefnota van het lid Dassen over kunstmatige intelligentie",
+          "onderwerp": "Initiatiefnota van het lid Dassen over kunstmatige intelligentie",
+          "gestart_op": "2026-06-25T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 0,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "43e5e03e-9085-4a82-8f95-f4f6261fe0d9",
+              "nummer": 36974,
+              "toevoeging": null,
+              "titel": "Initiatiefnota van het lid Dassen over kunstmatige intelligentie",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36974-0"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "3a70e4c3-9a70-4b0a-8f04-024de580ef79",
+      "datum": "2026-09-17T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de wijziging van het Besluit kwaliteit leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met de introductie van toezicht op het stelsel van certificering voor het registreren van de energieprestatie van woningen en gebouwen (Kamerstuk 28325-321)",
+      "zaken": [
+        {
+          "zaak_id": "6efc8328-4f28-4d74-880f-2939c8df3638",
+          "zaaknummer": "2026Z14006",
+          "soort": "Brief regering",
+          "titel": "Bouwregelgeving",
+          "onderwerp": "Wijziging van het Besluit kwaliteit leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met de introductie van toezicht op het stelsel van certificering voor het registreren van de energieprestatie van woningen en gebouwen",
+          "gestart_op": "2026-06-22T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 321,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "13e27ccb-e4f0-4c1d-9772-0014c7f2cafd",
+              "nummer": 28325,
+              "toevoeging": null,
+              "titel": "Bouwregelgeving",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "28325-321"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "48c117dc-4dd3-410e-ac30-14437c2a2f08",
+              "naam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+              "afkorting": "VRO",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "2e68868e-13a0-4ca7-8e71-6bddc9467faa",
+      "datum": "2026-09-17T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Gezondheid en milieu",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
+      "zaken": [
+        {
+          "zaak_id": "a2927290-43a9-4bd5-8742-c38dc9f069fb",
+          "zaaknummer": "2026Z15292",
+          "soort": "Brief regering",
+          "titel": "Gezondheid en milieu",
+          "onderwerp": "Derde advies Expertgroep Gezondheid IJmond",
+          "gestart_op": "2026-07-01T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 377,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "a49a7830-02bf-4219-9a5e-97991032e0e4",
+              "nummer": 28089,
+              "toevoeging": null,
+              "titel": "Gezondheid en milieu",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "28089-377"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
+              "afkorting": "I&W",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "a65e4639-c1f5-424f-a8cc-8cdd6f81b4bd",
+      "datum": "2026-09-16T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over Nationale Werkagenda Vrouwengezondheid",
+      "zaken": [
+        {
+          "zaak_id": "583d0e96-0aa0-453d-866a-3320e365b792",
+          "zaaknummer": "2026Z14527",
+          "soort": "Brief regering",
+          "titel": "Kwaliteit van zorg ",
+          "onderwerp": "Nationale werkagenda vrouwengezondheid",
+          "gestart_op": "2026-06-25T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 986,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "4e897532-2eb8-418e-9fae-f033c9eed743",
+              "nummer": 31765,
+              "toevoeging": null,
+              "titel": "Kwaliteit van zorg ",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "31765-986"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "ba6bf0a2-136c-4bf0-968f-99c5d2324111",
+      "datum": "2026-09-07T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "onderwerp": "Inbreng schriftelijk overleg Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "zaken": [
+        {
+          "zaak_id": "e6680020-85ca-491f-aeca-a5b120e591fa",
+          "zaaknummer": "2026Z13726",
+          "soort": "Brief regering",
+          "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "onderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "gestart_op": "2026-06-18T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 262,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "nummer": 33835,
+              "toevoeging": null,
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "33835-262"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+              "afkorting": "LVVN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "76bd3be8-8b3b-44ca-9f72-b29cb9fec16b",
+      "datum": "2026-09-02T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Algemene Vergadering der Verenigde Naties",
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg het verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025 (Kamerstuk 26150-241)",
+      "zaken": [
+        {
+          "zaak_id": "86e85a1b-2530-4a4b-9251-069375b7f363",
+          "zaaknummer": "2026Z17396",
+          "soort": "Brief regering",
+          "titel": "Algemene Vergadering der Verenigde Naties",
+          "onderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
+          "gestart_op": "2026-08-28T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 248,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "nummer": 26150,
+              "toevoeging": null,
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "26150-248"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+              "naam": "vaste commissie voor Buitenlandse Zaken",
+              "afkorting": "BuZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        },
+        {
+          "zaak_id": "eee827c4-e556-420d-a9ec-c19d44ae5e37",
+          "zaaknummer": "2025Z19648",
+          "soort": "Brief regering",
+          "titel": "Algemene Vergadering der Verenigde Naties",
+          "onderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
+          "gestart_op": "2025-11-11T00:00:00+01:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 241,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "nummer": 26150,
+              "toevoeging": null,
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "26150-241"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+              "naam": "vaste commissie voor Buitenlandse Zaken",
+              "afkorting": "BuZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "4b923343-b043-43ac-b07d-66f2e4bd0aa6",
+      "datum": "2026-07-20T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+      "zaken": [
+        {
+          "zaak_id": "0e05d235-c17c-46c5-89dd-7a6aeb37dab1",
+          "zaaknummer": "2026Z16239",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+          "gestart_op": "2026-07-15T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1827,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "nummer": 21501,
+              "toevoeging": "32",
+              "titel": "Landbouw- en Visserijraad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-32-1827"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+              "afkorting": "LVVN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "c1e2d05f-66b0-4747-aed7-2d2a96e34a0d",
+      "datum": "2026-07-14T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over o.a. de geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+      "zaken": [
+        {
+          "zaak_id": "aa4af5f1-c76f-4dbc-8949-fc6536fa7037",
+          "zaaknummer": "2026Z16118",
+          "soort": "Brief regering",
+          "titel": "Milieuraad",
+          "onderwerp": "Geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+          "gestart_op": "2026-07-10T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1041,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "nummer": 21501,
+              "toevoeging": "08",
+              "titel": "Milieuraad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-08-1041"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
+              "afkorting": "I&W",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "4f85642a-7a89-4df1-a317-30e2edda9ec8",
+      "datum": "2026-06-25T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over het Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36945-VIII-1)",
+      "zaken": [
+        {
+          "zaak_id": "fd0fcf47-2cc8-471c-806f-565270566b0c",
+          "zaaknummer": "2026Z08558",
+          "soort": "Brief regering",
+          "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+          "onderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+          "gestart_op": "2026-05-20T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "54c4df6f-6ce7-44d3-bd34-013c5b4d55b4",
+              "nummer": 36945,
+              "toevoeging": "VIII",
+              "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "36945-VIII-1"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
+              "afkorting": "OCW",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "437688e0-ed9f-478e-a7e9-555c9ce40640",
+      "datum": "2026-06-10T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg inzake inrichting toezicht op de naleving van de AI-verordening",
+      "zaken": [
+        {
+          "zaak_id": "0165a2ae-b3bc-4b84-9e12-7d99f00be78e",
+          "zaaknummer": "2026Z08421",
+          "soort": "Brief regering",
+          "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+          "onderwerp": "Inrichting toezicht op de naleving van de AI-verordening",
+          "gestart_op": "2026-04-20T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 4318,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "nummer": 22112,
+              "toevoeging": null,
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "22112-4318"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "bac9e6b1-088d-401f-92ce-e5f3a73d5140",
+      "datum": "2026-04-16T00:00:00+02:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Herziening Zorgstelsel",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over 'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa)(Kamerstuk 29689-1327) ",
+      "zaken": [
+        {
+          "zaak_id": "e62eefbf-0e88-41e4-af1e-e4dd864caa11",
+          "zaaknummer": "2026Z06759",
+          "soort": "Brief regering",
+          "titel": "Herziening Zorgstelsel",
+          "onderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
+          "gestart_op": "2026-04-01T00:00:00+02:00",
+          "vergaderjaar": "2025-2026",
+          "volgnummer": 1327,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "ff16d5db-669f-4a18-b1ed-ad919e2bdd6a",
+              "nummer": 29689,
+              "toevoeging": null,
+              "titel": "Herziening Zorgstelsel",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29689-1327"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "acf22e96-e97c-4cc1-b527-da4a9301ffff",
+      "datum": "2025-12-10T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over het Rapport ‘Van Kwetsbaar naar weerbaar. Geleerde lessen uit dreigende acute en langdurige uitval van uitbestede ICT-dienstverlening bij overheidsorganisaties.' (Kamerstuk 29362-388)",
+      "zaken": [
+        {
+          "zaak_id": "8bc090c2-1d74-42d9-a309-766973512770",
+          "zaaknummer": "2025Z16797",
+          "soort": "Brief regering",
+          "titel": "Modernisering van de overheid",
+          "onderwerp": "Rapport ‘Van Kwetsbaar naar weerbaar. Geleerde lessen uit dreigende acute en langdurige uitval van uitbestede ICT-dienstverlening bij overheidsorganisaties.’",
+          "gestart_op": "2025-09-12T00:00:00+02:00",
+          "vergaderjaar": "2024-2025",
+          "volgnummer": 388,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "92f633db-e5fd-4231-b277-8d4d80d6f1a8",
+              "nummer": 29362,
+              "toevoeging": null,
+              "titel": "Modernisering van de overheid",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29362-388"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+              "naam": "vaste commissie voor Digitale Zaken",
+              "afkorting": "DiZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -89,6 +89,24 @@ jobs:
       - name: Filter active inbrengen
         run: python src/filter_active_inbrengen.py
 
+      - name: Update inbrengen cache
+        run: python src/update_inbrengen_cache.py
+
+      - name: Commit inbrengen cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -f data/inbrengen_cache.json
+
+          if git diff --cached --quiet -- data/inbrengen_cache.json; then
+            echo "Geen wijzigingen in inbrengen_cache.json."
+            exit 0
+          fi
+
+          git commit -m "Update written consultation input cache"
+          git push
+
       - name: Extract Kamerstuk numbers
         run: python src/extract_kamerstuknummers.py
 

@@ -86,6 +86,9 @@ jobs:
       - name: Get inbrengen
         run: python src/get_inbrengen.py
 
+      - name: Filter active inbrengen
+        run: python src/filter_active_inbrengen.py
+
       - name: Extract Kamerstuk numbers
         run: python src/extract_kamerstuknummers.py
 

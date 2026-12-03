@@ -146,7 +146,9 @@ jobs:
       - name: Semantic question matching
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python src/semantic_question_matcher.py
+          PYTHONUNBUFFERED: "1"
+        run: python -u src/semantic_question_matcher.py
+
 
       - name: Finalize matches
         run: python src/finalize_matches.py

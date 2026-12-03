@@ -11,17 +11,24 @@ DATA_DIR = Path(
     "data"
 )
 
+# Bij aanvang bevat dit bestand uitsluitend de recente
+# verslagrecords die in deze workflowrun zijn geresolved.
+#
+# Aan het einde overschrijft dit script hetzelfde bestand met
+# de volledige combinatie van cache + recente resultaten.
 CURRENT_PATH = DATA_DIR / (
     "verslagen_met_zaken.json"
 )
 
+# Persistente cache die tussen workflowruns in de repository
+# wordt bewaard.
 CACHE_PATH = DATA_DIR / (
     "verslagen_cache.json"
 )
 
 CACHE_VERSIE = 1
 
-# De verslagcache sluit aan op de huidige monitorperiode.
+# De verslagcache sluit aan op de monitorperiode.
 BEWAARDAGEN = 365
 
 
@@ -113,6 +120,12 @@ def parse_datum(
 ):
     """
     Zet een ISO-datum om naar datetime.date.
+
+    Ondersteunt onder meer:
+
+        2026-12-03
+        2026-12-03T00:00:00+01:00
+        2026-12-03T00:00:00Z
     """
 
     if not waarde:
@@ -167,37 +180,32 @@ def get_document_id(
 
 
 # ============================================================
-# Huidige resolved verslagen laden
+# Lijst met verslagen valideren
 # ============================================================
 
-def laad_huidige_verslagen():
+def valideer_verslagenlijst(
+    data,
+    bronnaam,
+):
     """
-    Leest de output van resolve_verslagen.py.
+    Controleert dat een gegevensbron een lijst met unieke
+    verslagrecords bevat.
 
-    Verwachte structuur:
-        [
-            {...},
-            {...}
-        ]
+    Retourneert de gevalideerde lijst.
     """
-
-    data = load_json(
-        CURRENT_PATH,
-        required=True,
-    )
 
     if not isinstance(
         data,
         list,
     ):
         raise TypeError(
-            f"{CURRENT_PATH} moet op hoofdniveau "
+            f"{bronnaam} moet op hoofdniveau "
             "een JSON-lijst bevatten."
         )
 
-    verslagen = []
-
     gezien = set()
+
+    verslagen = []
 
     for positie, verslag in enumerate(
         data,
@@ -208,9 +216,8 @@ def laad_huidige_verslagen():
             dict,
         ):
             raise TypeError(
-                "Ongeldig verslagrecord in "
-                f"{CURRENT_PATH} op positie "
-                f"{positie}."
+                f"Ongeldig verslagrecord in {bronnaam} "
+                f"op positie {positie}."
             )
 
         document_id = get_document_id(
@@ -219,14 +226,14 @@ def laad_huidige_verslagen():
 
         if not document_id:
             raise ValueError(
-                "Verslagrecord zonder document-ID "
-                f"op positie {positie}."
+                f"Verslagrecord zonder document-ID in "
+                f"{bronnaam} op positie {positie}."
             )
 
         if document_id in gezien:
             raise ValueError(
-                "Dubbel verslagdocument in "
-                f"{CURRENT_PATH}: {document_id}"
+                f"Dubbel verslagdocument in {bronnaam}: "
+                f"{document_id}"
             )
 
         gezien.add(
@@ -241,7 +248,32 @@ def laad_huidige_verslagen():
 
 
 # ============================================================
-# Bestaande cache laden
+# Huidige recente resolved verslagen laden
+# ============================================================
+
+def laad_huidige_verslagen():
+    """
+    Leest de recente output van resolve_verslagen.py.
+
+    Het bestand kan ook een lege lijst bevatten wanneer er
+    binnen het veiligheidsvenster geen verslagen zijn.
+    """
+
+    data = load_json(
+        CURRENT_PATH,
+        required=True,
+    )
+
+    return valideer_verslagenlijst(
+        data=data,
+        bronnaam=str(
+            CURRENT_PATH
+        ),
+    )
+
+
+# ============================================================
+# Bestaande persistente cache laden
 # ============================================================
 
 def laad_cache():
@@ -249,6 +281,7 @@ def laad_cache():
     Leest een bestaande verslagcache.
 
     Uitvoer:
+
         document-ID -> volledig resolved verslagrecord
     """
 
@@ -259,8 +292,7 @@ def laad_cache():
 
     if data is None:
         print(
-            "Nog geen bestaande verslagcache "
-            "gevonden."
+            "Nog geen bestaande verslagcache gevonden."
         )
 
         return {}
@@ -291,46 +323,19 @@ def laad_cache():
         [],
     )
 
-    if not isinstance(
-        verslagen,
-        list,
-    ):
-        raise TypeError(
-            f"Het veld 'verslagen' in "
-            f"{CACHE_PATH} moet een lijst zijn."
-        )
+    verslagen = valideer_verslagenlijst(
+        data=verslagen,
+        bronnaam=(
+            f"veld 'verslagen' in {CACHE_PATH}"
+        ),
+    )
 
     index = {}
 
-    for positie, verslag in enumerate(
-        verslagen,
-        start=1,
-    ):
-        if not isinstance(
-            verslag,
-            dict,
-        ):
-            raise TypeError(
-                "Ongeldig verslagrecord in cache "
-                f"op positie {positie}."
-            )
-
+    for verslag in verslagen:
         document_id = get_document_id(
             verslag
         )
-
-        if not document_id:
-            raise ValueError(
-                "Cacherecord zonder document-ID "
-                f"op positie {positie}."
-            )
-
-        if document_id in index:
-            raise ValueError(
-                "Dubbel document-ID in "
-                "verslagen_cache.json: "
-                f"{document_id}"
-            )
 
         index[
             document_id
@@ -340,23 +345,25 @@ def laad_cache():
 
 
 # ============================================================
-# Controle of resolved data aanwezig is
+# Controle of resolved gegevens aanwezig zijn
 # ============================================================
 
 def bepaal_resolutiestatus(
     verslag,
 ):
     """
-    Classificeert het cached eindresultaat.
+    Classificeert het eindresultaat van een verslag.
 
-    Een verslag kan geldig verwerkt zijn zonder dat er
-    geagendeerde zaken zijn gevonden. Dat is eerder in de
-    pipeline een inhoudelijk relevante uitkomst geweest.
+    Mogelijke statussen:
 
-    Daarom maken we onderscheid tussen:
-    - resolved_met_zaken;
-    - verwerkt_zonder_zaken;
-    - onvolledig.
+    - resolved_met_zaken
+    - verwerkt_zonder_zaken
+    - onvolledig
+
+    Een verslag zonder gevonden zaken kan toch volledig zijn
+    verwerkt. Dat resultaat moet worden gecachet, zodat het
+    document niet iedere run opnieuw door LibreOffice en de
+    OData-resolver gaat.
     """
 
     geagendeerde_zaken = verslag.get(
@@ -412,12 +419,12 @@ def merge_cache(
     huidige_verslagen,
 ):
     """
-    Voegt de huidige resolved verslagrecords samen met de
-    bestaande cache.
+    Voegt de recente resolved verslagrecords samen met de
+    bestaande persistente cache.
 
-    Het huidige record wint altijd bij hetzelfde Document.Id.
-    Daarmee kan een recent opnieuw verwerkt verslag een oudere
-    cacheversie vervangen.
+    Het recente record wint bij hetzelfde Document.Id. Zo kan
+    een gecorrigeerd of opnieuw gepubliceerd verslag binnen
+    het veiligheidsvenster de oudere cacheversie vervangen.
     """
 
     gecombineerd = dict(
@@ -481,12 +488,10 @@ def verwijder_buiten_bewaarperiode(
     cache_index,
 ):
     """
-    Houdt de verslagcache begrensd.
-
-    We bewaren minimaal de huidige monitorperiode.
+    Houdt de verslagcache begrensd tot de monitorperiode.
 
     Een verslag zonder geldige datum wordt niet stilzwijgend
-    verwijderd; dat record blijft in de cache en wordt in de
+    verwijderd. Dat record blijft in de cache en wordt in de
     diagnostiek geteld.
     """
 
@@ -547,21 +552,23 @@ def verwijder_buiten_bewaarperiode(
 
 
 # ============================================================
-# Cache-uitvoer maken
+# Volledige verslaglijst maken
 # ============================================================
 
-def maak_cache_output(
+def maak_volledige_verslaglijst(
     cache_index,
 ):
     """
-    Maakt de persistente JSON-structuur.
+    Zet de gecombineerde cache-index om naar de volledige
+    verslaglijst voor match_overleggen.py.
+
+    Nieuwste verslag komt eerst.
     """
 
     verslagen = list(
         cache_index.values()
     )
 
-    # Nieuwste verslag eerst.
     verslagen.sort(
         key=lambda item: (
             item.get(
@@ -572,13 +579,27 @@ def maak_cache_output(
         reverse=True,
     )
 
+    return verslagen
+
+
+# ============================================================
+# Cache-uitvoer maken
+# ============================================================
+
+def maak_cache_output(
+    volledige_verslagen,
+):
+    """
+    Maakt de persistente cache-JSON.
+    """
+
     status_telling = {
         "resolved_met_zaken": 0,
         "verwerkt_zonder_zaken": 0,
         "onvolledig": 0,
     }
 
-    for verslag in verslagen:
+    for verslag in volledige_verslagen:
         status = bepaal_resolutiestatus(
             verslag
         )
@@ -601,14 +622,16 @@ def maak_cache_output(
         ),
 
         "aantal_verslagen": len(
-            verslagen
+            volledige_verslagen
         ),
 
         "samenvatting": (
             status_telling
         ),
 
-        "verslagen": verslagen,
+        "verslagen": (
+            volledige_verslagen
+        ),
     }
 
 
@@ -616,17 +639,14 @@ def maak_cache_output(
 # Harde controles
 # ============================================================
 
-def controleer_cache(
+def controleer_volledige_set(
+    volledige_verslagen,
     output,
 ):
     """
-    Controleert dat de gemaakte cache intern consistent is.
+    Controleert dat cache en volledige werkset intern
+    consistent zijn.
     """
-
-    verslagen = output.get(
-        "verslagen",
-        [],
-    )
 
     verwacht_aantal = output.get(
         "aantal_verslagen"
@@ -634,17 +654,19 @@ def controleer_cache(
 
     if (
         verwacht_aantal
-        != len(verslagen)
+        != len(
+            volledige_verslagen
+        )
     ):
         raise RuntimeError(
             "Cachecontrole mislukt: "
-            "aantal_verslagen komt niet overeen "
-            "met de werkelijk opgeslagen lijst."
+            "aantal_verslagen komt niet overeen met "
+            "de volledige werkset."
         )
 
     ids = []
 
-    for verslag in verslagen:
+    for verslag in volledige_verslagen:
         document_id = get_document_id(
             verslag
         )
@@ -665,6 +687,36 @@ def controleer_cache(
             "dubbele document-ID's gevonden."
         )
 
+    cache_verslagen = output.get(
+        "verslagen",
+        [],
+    )
+
+    if len(cache_verslagen) != len(
+        volledige_verslagen
+    ):
+        raise RuntimeError(
+            "Cachecontrole mislukt: cachelijst en "
+            "volledige werkset verschillen in lengte."
+        )
+
+    cache_ids = {
+        get_document_id(
+            verslag
+        )
+        for verslag in cache_verslagen
+    }
+
+    volledige_ids = set(
+        ids
+    )
+
+    if cache_ids != volledige_ids:
+        raise RuntimeError(
+            "Cachecontrole mislukt: cache en volledige "
+            "werkset bevatten niet dezelfde document-ID's."
+        )
+
 
 # ============================================================
 # Diagnostiek
@@ -678,13 +730,13 @@ def print_diagnostiek(
     output,
 ):
     """
-    Toont alleen de productie-relevante cachecijfers.
+    Toont de productie-relevante cachecijfers.
     """
 
     print()
     print("=" * 80)
     print(
-        "VERSLAGENCACHE BIJWERKEN"
+        "VERSLAGENCACHE BIJWERKEN EN VOLLEDIGE SET MAKEN"
     )
     print("=" * 80)
 
@@ -694,7 +746,7 @@ def print_diagnostiek(
     )
 
     print(
-        f"Records huidige run        : "
+        f"Recente resolved records   : "
         f"{len(huidige_verslagen)}"
     )
 
@@ -724,13 +776,13 @@ def print_diagnostiek(
     )
 
     print(
-        f"Verslagen in cache         : "
+        f"Volledige verslagset       : "
         f"{output['aantal_verslagen']}"
     )
 
     print()
     print(
-        "Status huidige run:"
+        "Status recente werkset:"
     )
 
     huidige_statussen = (
@@ -776,15 +828,17 @@ def print_diagnostiek(
 
 def main():
     print(
-        f"Inlezen resolved verslagen: "
+        f"Inlezen recente resolved verslagen: "
         f"{CURRENT_PATH}"
     )
 
     print(
-        f"Inlezen bestaande cache   : "
+        f"Inlezen bestaande cache          : "
         f"{CACHE_PATH}"
     )
 
+    # Op dit moment bevat CURRENT_PATH alleen de recente
+    # resolved werkset.
     huidige_verslagen = (
         laad_huidige_verslagen()
     )
@@ -810,23 +864,39 @@ def main():
     (
         begrensde_cache,
         periode_stats,
-    ) = (
-        verwijder_buiten_bewaarperiode(
-            gecombineerde_cache
+    ) = verwijder_buiten_bewaarperiode(
+        gecombineerde_cache
+    )
+
+    volledige_verslagen = (
+        maak_volledige_verslaglijst(
+            begrensde_cache
         )
     )
 
     output = maak_cache_output(
-        begrensde_cache
+        volledige_verslagen
     )
 
-    controleer_cache(
-        output
+    controleer_volledige_set(
+        volledige_verslagen=(
+            volledige_verslagen
+        ),
+        output=output,
     )
 
+    # Eerst de persistente cache schrijven.
     write_json(
         CACHE_PATH,
         output,
+    )
+
+    # Daarna CURRENT_PATH overschrijven met de VOLLEDIGE
+    # samengevoegde set voor match_overleggen.py en alle
+    # vervolgstappen.
+    write_json(
+        CURRENT_PATH,
+        volledige_verslagen,
     )
 
     print_diagnostiek(
@@ -851,31 +921,52 @@ def main():
     print("=" * 80)
 
     print(
-        f"Verslagen in cache    : "
+        f"Verslagen in cache       : "
         f"{output['aantal_verslagen']}"
     )
 
     print(
-        "Resolved met zaken   : "
+        f"Volledige matching-set   : "
+        f"{len(volledige_verslagen)}"
+    )
+
+    print(
+        "Resolved met zaken      : "
         f"{output['samenvatting'].get('resolved_met_zaken', 0)}"
     )
 
     print(
-        "Verwerkt zonder zaken: "
+        "Verwerkt zonder zaken   : "
         f"{output['samenvatting'].get('verwerkt_zonder_zaken', 0)}"
     )
 
     print(
-        "Onvolledig           : "
+        "Onvolledig              : "
         f"{output['samenvatting'].get('onvolledig', 0)}"
     )
 
     print()
-
     print(
         f"Cache opgeslagen in "
         f"{CACHE_PATH}"
     )
+
+    print(
+        f"Volledige set opgeslagen in "
+        f"{CURRENT_PATH}"
+    )
+
+    if not CACHE_PATH.exists():
+        raise RuntimeError(
+            f"Cachebestand ontbreekt na schrijven: "
+            f"{CACHE_PATH}"
+        )
+
+    if not CURRENT_PATH.exists():
+        raise RuntimeError(
+            f"Volledige verslagset ontbreekt na schrijven: "
+            f"{CURRENT_PATH}"
+        )
 
 
 if __name__ == "__main__":

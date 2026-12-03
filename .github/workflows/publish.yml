@@ -143,6 +143,9 @@ jobs:
       - name: Build question sets
         run: python src/build_question_sets.py
 
+      - name: Prepare semantic question matching
+        run: python src/semantic_question_matcher.py
+
       - name: Finalize matches
         run: python src/finalize_matches.py
 

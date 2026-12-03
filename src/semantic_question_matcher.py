@@ -30,29 +30,54 @@ GROQ_MODEL = (
     "openai/gpt-oss-20b"
 )
 
-# Per inbrengvraag bewaren we lokaal hoogstens de twee beste
-# kandidaat-vragen uit het verslag.
+# Per inbrengvraag bewaren we lokaal hoogstens twee mogelijke
+# verslagvragen.
 TOP_KANDIDATEN_PER_VRAAG = 2
 
-# Kandidaten met vrijwel geen tekstuele verwantschap sturen we
-# niet naar het model.
-MIN_LOKALE_SCORE = 0.04
+# Maximaal aantal lokale kandidaatparen dat per documentpaar
+# daadwerkelijk naar Groq kan gaan.
+MAX_LOKALE_KANDIDATEN = 24
 
-# Een kleine batch voorkomt dat Groq opnieuw tegen de TPM-limiet
-# van de huidige service tier loopt.
+# Groq beoordeelt zes paren per call.
 MAX_PAREN_PER_BATCH = 6
 
-# Lange vraagpassages kunnen veel context bevatten. We bewaren
-# daarom begin én einde, omdat de concrete vraag vaak aan het
-# einde staat.
-MAX_TEKENS_PER_VRAAG = 1200
+# Daarmee komen we per documentpaar nooit boven vier calls.
+MAX_BATCHES_PER_DOCUMENTPAAR = 4
 
-MAX_POGINGEN = 2
+# Kandidaten met vrijwel geen tekstuele verwantschap worden
+# niet aan Groq voorgelegd.
+MIN_LOKALE_SCORE = 0.04
 
-WACHTTIJD_TUSSEN_POGINGEN = 8
+# Lange passages worden begrensd. Begin en eind blijven
+# behouden, omdat de concrete vraag vaak achteraan staat.
+MAX_TEKENS_PER_VRAAG = 1000
 
-# Zodra genoeg unieke matches zijn gevonden, stoppen we.
-STOP_BIJ_MATCHDREMPEL = True
+# Harde API-begrenzing.
+GROQ_TIMEOUT_SECONDEN = 45
+
+MAX_POGINGEN_PER_BATCH = 2
+
+WACHTTIJD_TUSSEN_POGINGEN = 5
+
+
+# ============================================================
+# Logging
+# ============================================================
+
+def log(
+    tekst="",
+):
+    """
+    Print onmiddellijk naar GitHub Actions.
+
+    flush=True voorkomt dat uitvoer minutenlang in een
+    Python-buffer blijft staan.
+    """
+
+    print(
+        tekst,
+        flush=True,
+    )
 
 
 # ============================================================
@@ -114,10 +139,10 @@ def parse_json_object(
     tekst,
 ):
     """
-    Leest een JSON-object uit modeloutput.
+    Leest een JSON-object uit de Groq-output.
 
-    Accepteert zuivere JSON en verwijdert zo nodig een
-    markdown-codeblok.
+    Zowel zuivere JSON als een JSON-codeblok wordt
+    geaccepteerd.
     """
 
     if not tekst:
@@ -165,7 +190,7 @@ def parse_json_object(
             or einde <= begin
         ):
             raise ValueError(
-                "Modeloutput bevat geen leesbaar "
+                "Groq-output bevat geen leesbaar "
                 "JSON-object."
             )
 
@@ -178,7 +203,7 @@ def parse_json_object(
 
         except json.JSONDecodeError as exc:
             raise ValueError(
-                "Modeloutput bevat ongeldig JSON: "
+                "Groq-output bevat ongeldig JSON: "
                 f"{exc.msg}"
             ) from exc
 
@@ -187,7 +212,7 @@ def parse_json_object(
         dict,
     ):
         raise TypeError(
-            "De modeloutput moet een JSON-object zijn."
+            "De Groq-output moet een JSON-object zijn."
         )
 
     return data
@@ -226,7 +251,7 @@ def get_vraagtekst(
     vraag,
 ):
     """
-    Leest en normaliseert de zichtbare vraagtekst.
+    Leest de zichtbare vraagtekst.
     """
 
     if not isinstance(
@@ -253,8 +278,6 @@ def indexeer_vragen(
     Maakt een index:
 
         vraag_id -> vraagrecord
-
-    en controleert dat de IDs uniek zijn.
     """
 
     if not isinstance(
@@ -298,8 +321,7 @@ def verkort_vraagtekst(
     tekst,
 ):
     """
-    Beperkt lange passages zonder het concrete vraagdeel aan
-    het einde zomaar te verliezen.
+    Begrensst lange passages, met behoud van begin en einde.
     """
 
     tekst = " ".join(
@@ -313,7 +335,7 @@ def verkort_vraagtekst(
     ) <= MAX_TEKENS_PER_VRAAG:
         return tekst
 
-    beginlengte = 500
+    beginlengte = 420
 
     eindlengte = (
         MAX_TEKENS_PER_VRAAG
@@ -333,7 +355,7 @@ def verkort_vraagtekst(
 
 
 # ============================================================
-# Tekstvergelijking voor lokale voorselectie
+# Lokale tekstvergelijking
 # ============================================================
 
 STOPWOORDEN = {
@@ -379,7 +401,7 @@ def normaliseer_vergelijkingstekst(
     tekst,
 ):
     """
-    Normaliseert tekst uitsluitend voor lokale voorselectie.
+    Normaliseert tekst voor lokale voorselectie.
     """
 
     tekst = str(
@@ -432,11 +454,10 @@ def lokale_score(
     tekst_b,
 ):
     """
-    Goedkope lokale score voor voorselectie.
+    Goedkope voorselectiescore.
 
-    Deze score beslist nooit of sprake is van een match.
-    De score bepaalt alleen welke vraagparen Groq te zien
-    krijgt.
+    Deze score bepaalt nooit de match. De score bepaalt
+    uitsluitend welke paren Groq te zien krijgt.
     """
 
     woorden_a = betekeniswoorden(
@@ -489,20 +510,18 @@ def lokale_score(
         norm_b,
     ).ratio()
 
-    score = (
-        0.50 * containment
-        + 0.30 * jaccard
-        + 0.20 * sequence
-    )
-
     return round(
-        score,
+        (
+            0.50 * containment
+            + 0.30 * jaccard
+            + 0.20 * sequence
+        ),
         4,
     )
 
 
 # ============================================================
-# Deterministische matches valideren
+# Deterministische matches
 # ============================================================
 
 def valideer_deterministische_matches(
@@ -513,7 +532,8 @@ def valideer_deterministische_matches(
     """
     Valideert de bestaande letterlijke matches.
 
-    Eén vraag-ID mag per document maximaal één keer meetellen.
+    Eén inbrengvraag en één verslagvraag mogen ieder maximaal
+    één keer meetellen.
     """
 
     ruwe_matches = paar.get(
@@ -589,7 +609,7 @@ def valideer_deterministische_matches(
 
 
 # ============================================================
-# Lokale kandidaatparen maken
+# Lokale kandidaatselectie
 # ============================================================
 
 def bouw_lokale_kandidaatparen(
@@ -599,10 +619,10 @@ def bouw_lokale_kandidaatparen(
     gebruikte_verslag_ids,
 ):
     """
-    Selecteert per nog ongebruikte inbrengvraag hoogstens de
-    beste twee verslagvragen.
+    Selecteert hoogstens twee verslagvragen per inbrengvraag.
 
-    De hoogste lokale scores komen eerst.
+    Daarna worden globaal alleen de 24 meest kansrijke paren
+    behouden.
     """
 
     kandidaten = []
@@ -678,7 +698,6 @@ def bouw_lokale_kandidaatparen(
             ]
         )
 
-    # Globaal de meest kansrijke combinaties eerst.
     kandidaten.sort(
         key=lambda item: (
             -item[
@@ -693,42 +712,44 @@ def bouw_lokale_kandidaatparen(
         )
     )
 
-    return kandidaten
+    # Essentiële harde begrenzing.
+    return kandidaten[
+        :MAX_LOKALE_KANDIDATEN
+    ]
 
-
-# ============================================================
-# Batches
-# ============================================================
 
 def maak_batches(
     kandidaten,
-    batchgrootte,
 ):
     """
-    Verdeelt kandidaatparen in vaste kleine batches.
+    Maakt maximaal vier batches van maximaal zes paren.
     """
 
-    return [
+    batches = [
         kandidaten[
-            index:index + batchgrootte
+            index:index + MAX_PAREN_PER_BATCH
         ]
         for index in range(
             0,
             len(kandidaten),
-            batchgrootte,
+            MAX_PAREN_PER_BATCH,
         )
+    ]
+
+    return batches[
+        :MAX_BATCHES_PER_DOCUMENTPAAR
     ]
 
 
 # ============================================================
-# Groq-prompt
+# Prompt
 # ============================================================
 
 def bouw_prompt(
     batch,
 ):
     """
-    Bouwt een compacte, strikt afgebakende beoordelingsprompt.
+    Bouwt een compacte Groq-prompt.
     """
 
     regels = [
@@ -737,39 +758,37 @@ def bouw_prompt(
             "documenten."
         ),
         (
-            "Bepaal per kandidaatpaar uitsluitend of beide "
-            "passages inhoudelijk dezelfde concrete vraag of "
-            "dezelfde set concrete vragen stellen."
+            "Bepaal per kandidaatpaar of beide passages "
+            "inhoudelijk dezelfde concrete vraag of dezelfde "
+            "set concrete vragen stellen."
         ),
         "",
-        "Regels:",
+        "Strikte regels:",
         (
-            "1. Formulering, volgorde en context mogen "
-            "verschillen."
+            "1. Andere formulering, volgorde en context zijn "
+            "toegestaan."
         ),
         (
-            "2. Alleen hetzelfde brede onderwerp is niet "
-            "voldoende."
+            "2. Alleen hetzelfde brede beleidsonderwerp is "
+            "niet voldoende."
         ),
         (
-            "3. Een vraag over een andere vergadering, datum, "
-            "regeling, rapportage of beleidsmaatregel is geen "
-            "match."
+            "3. Een andere vergadering, datum, regeling, "
+            "rapportage of beleidsmaatregel betekent normaal "
+            "geen match."
         ),
         (
-            "4. Beoordeel niet of een vraag is beantwoord."
+            "4. Beoordeel niet of de vraag is beantwoord."
         ),
         (
             "5. Gebruik uitsluitend de opgegeven IDs."
         ),
         (
-            "6. Geef alleen paren terug die volgens jou "
-            "inhoudelijk dezelfde vraag zijn."
+            "6. Geef uitsluitend werkelijk overeenkomstige "
+            "paren terug."
         ),
         "",
-        (
-            "Geef uitsluitend geldig JSON in deze vorm:"
-        ),
+        "Geef uitsluitend geldig JSON in deze vorm:",
         (
             '{"matches":[{"inbreng_vraag_id":"I-Q001",'
             '"verslag_vraag_id":"V-Q002"}]}'
@@ -819,12 +838,12 @@ def bouw_prompt(
 
 
 # ============================================================
-# Groq aanroepen
+# Groq
 # ============================================================
 
 def maak_groq_client():
     """
-    Maakt de Groq-client.
+    Maakt een Groq-client met een harde requesttimeout.
     """
 
     api_key = os.environ.get(
@@ -837,16 +856,21 @@ def maak_groq_client():
         )
 
     return Groq(
-        api_key=api_key
+        api_key=api_key,
+        timeout=GROQ_TIMEOUT_SECONDEN,
+        max_retries=0,
     )
 
 
 def beoordeel_batch_met_groq(
     client,
     batch,
+    documentnummer,
+    batchnummer,
+    totaal_batches,
 ):
     """
-    Laat Groq één kleine batch kandidaatparen beoordelen.
+    Laat Groq één begrensde batch beoordelen.
     """
 
     prompt = bouw_prompt(
@@ -857,8 +881,19 @@ def beoordeel_batch_met_groq(
 
     for poging in range(
         1,
-        MAX_POGINGEN + 1,
+        MAX_POGINGEN_PER_BATCH + 1,
     ):
+        log(
+            "  API-call starten: "
+            f"document={documentnummer}, "
+            f"batch={batchnummer}/{totaal_batches}, "
+            f"poging={poging}/"
+            f"{MAX_POGINGEN_PER_BATCH}, "
+            f"paren={len(batch)}"
+        )
+
+        starttijd = time.monotonic()
+
         try:
             response = (
                 client.chat.completions.create(
@@ -867,10 +902,10 @@ def beoordeel_batch_met_groq(
                         {
                             "role": "system",
                             "content": (
-                                "Je bent een nauwkeurige "
+                                "Je bent een strikte "
                                 "semantische vergelijker. "
-                                "Je antwoordt uitsluitend "
-                                "met geldig JSON."
+                                "Antwoord uitsluitend met "
+                                "geldig JSON."
                             ),
                         },
                         {
@@ -885,31 +920,47 @@ def beoordeel_batch_met_groq(
                 )
             )
 
+            duur = (
+                time.monotonic()
+                - starttijd
+            )
+
+            log(
+                f"  API-call gereed in "
+                f"{duur:.1f} seconden."
+            )
+
             inhoud = (
                 response.choices[
                     0
                 ].message.content
             )
 
-            data = parse_json_object(
+            return parse_json_object(
                 inhoud
             )
 
-            return data
-
         except Exception as exc:
+            duur = (
+                time.monotonic()
+                - starttijd
+            )
+
             laatste_fout = exc
 
-            print(
-                "Groq-fout, poging "
-                f"{poging}/{MAX_POGINGEN}: "
+            log(
+                "  Groq-fout na "
+                f"{duur:.1f} seconden: "
                 f"{type(exc).__name__}: {exc}"
             )
 
-            if poging < MAX_POGINGEN:
-                print(
-                    f"{WACHTTIJD_TUSSEN_POGINGEN} "
-                    "seconden wachten..."
+            if (
+                poging
+                < MAX_POGINGEN_PER_BATCH
+            ):
+                log(
+                    f"  {WACHTTIJD_TUSSEN_POGINGEN} "
+                    "seconden wachten voor nieuwe poging."
                 )
 
                 time.sleep(
@@ -917,13 +968,13 @@ def beoordeel_batch_met_groq(
                 )
 
     raise RuntimeError(
-        "Groq heeft geen geldige beoordeling "
-        "opgeleverd."
+        "Groq heeft voor deze batch geen geldige "
+        "beoordeling opgeleverd."
     ) from laatste_fout
 
 
 # ============================================================
-# Modeloutput valideren
+# Groq-output valideren
 # ============================================================
 
 def valideer_semantische_matches(
@@ -935,12 +986,8 @@ def valideer_semantische_matches(
     gebruikte_verslag_ids,
 ):
     """
-    Accepteert uitsluitend paren die:
-
-    - daadwerkelijk in de beoordeelde batch stonden;
-    - bestaande vraag-ID's gebruiken;
-    - nog niet eerder zijn gebruikt;
-    - binnen deze modeloutput uniek zijn.
+    Accepteert alleen paren die werkelijk in de beoordeelde
+    batch aanwezig waren.
     """
 
     ruwe_matches = modeldata.get(
@@ -1046,7 +1093,7 @@ def valideer_semantische_matches(
 
 
 # ============================================================
-# Eén kandidaatpaar beoordelen
+# Eén documentpaar beoordelen
 # ============================================================
 
 def beoordeel_kandidaat(
@@ -1055,10 +1102,7 @@ def beoordeel_kandidaat(
     matchdrempel,
 ):
     """
-    Beoordeelt één documentpaar.
-
-    Python bepaalt de eindstatus op basis van minimaal vijf
-    unieke deterministische + semantische matches.
+    Beoordeelt één documentpaar met maximaal vier Groq-calls.
     """
 
     inbrengvragen = paar.get(
@@ -1103,14 +1147,6 @@ def beoordeel_kandidaat(
         for match in deterministische_matches
     }
 
-    nog_nodig = max(
-        0,
-        matchdrempel
-        - len(
-            deterministische_matches
-        ),
-    )
-
     lokale_kandidaten = (
         bouw_lokale_kandidaatparen(
             inbrengvragen=inbrengvragen,
@@ -1125,8 +1161,7 @@ def beoordeel_kandidaat(
     )
 
     batches = maak_batches(
-        lokale_kandidaten,
-        MAX_PAREN_PER_BATCH,
+        lokale_kandidaten
     )
 
     semantische_matches = []
@@ -1134,6 +1169,31 @@ def beoordeel_kandidaat(
     technische_fout = None
 
     beoordeelde_batches = 0
+
+    documentnummer = (
+        paar.get(
+            "verslag_documentnummer"
+        )
+        or paar.get(
+            "verslag_document_id"
+        )
+        or "onbekend"
+    )
+
+    log(
+        f"  Deterministische matches : "
+        f"{len(deterministische_matches)}"
+    )
+
+    log(
+        f"  Lokale kandidaten        : "
+        f"{len(lokale_kandidaten)}"
+    )
+
+    log(
+        f"  Groq-batches maximaal    : "
+        f"{len(batches)}"
+    )
 
     for batchnummer, batch in enumerate(
         batches,
@@ -1148,24 +1208,49 @@ def beoordeel_kandidaat(
             )
         )
 
-        if (
-            STOP_BIJ_MATCHDREMPEL
-            and huidig_totaal
-            >= matchdrempel
-        ):
-            break
+        if huidig_totaal >= matchdrempel:
+            log(
+                "  Matchdrempel bereikt; "
+                "resterende batches worden overgeslagen."
+            )
 
-        print(
-            f"  Groq-batch "
-            f"{batchnummer}/{len(batches)} "
-            f"({len(batch)} kandidaatparen)..."
-        )
+            break
 
         try:
             modeldata = (
                 beoordeel_batch_met_groq(
                     client=client,
                     batch=batch,
+                    documentnummer=(
+                        documentnummer
+                    ),
+                    batchnummer=(
+                        batchnummer
+                    ),
+                    totaal_batches=len(
+                        batches
+                    ),
+                )
+            )
+
+            beoordeelde_batches += 1
+
+            nieuwe_matches = (
+                valideer_semantische_matches(
+                    modeldata=modeldata,
+                    batch=batch,
+                    inbreng_index=(
+                        inbreng_index
+                    ),
+                    verslag_index=(
+                        verslag_index
+                    ),
+                    gebruikte_inbreng_ids=(
+                        gebruikte_inbreng_ids
+                    ),
+                    gebruikte_verslag_ids=(
+                        gebruikte_verslag_ids
+                    ),
                 )
             )
 
@@ -1175,30 +1260,12 @@ def beoordeel_kandidaat(
                 f"{exc}"
             )
 
-            print(
-                "  Technische Groq-fout; "
-                "beoordeling van dit documentpaar "
-                "wordt gestopt."
+            log(
+                "  Technische beoordeling mislukt; "
+                "volgende documentpaar wordt verwerkt."
             )
 
             break
-
-        beoordeelde_batches += 1
-
-        nieuwe_matches = (
-            valideer_semantische_matches(
-                modeldata=modeldata,
-                batch=batch,
-                inbreng_index=inbreng_index,
-                verslag_index=verslag_index,
-                gebruikte_inbreng_ids=(
-                    gebruikte_inbreng_ids
-                ),
-                gebruikte_verslag_ids=(
-                    gebruikte_verslag_ids
-                ),
-            )
-        )
 
         for match in nieuwe_matches:
             inbreng_id = match[
@@ -1227,17 +1294,17 @@ def beoordeel_kandidaat(
                 match
             )
 
-        print(
-            f"  Nieuwe geldige matches: "
+        log(
+            f"  Nieuwe geldige matches   : "
             f"{len(nieuwe_matches)}"
         )
 
-        print(
-            f"  Totaal uniek: "
+        log(
+            f"  Uniek totaal             : "
             f"{len(deterministische_matches) + len(semantische_matches)}"
         )
 
-    aantal_totaal = (
+    totaal_matches = (
         len(
             deterministische_matches
         )
@@ -1246,10 +1313,8 @@ def beoordeel_kandidaat(
         )
     )
 
-    if aantal_totaal >= matchdrempel:
-        status = (
-            "beantwoord_semantisch"
-        )
+    if totaal_matches >= matchdrempel:
+        status = "beantwoord_semantisch"
 
     elif technische_fout:
         status = (
@@ -1326,10 +1391,7 @@ def beoordeel_kandidaat(
             )
         ),
         "aantal_matches_totaal": (
-            aantal_totaal
-        ),
-        "nog_nodig_bij_start": (
-            nog_nodig
+            totaal_matches
         ),
         "lokale_kandidaatparen": (
             len(
@@ -1353,55 +1415,55 @@ def beoordeel_kandidaat(
 
 
 # ============================================================
-# Diagnostiek
+# Resultaatdiagnostiek
 # ============================================================
 
 def print_resultaat(
     resultaat,
 ):
     """
-    Toont de semantische eindbeoordeling per documentpaar.
+    Toont de beoordeling van één documentpaar.
     """
 
-    print()
-    print("-" * 80)
+    log()
+    log("-" * 80)
 
-    print(
+    log(
         f"Inbreng : "
         f"{resultaat.get('inbreng_onderwerp')}"
     )
 
-    print(
+    log(
         f"Verslag : "
         f"{resultaat.get('verslag_onderwerp')}"
     )
 
-    print(
+    log(
         f"Status  : "
         f"{resultaat.get('status')}"
     )
 
-    print(
+    log(
         f"Deterministisch : "
         f"{resultaat.get('aantal_deterministische_matches')}"
     )
 
-    print(
+    log(
         f"Semantisch      : "
         f"{resultaat.get('aantal_semantische_matches')}"
     )
 
-    print(
+    log(
         f"Totaal          : "
         f"{resultaat.get('aantal_matches_totaal')}"
     )
 
-    print(
+    log(
         f"Lokale paren    : "
         f"{resultaat.get('lokale_kandidaatparen')}"
     )
 
-    print(
+    log(
         f"Groq-batches    : "
         f"{resultaat.get('beoordeelde_batches')}"
     )
@@ -1409,7 +1471,7 @@ def print_resultaat(
     if resultaat.get(
         "technische_fout"
     ):
-        print(
+        log(
             f"Technische fout : "
             f"{resultaat.get('technische_fout')}"
         )
@@ -1420,12 +1482,12 @@ def print_resultaat(
     )
 
     if matches:
-        print(
+        log(
             "Semantische matches:"
         )
 
         for match in matches:
-            print(
+            log(
                 "  "
                 f"{match.get('inbreng_vraag_id')} "
                 "<-> "
@@ -1494,31 +1556,44 @@ def main():
         )
     ]
 
-    print("=" * 80)
-    print("SEMANTISCHE VRAGENMATCHING")
-    print("=" * 80)
+    log("=" * 80)
+    log("SEMANTISCHE VRAGENMATCHING")
+    log("=" * 80)
 
-    print(
-        f"Vraagparen totaal         : "
+    log(
+        f"Vraagparen totaal      : "
         f"{len(paren)}"
     )
 
-    print(
-        f"Semantische kandidaten    : "
+    log(
+        f"Semantische kandidaten : "
         f"{len(semantische_paren)}"
     )
 
-    print(
-        f"Matchdrempel              : "
+    log(
+        f"Matchdrempel           : "
         f"{matchdrempel}"
     )
 
-    print(
-        f"Groq-model                : "
+    log(
+        f"Groq-model             : "
         f"{GROQ_MODEL}"
     )
 
-    print()
+    log(
+        f"Max. kandidaten/paar   : "
+        f"{MAX_LOKALE_KANDIDATEN}"
+    )
+
+    log(
+        f"Max. batches/paar      : "
+        f"{MAX_BATCHES_PER_DOCUMENTPAAR}"
+    )
+
+    log(
+        f"Timeout per API-call   : "
+        f"{GROQ_TIMEOUT_SECONDEN}s"
+    )
 
     client = maak_groq_client()
 
@@ -1528,48 +1603,127 @@ def main():
         semantische_paren,
         start=1,
     ):
-        print()
-        print("=" * 80)
+        log()
+        log("=" * 80)
 
-        print(
+        log(
             f"[{index}/{len(semantische_paren)}] "
             "Documentpaar semantisch beoordelen"
         )
 
-        resultaat = beoordeel_kandidaat(
-            client=client,
-            paar=paar,
-            matchdrempel=matchdrempel,
+        log(
+            f"Inbreng: "
+            f"{paar.get('inbreng_onderwerp')}"
         )
+
+        log(
+            f"Verslag: "
+            f"{paar.get('verslag_onderwerp')}"
+        )
+
+        try:
+            resultaat = beoordeel_kandidaat(
+                client=client,
+                paar=paar,
+                matchdrempel=matchdrempel,
+            )
+
+        except Exception as exc:
+            # Eén onverwachte fout mag de overige kandidaten
+            # niet blokkeren.
+            log(
+                "Onverwachte fout bij documentpaar: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
+            resultaat = {
+                "inbreng_document_id": (
+                    paar.get(
+                        "inbreng_document_id"
+                    )
+                ),
+                "verslag_document_id": (
+                    paar.get(
+                        "verslag_document_id"
+                    )
+                ),
+                "verslag_documentnummer": (
+                    paar.get(
+                        "verslag_documentnummer"
+                    )
+                ),
+                "inbreng_datum": (
+                    paar.get(
+                        "inbreng_datum"
+                    )
+                ),
+                "inbreng_onderwerp": (
+                    paar.get(
+                        "inbreng_onderwerp"
+                    )
+                ),
+                "verslag_datum": (
+                    paar.get(
+                        "verslag_datum"
+                    )
+                ),
+                "verslag_onderwerp": (
+                    paar.get(
+                        "verslag_onderwerp"
+                    )
+                ),
+                "kandidaatscore": (
+                    paar.get(
+                        "kandidaatscore"
+                    )
+                ),
+                "provider": None,
+                "model": None,
+                "matchdrempel": (
+                    matchdrempel
+                ),
+                "aantal_deterministische_matches": 0,
+                "aantal_semantische_matches": 0,
+                "aantal_matches_totaal": 0,
+                "lokale_kandidaatparen": 0,
+                "beoordeelde_batches": 0,
+                "deterministische_matches": [],
+                "semantische_matches": [],
+                "status": (
+                    "semantische_beoordeling_mislukt"
+                ),
+                "technische_fout": (
+                    f"{type(exc).__name__}: {exc}"
+                ),
+            }
 
         resultaten.append(
             resultaat
         )
 
+        # Schrijf tussenresultaten na ieder documentpaar.
+        # Bij een afgebroken workflow blijven de afgeronde
+        # beoordelingen daardoor beschikbaar in het artifact.
+        tussentijdse_output = {
+            "matchdrempel": (
+                matchdrempel
+            ),
+            "providerstrategie": "groq",
+            "model": GROQ_MODEL,
+            "aantal_resultaten": len(
+                resultaten
+            ),
+            "resultaten": resultaten,
+        }
+
+        write_json(
+            OUTPUT_PATH,
+            tussentijdse_output,
+        )
+
         print_resultaat(
             resultaat
         )
-
-    output = {
-        "matchdrempel": (
-            matchdrempel
-        ),
-        "providerstrategie": (
-            "groq"
-        ),
-        "model": (
-            GROQ_MODEL
-        ),
-        "aantal_resultaten": len(
-            resultaten
-        ),
-        "resultaten": resultaten,
-    }
-
-    write_json(
-        OUTPUT_PATH,
-        output,
-    )
 
     statustelling = {}
 
@@ -1589,26 +1743,46 @@ def main():
             + 1
         )
 
-    print()
-    print("=" * 80)
-    print("SAMENVATTING")
-    print("=" * 80)
+    output = {
+        "matchdrempel": (
+            matchdrempel
+        ),
+        "providerstrategie": "groq",
+        "model": GROQ_MODEL,
+        "aantal_resultaten": len(
+            resultaten
+        ),
+        "samenvatting": (
+            statustelling
+        ),
+        "resultaten": resultaten,
+    }
 
-    print(
-        f"Resultaten              : "
+    write_json(
+        OUTPUT_PATH,
+        output,
+    )
+
+    log()
+    log("=" * 80)
+    log("SAMENVATTING")
+    log("=" * 80)
+
+    log(
+        f"Resultaten: "
         f"{len(resultaten)}"
     )
 
     for status, aantal in sorted(
         statustelling.items()
     ):
-        print(
+        log(
             f"{status}: {aantal}"
         )
 
-    print()
+    log()
 
-    print(
+    log(
         f"Resultaten opgeslagen in "
         f"{OUTPUT_PATH}"
     )

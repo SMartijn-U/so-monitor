@@ -16,6 +16,47 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check match history
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/match_history.json")
+
+          print(f"Bestand bestaat: {path.exists()}")
+
+          if not path.exists():
+              raise FileNotFoundError(
+                  "data/match_history.json ontbreekt na checkout."
+              )
+
+          data = json.loads(
+              path.read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          print(
+              f"Versie: {data.get('versie')}"
+          )
+
+          print(
+              f"Aantal historische matches: "
+              f"{data.get('aantal_matches')}"
+          )
+
+          print(
+              "Exact: "
+              f"{data.get('samenvatting', {}).get('beantwoord_exact')}"
+          )
+
+          print(
+              "Vragenmatch: "
+              f"{data.get('samenvatting', {}).get('beantwoord_vragenmatch')}"
+          )
+          PY
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:

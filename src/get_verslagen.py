@@ -1,5 +1,6 @@
 import json
-from datetime import date, datetime
+import os
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -17,57 +18,204 @@ DOCUMENTSOORT = (
     "Verslag van een schriftelijk overleg"
 )
 
+# De actieve inbrengen van deze workflowrun.
 INBRENGEN_PATH = Path(
     "data/inbrengen.json"
 )
 
+# Persistente cache met volledig verwerkte en geresolvede
+# verslagen uit eerdere runs.
+CACHE_PATH = Path(
+    "data/verslagen_cache.json"
+)
+
+# Dit bestand bevat voortaan alleen de recente werkset die
+# opnieuw door process_verslagen.py en resolve_verslagen.py
+# moet worden verwerkt.
 OUTPUT_PATH = Path(
     "data/verslagen.json"
 )
 
 TIMEOUT = 30
 
+# Normale dagelijkse/incrementele run.
+RECENTE_DAGEN = 8
+
+# Veiligheidsperiode voor een bootstrap wanneer geen cache
+# bestaat en geen bruikbare inbrengdatum beschikbaar is.
+BOOTSTRAP_DAGEN = 365
+
+CACHE_VERSIE = 1
+
 
 # ============================================================
-# Algemene OData-helper
+# JSON-helpers
 # ============================================================
 
-def odata_get(
-    endpoint,
-    params=None,
+def load_json(
+    path,
+    required=True,
 ):
     """
-    Voert één GET-request uit op de OData API.
+    Leest een JSON-bestand.
+
+    Wanneer required=False en het bestand ontbreekt,
+    wordt None teruggegeven.
     """
 
-    url = f"{ODATA_BASE_URL}/{endpoint}"
+    if not path.exists():
+        if required:
+            raise FileNotFoundError(
+                f"Vereist bestand ontbreekt: {path}"
+            )
 
-    response = requests.get(
-        url,
-        params=params,
-        timeout=TIMEOUT,
-    )
+        return None
 
     try:
-        response.raise_for_status()
+        return json.loads(
+            path.read_text(
+                encoding="utf-8"
+            )
+        )
 
-    except requests.HTTPError as exc:
-        raise requests.HTTPError(
-            "OData-request mislukt. "
-            f"URL: {response.url}. "
-            f"Status: {response.status_code}. "
-            f"Response: {response.text[:2000]}"
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Ongeldige JSON in {path}: "
+            f"regel {exc.lineno}, "
+            f"kolom {exc.colno}: "
+            f"{exc.msg}"
         ) from exc
 
-    return response.json()
 
+def write_json(
+    path,
+    data,
+):
+    """
+    Schrijft JSON als UTF-8.
+    """
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    path.write_text(
+        json.dumps(
+            data,
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+
+# ============================================================
+# Normalisatie
+# ============================================================
+
+def normaliseer_id(
+    waarde,
+):
+    """
+    Normaliseert een Document.Id voor vergelijking.
+    """
+
+    if waarde is None:
+        return None
+
+    resultaat = str(
+        waarde
+    ).strip().lower()
+
+    return resultaat or None
+
+
+def parse_datum(
+    waarde,
+):
+    """
+    Zet een OData-datum om naar datetime.date.
+
+    Ondersteunt onder meer:
+        2026-11-30
+        2026-11-30T00:00:00+01:00
+        2026-11-30T00:00:00Z
+    """
+
+    if not waarde:
+        return None
+
+    tekst = str(
+        waarde
+    ).strip()
+
+    try:
+        return datetime.fromisoformat(
+            tekst.replace(
+                "Z",
+                "+00:00",
+            )
+        ).date()
+
+    except ValueError:
+        pass
+
+    for formaat in (
+        "%Y-%m-%d",
+        "%d-%m-%Y",
+    ):
+        try:
+            return datetime.strptime(
+                tekst,
+                formaat,
+            ).date()
+
+        except ValueError:
+            continue
+
+    return None
+
+
+def environment_is_true(
+    naam,
+):
+    """
+    Leest een boolean uit een environment variable.
+
+    Positieve waarden:
+        true
+        1
+        yes
+        ja
+    """
+
+    waarde = os.environ.get(
+        naam,
+        "",
+    )
+
+    return (
+        waarde.strip().lower()
+        in {
+            "true",
+            "1",
+            "yes",
+            "ja",
+        }
+    )
+
+
+# ============================================================
+# OData-helpers
+# ============================================================
 
 def odata_get_all(
     endpoint,
     params=None,
 ):
     """
-    Haalt ALLE pagina's van een OData-collectie op.
+    Haalt alle pagina's van een OData-collectie op.
 
     @odata.nextLink wordt gevolgd totdat geen volgende
     pagina meer bestaat.
@@ -114,6 +262,14 @@ def odata_get_all(
             [],
         )
 
+        if not isinstance(
+            pagina_resultaten,
+            list,
+        ):
+            raise TypeError(
+                "Het OData-veld 'value' moet een lijst zijn."
+            )
+
         resultaten.extend(
             pagina_resultaten
         )
@@ -132,7 +288,7 @@ def odata_get_all(
             "@odata.nextLink"
         )
 
-        # Een nextLink bevat zelf de queryparameters.
+        # De nextLink bevat zelf alle queryparameters.
         volgende_params = None
 
     print(
@@ -145,80 +301,126 @@ def odata_get_all(
 
 
 # ============================================================
-# Datums
+# Verslagcache inspecteren
 # ============================================================
 
-def parse_datum(
-    waarde,
-):
+def laad_cache_ids():
     """
-    Zet een OData-datum om naar een Python date.
+    Leest alleen de document-ID's uit verslagen_cache.json.
 
-    Ondersteunt onder meer:
-        2026-11-30
-        2026-11-30T00:00:00+01:00
-        2026-11-30T00:00:00Z
+    De cached records worden in dit script nog niet
+    samengevoegd. data/verslagen.json is uitsluitend de
+    recente werkset.
     """
 
-    if not waarde:
-        return None
+    data = load_json(
+        CACHE_PATH,
+        required=False,
+    )
 
-    tekst = str(
-        waarde
-    ).strip()
+    if data is None:
+        return set()
 
-    try:
-        return datetime.fromisoformat(
-            tekst.replace(
-                "Z",
-                "+00:00",
+    if not isinstance(
+        data,
+        dict,
+    ):
+        raise TypeError(
+            f"{CACHE_PATH} moet op hoofdniveau "
+            "een JSON-object bevatten."
+        )
+
+    versie = data.get(
+        "versie"
+    )
+
+    if versie != CACHE_VERSIE:
+        raise ValueError(
+            f"Onverwachte cacheversie in {CACHE_PATH}. "
+            f"Verwacht: {CACHE_VERSIE}; "
+            f"gevonden: {versie}."
+        )
+
+    verslagen = data.get(
+        "verslagen",
+        [],
+    )
+
+    if not isinstance(
+        verslagen,
+        list,
+    ):
+        raise TypeError(
+            f"Het veld 'verslagen' in {CACHE_PATH} "
+            "moet een lijst zijn."
+        )
+
+    ids = set()
+
+    for positie, verslag in enumerate(
+        verslagen,
+        start=1,
+    ):
+        if not isinstance(
+            verslag,
+            dict,
+        ):
+            raise TypeError(
+                "Ongeldig verslagrecord in cache "
+                f"op positie {positie}."
             )
-        ).date()
 
-    except ValueError:
-        pass
+        document_id = normaliseer_id(
+            verslag.get(
+                "document_id"
+            )
+            or verslag.get(
+                "verslag_document_id"
+            )
+        )
 
-    try:
-        return datetime.strptime(
-            tekst,
-            "%Y-%m-%d",
-        ).date()
+        if not document_id:
+            raise ValueError(
+                "Verslagcache bevat een record zonder "
+                f"document-ID op positie {positie}."
+            )
 
-    except ValueError:
-        return None
+        if document_id in ids:
+            raise ValueError(
+                "Dubbel document-ID in verslagcache: "
+                f"{document_id}"
+            )
+
+        ids.add(
+            document_id
+        )
+
+    return ids
 
 
 # ============================================================
-# Oudste relevante inbreng bepalen
+# Bootstrapdatum uit inbrengen bepalen
 # ============================================================
 
 def get_oudste_inbrengdatum():
     """
-    Leest data/inbrengen.json en bepaalt de oudste geldige
-    documentdatum.
+    Bepaalt de oudste inbrengdatum uit data/inbrengen.json.
 
-    Hierdoor hoeft get_verslagen.py geen eigen 365-dagenregel
-    te dupliceren. De verslagperiode sluit automatisch aan op
-    de inbrengen die in deze workflowrun zijn opgehaald.
+    Deze functie wordt alleen gebruikt bij:
+    - de eerste bootstrap zonder verslagcache;
+    - een afgedwongen volledige herbouw.
     """
 
-    if not INBRENGEN_PATH.exists():
-        raise FileNotFoundError(
-            f"Inputbestand ontbreekt: "
-            f"{INBRENGEN_PATH}. "
-            "Voer eerst src/get_inbrengen.py uit."
-        )
+    data = load_json(
+        INBRENGEN_PATH,
+        required=False,
+    )
 
-    with INBRENGEN_PATH.open(
-        "r",
-        encoding="utf-8",
-    ) as bestand:
-        inbrengen = json.load(
-            bestand
-        )
+    if data is None:
+        return None
 
     if not isinstance(
-        inbrengen,
+        data,
         list,
     ):
         raise TypeError(
@@ -226,16 +428,9 @@ def get_oudste_inbrengdatum():
             "een JSON-lijst bevatten."
         )
 
-    if not inbrengen:
-        raise ValueError(
-            f"{INBRENGEN_PATH} bevat geen inbrengen."
-        )
-
     datums = []
 
-    ontbrekende_datums = 0
-
-    for inbreng in inbrengen:
+    for inbreng in data:
         if not isinstance(
             inbreng,
             dict,
@@ -248,51 +443,85 @@ def get_oudste_inbrengdatum():
             )
         )
 
-        if datum is None:
-            ontbrekende_datums += 1
-            continue
-
-        datums.append(
-            datum
-        )
+        if datum is not None:
+            datums.append(
+                datum
+            )
 
     if not datums:
-        raise ValueError(
-            "Geen geldige documentdatums gevonden in "
-            f"{INBRENGEN_PATH}."
-        )
+        return None
 
-    oudste_datum = min(
+    return min(
         datums
     )
 
-    nieuwste_datum = max(
-        datums
-    )
 
-    print(
-        f"Inbrengen ingelezen: "
-        f"{len(inbrengen)}"
-    )
+# ============================================================
+# Ophaalmodus bepalen
+# ============================================================
 
-    print(
-        f"Oudste inbrengdatum: "
-        f"{oudste_datum.isoformat()}"
-    )
+def bepaal_ophaalmodus():
+    """
+    Bepaalt of een bootstrap of incrementele run nodig is.
 
-    print(
-        f"Nieuwste inbrengdatum: "
-        f"{nieuwste_datum.isoformat()}"
-    )
+    Normaal:
+        cache bestaat -> laatste 8 dagen.
 
-    if ontbrekende_datums:
-        print(
-            "WAARSCHUWING: "
-            f"{ontbrekende_datums} inbreng(en) "
-            "hebben geen geldige datum."
+    Bootstrap:
+        cache ontbreekt -> vanaf oudste inbrengdatum.
+
+    Handmatig:
+        FORCE_FULL_REFRESH=true -> volledige periode.
+    """
+
+    force_full_refresh = (
+        environment_is_true(
+            "FORCE_FULL_REFRESH"
         )
+    )
 
-    return oudste_datum
+    cache_beschikbaar = (
+        CACHE_PATH.exists()
+    )
+
+    oudste_inbrengdatum = (
+        get_oudste_inbrengdatum()
+    )
+
+    fallback_startdatum = (
+        date.today()
+        - timedelta(
+            days=BOOTSTRAP_DAGEN
+        )
+    )
+
+    if force_full_refresh:
+        return {
+            "modus": "bootstrap_afgedwongen",
+            "startdatum": (
+                oudste_inbrengdatum
+                or fallback_startdatum
+            ),
+        }
+
+    if not cache_beschikbaar:
+        return {
+            "modus": "bootstrap_eerste_run",
+            "startdatum": (
+                oudste_inbrengdatum
+                or fallback_startdatum
+            ),
+        }
+
+    return {
+        "modus": "incrementeel",
+        "startdatum": (
+            date.today()
+            - timedelta(
+                days=RECENTE_DAGEN
+            )
+        ),
+    }
 
 
 # ============================================================
@@ -303,11 +532,11 @@ def get_verslagen(
     startdatum,
 ):
     """
-    Haalt alle documenten van het type
-    'Verslag van een schriftelijk overleg' op vanaf de oudste
-    relevante inbrengdatum.
+    Haalt alle verslagdocumenten op vanaf de gekozen
+    startdatum.
 
-    Er geldt geen vaste MAX_VERSLAGEN-limiet meer.
+    In incrementele modus betreft dit alleen de laatste acht
+    dagen.
     """
 
     if not isinstance(
@@ -344,11 +573,11 @@ def normaliseer_verslag(
 ):
     """
     Zet één OData-document om naar de compacte structuur die
-    we in de volgende extractiestappen nodig hebben.
+    process_verslagen.py nodig heeft.
 
-    Anders dan bij een Inbreng verslag schriftelijk overleg
-    gebruiken we hier bewust NIET de Document -> Zaakrelatie
-    als zelfstandige matchroute.
+    Recente documenten worden bewust opnieuw verwerkt, ook
+    wanneer hetzelfde Document.Id al in de cache staat. Dit
+    vangt correcties binnen het veiligheidsvenster op.
     """
 
     return {
@@ -391,14 +620,105 @@ def normaliseer_verslag(
 
 
 # ============================================================
+# Validatie
+# ============================================================
+
+def controleer_resultaten(
+    resultaten,
+    startdatum,
+):
+    """
+    Controleert:
+    - ieder verslag heeft een document-ID;
+    - document-ID's zijn uniek;
+    - verslagdatum valt binnen het gevraagde bereik.
+    """
+
+    ids = set()
+
+    datums = []
+
+    zonder_datum = 0
+
+    for positie, verslag in enumerate(
+        resultaten,
+        start=1,
+    ):
+        document_id = normaliseer_id(
+            verslag.get(
+                "document_id"
+            )
+        )
+
+        if not document_id:
+            raise ValueError(
+                "Verslag zonder document-ID op "
+                f"positie {positie}."
+            )
+
+        if document_id in ids:
+            raise ValueError(
+                "Dubbel document-ID in recente verslagset: "
+                f"{document_id}"
+            )
+
+        ids.add(
+            document_id
+        )
+
+        datum = parse_datum(
+            verslag.get(
+                "datum"
+            )
+        )
+
+        if datum is None:
+            zonder_datum += 1
+            continue
+
+        if datum < startdatum:
+            raise RuntimeError(
+                "Verslag buiten gevraagde periode "
+                "aangetroffen: "
+                f"{verslag.get('documentnummer')} "
+                f"met datum {datum.isoformat()}, "
+                f"startdatum is "
+                f"{startdatum.isoformat()}."
+            )
+
+        datums.append(
+            datum
+        )
+
+    if zonder_datum:
+        print(
+            "WAARSCHUWING: "
+            f"{zonder_datum} verslag(en) hebben "
+            "geen geldige datum."
+        )
+
+    if datums:
+        print(
+            f"Oudste gevonden verslag: "
+            f"{min(datums).isoformat()}"
+        )
+
+        print(
+            f"Nieuwste gevonden verslag: "
+            f"{max(datums).isoformat()}"
+        )
+
+
+# ============================================================
 # Diagnostiek
 # ============================================================
 
 def print_diagnostiek(
     verslag,
+    al_in_cache,
 ):
     """
-    Laat de voor onze matching relevante metadata zien.
+    Toont de metadata van een recent verslag.
     """
 
     print()
@@ -420,85 +740,14 @@ def print_diagnostiek(
     )
 
     print(
-        f"Soort           : "
-        f"{verslag.get('soort')}"
-    )
-
-    print(
-        f"Titel           : "
-        f"{verslag.get('titel')}"
-    )
-
-    print(
         f"Onderwerp       : "
         f"{verslag.get('onderwerp')}"
     )
 
     print(
-        f"Vergaderjaar    : "
-        f"{verslag.get('vergaderjaar')}"
+        f"Al in cache     : "
+        f"{al_in_cache}"
     )
-
-
-# ============================================================
-# Controle van resultaat
-# ============================================================
-
-def controleer_resultaten(
-    resultaten,
-    startdatum,
-):
-    """
-    Controleert dat alle geselecteerde verslagen binnen het
-    gevraagde datumbereik vallen.
-    """
-
-    datums = []
-
-    documenten_zonder_datum = 0
-
-    for verslag in resultaten:
-        datum = parse_datum(
-            verslag.get(
-                "datum"
-            )
-        )
-
-        if datum is None:
-            documenten_zonder_datum += 1
-            continue
-
-        if datum < startdatum:
-            raise RuntimeError(
-                "Verslag buiten gevraagde periode "
-                "aangetroffen: "
-                f"{verslag.get('documentnummer')} "
-                f"met datum {datum.isoformat()}, "
-                f"startdatum is "
-                f"{startdatum.isoformat()}."
-            )
-
-        datums.append(
-            datum
-        )
-
-    if documenten_zonder_datum:
-        print(
-            "WAARSCHUWING: "
-            f"{documenten_zonder_datum} verslag(en) "
-            "hebben geen geldige datum."
-        )
-
-    if datums:
-        print(
-            f"Oudste gevonden verslag: "
-            f"{min(datums).isoformat()}"
-        )
-
-        print(
-            f"Nieuwste gevonden verslag: "
-            f"{max(datums).isoformat()}"
-        )
 
 
 # ============================================================
@@ -506,58 +755,92 @@ def controleer_resultaten(
 # ============================================================
 
 def main():
+    modus = bepaal_ophaalmodus()
+
+    startdatum = modus[
+        "startdatum"
+    ]
+
+    cache_ids = laad_cache_ids()
+
+    print("=" * 80)
+    print("VERSLAGEN OPHALEN")
+    print("=" * 80)
+
     print(
-        f"Inlezen van {INBRENGEN_PATH} om "
-        "de verslagperiode te bepalen..."
+        f"Modus                 : "
+        f"{modus['modus']}"
     )
 
-    startdatum = (
-        get_oudste_inbrengdatum()
+    print(
+        f"Startdatum            : "
+        f"{startdatum.isoformat()}"
+    )
+
+    print(
+        f"Veiligheidsvenster    : "
+        f"{RECENTE_DAGEN} dagen"
+    )
+
+    print(
+        f"Cache beschikbaar     : "
+        f"{CACHE_PATH.exists()}"
+    )
+
+    print(
+        f"Verslagen in cache    : "
+        f"{len(cache_ids)}"
     )
 
     print()
-    print(
-        "Ophalen van alle documenten van type "
-        f"'{DOCUMENTSOORT}' vanaf "
-        f"{startdatum.isoformat()}..."
-    )
 
     documenten = get_verslagen(
         startdatum
     )
 
-    print()
-    print(
-        f"Gevonden vanaf "
-        f"{startdatum.isoformat()}: "
-        f"{len(documenten)} documenten"
-    )
-
     resultaten = []
+
+    reeds_in_cache = 0
+
+    nieuw_ten_opzichte_cache = 0
 
     for index, document in enumerate(
         documenten,
         start=1,
     ):
-        print()
-        print(
-            f"[{index}/{len(documenten)}] "
-            "Verwerken: "
-            f"{document.get('Onderwerp')}"
+        verslag = normaliseer_verslag(
+            document
         )
 
-        verslag = (
-            normaliseer_verslag(
-                document
+        document_id = normaliseer_id(
+            verslag.get(
+                "document_id"
             )
         )
+
+        al_in_cache = (
+            document_id in cache_ids
+        )
+
+        if al_in_cache:
+            reeds_in_cache += 1
+
+        else:
+            nieuw_ten_opzichte_cache += 1
 
         resultaten.append(
             verslag
         )
 
+        print()
+        print(
+            f"[{index}/{len(documenten)}] "
+            "Recente verslagmetadata verwerken..."
+        )
+
         print_diagnostiek(
-            verslag
+            verslag=verslag,
+            al_in_cache=al_in_cache,
         )
 
     controleer_resultaten(
@@ -565,40 +848,58 @@ def main():
         startdatum=startdatum,
     )
 
-    OUTPUT_PATH.parent.mkdir(
-        parents=True,
-        exist_ok=True,
+    write_json(
+        OUTPUT_PATH,
+        resultaten,
     )
 
-    with OUTPUT_PATH.open(
-        "w",
-        encoding="utf-8",
-    ) as bestand:
-        json.dump(
-            resultaten,
-            bestand,
-            ensure_ascii=False,
-            indent=2,
-        )
+    print()
+    print("=" * 80)
+    print("SAMENVATTING")
+    print("=" * 80)
+
+    print(
+        f"Modus                    : "
+        f"{modus['modus']}"
+    )
+
+    print(
+        f"Startdatum               : "
+        f"{startdatum.isoformat()}"
+    )
+
+    print(
+        f"Records in cache         : "
+        f"{len(cache_ids)}"
+    )
+
+    print(
+        f"Recente verslagrecords   : "
+        f"{len(resultaten)}"
+    )
+
+    print(
+        f"Daarvan reeds in cache   : "
+        f"{reeds_in_cache}"
+    )
+
+    print(
+        f"Nieuw t.o.v. cache       : "
+        f"{nieuw_ten_opzichte_cache}"
+    )
+
+    print()
+
+    print(
+        f"Recente werkset opgeslagen in "
+        f"{OUTPUT_PATH}"
+    )
 
     if not OUTPUT_PATH.exists():
         raise RuntimeError(
             "Outputbestand is niet aangemaakt: "
             f"{OUTPUT_PATH}"
         )
-
-    print()
-    print("=" * 80)
-
-    print(
-        f"Klaar. {len(resultaten)} verslagen "
-        f"opgeslagen in {OUTPUT_PATH}"
-    )
-
-    print(
-        f"Outputbestand gecontroleerd: "
-        f"{OUTPUT_PATH}"
-    )
 
 
 if __name__ == "__main__":

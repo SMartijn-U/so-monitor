@@ -112,6 +112,8 @@ jobs:
       # ======================================================
 
       - name: Get verslagen
+        env:
+          FORCE_FULL_REFRESH: "true"
         run: python src/get_verslagen.py
 
       - name: Process verslagen

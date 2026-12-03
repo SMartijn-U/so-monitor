@@ -8,7 +8,7 @@ from pathlib import Path
 # ============================================================
 
 INPUT_PATH = Path(
-    "data/inbrengen.json"
+    "data/inbrengen_actief.json"
 )
 
 OUTPUT_PATH = Path(
@@ -1034,7 +1034,8 @@ def main():
     if not INPUT_PATH.exists():
         raise FileNotFoundError(
             f"Inputbestand ontbreekt: {INPUT_PATH}. "
-            "Voer eerst src/get_inbrengen.py uit."
+            "Voer eerst src/get_inbrengen.py en daarna "
+            "src/filter_active_inbrengen.py uit."
         )
 
     with INPUT_PATH.open(
@@ -1043,8 +1044,18 @@ def main():
     ) as bestand:
         inbrengen = json.load(bestand)
 
+    if not isinstance(
+        inbrengen,
+        list,
+    ):
+        raise TypeError(
+            f"{INPUT_PATH} moet op hoofdniveau "
+            "een JSON-lijst bevatten."
+        )
+
     print(
-        f"Gevonden: {len(inbrengen)} inbrengen"
+        f"Actieve inbrengen ingelezen: "
+        f"{len(inbrengen)}"
     )
 
     resultaten = []

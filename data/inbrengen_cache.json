@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-03T15:48:31.057827+00:00",
+  "bijgewerkt_op": "2026-12-03T16:00:28.610797+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_inbrengen": 52,
+  "aantal_inbrengen": 51,
   "inbrengen": [
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
@@ -776,46 +776,6 @@
               "commissie_id": "14cac666-51cb-4154-80da-9b0e2eeb5014",
               "naam": "vaste commissie voor Justitie en Veiligheid",
               "afkorting": "J&V",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "33500dc9-9562-4e2c-a876-649fe5490a55",
-      "datum": "2026-11-05T00:00:00+01:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over RIVM-onderzoek naar vraaguitval in de ouderenzorg (Kamerstuk 29389-188)",
-      "zaken": [
-        {
-          "zaak_id": "4acbe297-1adc-486f-99ac-394f70f6a8db",
-          "zaaknummer": "2026Z17854",
-          "soort": "Brief regering",
-          "titel": "Vergrijzing en het integrale ouderenbeleid",
-          "onderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
-          "gestart_op": "2026-09-03T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 188,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "1fca74fe-db91-4085-87a2-82a9e66a44aa",
-              "nummer": 29389,
-              "toevoeging": null,
-              "titel": "Vergrijzing en het integrale ouderenbeleid",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "29389-188"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
-              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
-              "afkorting": "VWS",
               "relatie": "Voortouwcommissie"
             }
           ]

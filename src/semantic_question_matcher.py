@@ -39,10 +39,10 @@ TOP_KANDIDATEN_PER_VRAAG = 2
 MAX_LOKALE_KANDIDATEN = 24
 
 # Groq beoordeelt zes paren per call.
-MAX_PAREN_PER_BATCH = 6
+MAX_PAREN_PER_BATCH = 3
 
 # Daarmee komen we per documentpaar nooit boven vier calls.
-MAX_BATCHES_PER_DOCUMENTPAAR = 4
+MAX_BATCHES_PER_DOCUMENTPAAR = 8
 
 # Kandidaten met vrijwel geen tekstuele verwantschap worden
 # niet aan Groq voorgelegd.
@@ -58,6 +58,8 @@ GROQ_TIMEOUT_SECONDEN = 45
 MAX_POGINGEN_PER_BATCH = 2
 
 WACHTTIJD_TUSSEN_POGINGEN = 5
+
+WACHTTIJD_TUSSEN_CALLS = 15
 
 
 # ============================================================
@@ -861,6 +863,46 @@ def maak_groq_client():
         max_retries=0,
     )
 
+def bepaal_retry_wachttijd(
+    exc,
+):
+    """
+    Haalt bij een Groq 429-fout de geadviseerde wachttijd
+    uit de foutmelding.
+
+    We voegen twee seconden veiligheidsmarge toe.
+    """
+
+    tekst = str(
+        exc
+    )
+
+    match = re.search(
+        r"Please try again in "
+        r"([0-9]+(?:\.[0-9]+)?)s",
+        tekst,
+        flags=re.IGNORECASE,
+    )
+
+    if match:
+        try:
+            seconden = float(
+                match.group(1)
+            )
+
+            return max(
+                2,
+                int(
+                    seconden
+                    + 2
+                ),
+            )
+
+        except ValueError:
+            pass
+
+    return 15
+
 
 def beoordeel_batch_met_groq(
     client,
@@ -958,13 +1000,19 @@ def beoordeel_batch_met_groq(
                 poging
                 < MAX_POGINGEN_PER_BATCH
             ):
+                wachttijd = (
+                    bepaal_retry_wachttijd(
+                        exc
+                    )
+                )
+
                 log(
-                    f"  {WACHTTIJD_TUSSEN_POGINGEN} "
-                    "seconden wachten voor nieuwe poging."
+                    f"  {wachttijd}s wachten "
+                    "voor nieuwe poging."
                 )
 
                 time.sleep(
-                    WACHTTIJD_TUSSEN_POGINGEN
+                    wachttijd
                 )
 
     raise RuntimeError(
@@ -1303,6 +1351,24 @@ def beoordeel_kandidaat(
             f"  Uniek totaal             : "
             f"{len(deterministische_matches) + len(semantische_matches)}"
         )
+
+        huidig_totaal = (
+            len(deterministische_matches)
+            + len(semantische_matches)
+        )
+
+        if (
+            huidig_totaal < matchdrempel
+            and batchnummer < len(batches)
+        ):
+            log(
+                f"  {WACHTTIJD_TUSSEN_CALLS}s wachten "
+                "voor TPM-ruimte..."
+            )
+
+            time.sleep(
+                WACHTTIJD_TUSSEN_CALLS
+            )
 
     totaal_matches = (
         len(
@@ -1724,6 +1790,18 @@ def main():
         print_resultaat(
             resultaat
         )
+
+        if index < len(
+            semantische_paren
+        ):
+            log(
+                f"{WACHTTIJD_TUSSEN_CALLS}s wachten "
+                "voor volgend documentpaar..."
+            )
+
+            time.sleep(
+                WACHTTIJD_TUSSEN_CALLS
+            )
 
     statustelling = {}
 

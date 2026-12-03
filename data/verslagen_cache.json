@@ -1,10 +1,10 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-03T16:02:40.298110+00:00",
+  "bijgewerkt_op": "2026-12-03T17:55:37.436475+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_verslagen": 305,
+  "aantal_verslagen": 309,
   "samenvatting": {
-    "resolved_met_zaken": 290,
+    "resolved_met_zaken": 294,
     "verwerkt_zonder_zaken": 15,
     "onvolledig": 0
   },
@@ -3123,6 +3123,237 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "25424-804"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "bedc6d3d-b939-4a4f-846f-90dc294a7c12",
+      "documentnummer": "2026D56677",
+      "datum": "2026-11-09T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "onderwerp": "Verslag van een schriftelijk overleg over de Nederlandse Voedsel- en Warenautoriteit (NVWA)(Kamerstuk 33835, nr. 262)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "33835-262",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 33835, nr. 262"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "33 835           Nederlandse Voedsel- en Warenautoriteit (NVWA)\n\nNr. 266          VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                 Vastgesteld 9 november 2026\n\n\nDe vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur heeft een aantal\nvragen en opmerkingen voorgelegd aan de staatssecretaris van Landbouw, Visserij,\nVoedselzekerheid en Natuur over de brief van 18 juni 2026 over modern toezicht Nederlandse\nVoedsel- en Warenautoriteit (NVWA) (Kamerstuk 33 835, nr. 262) en over de brief van 18\njuni 2026 over jaarverslag 2025 van de Inlichtingen- en Opsporingsdienst (IOD) van de\nNederlandse Voedsel- en Warenautoriteit (NVWA) (Kamerstuk 33 835, nr. 263) en over de\nbrief van 19 juni 2026 over jaarbeeld 2025 van de Nederlandse Voedsel- en Warenautoriteit\n(NVWA) (Kamerstuk 33 835, nr. 264).\n\nDe vragen en opmerkingen zijn op 7 september 2026 aan de staatssecretaris van Landbouw,\nVisserij, Voedselzekerheid en Natuur voorgelegd. Bij brief van 9 november 2026 zijn de\nvragen beantwoord.\n\nDe voorzitter van de commissie,\nSteen\n\nDe griffier van de commissie,\nJansma",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "33835-262",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 33 835, nr. 262"
+          },
+          {
+            "kamerstuknummer": "33835-263",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 33 835, nr. 263"
+          },
+          {
+            "kamerstuknummer": "33835-264",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 33 835, nr. 264"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "33835-262",
+          "gevonden_via": [
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "33835-263",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "33835-264",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "33835-262",
+        "33835-263",
+        "33835-264"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "33835-262",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "953362a3-80c2-4812-a7ca-5c9d78d0829f",
+              "documentnummer": "2026D30877",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "datum": "2026-06-18T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 262,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "e6680020-85ca-491f-aeca-a5b120e591fa",
+              "zaaknummer": "2026Z13726",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 262,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null,
+              "document_id": "953362a3-80c2-4812-a7ca-5c9d78d0829f",
+              "documentnummer": "2026D30877",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "33835-263",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "6a6b7700-eccd-41b1-8be5-b040401af653",
+              "documentnummer": "2026D30915",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Jaarverslag 2025 van de Inlichtingen- en Opsporingsdienst (IOD) van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "datum": "2026-06-18T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 263,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "080ae317-80e0-4d09-8fa7-3fd7ca496983",
+              "zaaknummer": "2026Z13747",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Jaarverslag 2025 van de Inlichtingen- en Opsporingsdienst (IOD) van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 263,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null,
+              "document_id": "6a6b7700-eccd-41b1-8be5-b040401af653",
+              "documentnummer": "2026D30915",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Jaarverslag 2025 van de Inlichtingen- en Opsporingsdienst (IOD) van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "33835-264",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "8663ff5a-008a-46d8-911c-87195f891d71",
+              "documentnummer": "2026D31281",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Jaarbeeld 2025 van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "datum": "2026-06-19T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 264,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "5cb2e5be-af8e-46a8-b418-8fcaa1d2e924",
+              "zaaknummer": "2026Z13950",
+              "soort": "Brief regering",
+              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "onderwerp": "Jaarbeeld 2025 van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 264,
+              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
+              "dossiernummer": 33835,
+              "toevoeging": null,
+              "document_id": "8663ff5a-008a-46d8-911c-87195f891d71",
+              "documentnummer": "2026D31281",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Jaarbeeld 2025 van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "e6680020-85ca-491f-aeca-a5b120e591fa",
+          "zaaknummer": "2026Z13726",
+          "soort": "Brief regering",
+          "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "onderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "33835-262"
+          ]
+        },
+        {
+          "zaak_id": "080ae317-80e0-4d09-8fa7-3fd7ca496983",
+          "zaaknummer": "2026Z13747",
+          "soort": "Brief regering",
+          "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "onderwerp": "Jaarverslag 2025 van de Inlichtingen- en Opsporingsdienst (IOD) van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "33835-263"
+          ]
+        },
+        {
+          "zaak_id": "5cb2e5be-af8e-46a8-b418-8fcaa1d2e924",
+          "zaaknummer": "2026Z13950",
+          "soort": "Brief regering",
+          "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "onderwerp": "Jaarbeeld 2025 van de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "33835-264"
           ]
         }
       ]
@@ -8783,6 +9014,315 @@
       ]
     },
     {
+      "document_id": "db155a08-6a94-4060-8e34-fb642309f032",
+      "documentnummer": "2026D45781",
+      "datum": "2026-09-24T00:00:00+02:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Landbouw- en Visserijraad",
+      "onderwerp": "Verslag van een schriftelijk overleg over de geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026 (Kamerstuk 21501-32-1834)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "21501-32-1834",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 21501-32-1834"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "21 501-32        Landbouw- en Visserijraad\n\nNr. 1841         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                 Vastgesteld 24 september 2026\n\n\nDe vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur heeft een aantal\nvragen en opmerkingen voorgelegd aan de minister van Landbouw, Visserij, Voedselzekerheid\nen Natuur over:\n    -   Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026\n        (Kamerstuk 21 501-32 1834),\n    -   Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische\n        veiligheidsbeoordelingen (Kamerstuk 22112, nr. 4405)\n    -   Fiche: Actieplan voor het EU-eiwitsysteem (Kamerstuk 22 112, nr. 4441),\n    -   Voortgang Europese onderhandelingen over het toekomstige GLB (Kamerstuk 28 625,\n        nr. 387),\n    -   Verslag informele Landbouwraad 6-8 september 2026 te Dublin, Ierland (Kamerstuk\n        21 501-32, nr. 1850),\n    -   SCoPAFF-vergadering gewasbeschermingsmiddelen september 2026 (Kamerstuk\n        27 858, nr. 772).\n\nDe vragen en opmerkingen zijn op 21 september 2026 aan de minister van Landbouw,\nVisserij, Voedselzekerheid en Natuur voorgelegd. Bij brief van 24 september 2026 zijn de\nvragen beantwoord door de minister en staatssecretaris van Landbouw, Visserij,\nVoedselzekerheid en Natuur.\n\nDe voorzitter van de commissie,\nSteen\n\nDe griffier van de commissie,\nJansma",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-32",
+            "gevonden_via": "eerste_pagina",
+            "context": "agenda_of_opsomming",
+            "originele_tekst": "Kamerstuk 21 501-32"
+          },
+          {
+            "kamerstuknummer": "22112-4405",
+            "gevonden_via": "eerste_pagina",
+            "context": "agenda_of_opsomming",
+            "originele_tekst": "Kamerstuk 22112, nr. 4405"
+          },
+          {
+            "kamerstuknummer": "22112-4441",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 22 112, nr. 4441"
+          },
+          {
+            "kamerstuknummer": "28625-387",
+            "gevonden_via": "eerste_pagina",
+            "context": "agenda_of_opsomming",
+            "originele_tekst": "Kamerstuk 28 625, nr. 387"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-32-1834",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-32",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "22112-4405",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "22112-4441",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "28625-387",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-32-1834",
+        "21501-32",
+        "22112-4405",
+        "22112-4441",
+        "28625-387"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-32-1834",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "2f66c025-a1e5-4117-94e1-58d906b8e28d",
+              "documentnummer": "2026D43066",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+              "datum": "2026-09-14T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1834,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "d61334a1-552d-4d66-a7a3-0d39199ae7ad",
+              "zaaknummer": "2026Z18748",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1834,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32",
+              "document_id": "2f66c025-a1e5-4117-94e1-58d906b8e28d",
+              "documentnummer": "2026D43066",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-32",
+          "status": "not_found",
+          "resolutiepad": "kamerstukdossier_zoeken",
+          "documenten": [],
+          "matches": [],
+          "reden": "kamerstukdossier_niet_gevonden"
+        },
+        {
+          "kamerstuknummer": "22112-4405",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "6bf0d1ca-1dd2-460d-904e-822c2ba88c96",
+              "documentnummer": "2026D36409",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+              "datum": "2026-07-10T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4405,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "c8300478-0a50-47f2-a29b-579196459452",
+              "zaaknummer": "2026Z16090",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4405,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null,
+              "document_id": "6bf0d1ca-1dd2-460d-904e-822c2ba88c96",
+              "documentnummer": "2026D36409",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "22112-4441",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "dcd8e473-87a2-4c0e-8943-47aaedb09da6",
+              "documentnummer": "2026D42964",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+              "datum": "2026-09-11T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4441,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "887fbc9a-f0aa-458a-8c4b-9a83c70bece5",
+              "zaaknummer": "2026Z18711",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4441,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null,
+              "document_id": "dcd8e473-87a2-4c0e-8943-47aaedb09da6",
+              "documentnummer": "2026D42964",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "28625-387",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "40d3a807-8828-4ca1-a924-5d5038941bb4",
+              "documentnummer": "2026D44602",
+              "soort": "Brief regering",
+              "titel": "Herziening van het Gemeenschappelijk Landbouwbeleid",
+              "onderwerp": "Voortgang Europese onderhandelingen over het toekomstige Gemeenschappelijk Landbouwbeleid (GLB)",
+              "datum": "2026-09-18T00:00:00+02:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 387,
+              "kamerstukdossier_id": "d11342c9-2ce1-4fad-bf31-fa2f19732a1b",
+              "dossiernummer": 28625,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "a999f73b-5ce2-4d0b-b6d1-5ca97e3be5bf",
+              "zaaknummer": "2026Z19271",
+              "soort": "Brief regering",
+              "titel": "Herziening van het Gemeenschappelijk Landbouwbeleid",
+              "onderwerp": "Voortgang Europese onderhandelingen over het toekomstige Gemeenschappelijk Landbouwbeleid (GLB)",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 387,
+              "kamerstukdossier_id": "d11342c9-2ce1-4fad-bf31-fa2f19732a1b",
+              "dossiernummer": 28625,
+              "toevoeging": null,
+              "document_id": "40d3a807-8828-4ca1-a924-5d5038941bb4",
+              "documentnummer": "2026D44602",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Voortgang Europese onderhandelingen over het toekomstige Gemeenschappelijk Landbouwbeleid (GLB)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "d61334a1-552d-4d66-a7a3-0d39199ae7ad",
+          "zaaknummer": "2026Z18748",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-32-1834"
+          ]
+        },
+        {
+          "zaak_id": "c8300478-0a50-47f2-a29b-579196459452",
+          "zaaknummer": "2026Z16090",
+          "soort": "Brief regering",
+          "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+          "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "22112-4405"
+          ]
+        },
+        {
+          "zaak_id": "887fbc9a-f0aa-458a-8c4b-9a83c70bece5",
+          "zaaknummer": "2026Z18711",
+          "soort": "Brief regering",
+          "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+          "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "22112-4441"
+          ]
+        },
+        {
+          "zaak_id": "a999f73b-5ce2-4d0b-b6d1-5ca97e3be5bf",
+          "zaaknummer": "2026Z19271",
+          "soort": "Brief regering",
+          "titel": "Herziening van het Gemeenschappelijk Landbouwbeleid",
+          "onderwerp": "Voortgang Europese onderhandelingen over het toekomstige Gemeenschappelijk Landbouwbeleid (GLB)",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "28625-387"
+          ]
+        }
+      ]
+    },
+    {
       "document_id": "e1fa5e2f-fe02-41c8-a4d6-21cd04d5a2f7",
       "documentnummer": "2026D45294",
       "datum": "2026-09-22T00:00:00+02:00",
@@ -10029,6 +10569,173 @@
       ]
     },
     {
+      "document_id": "99c8f5ad-68fb-4050-90d2-31558854a594",
+      "documentnummer": "2026D42298",
+      "datum": "2026-09-09T00:00:00+02:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Algemene Vergadering der Verenigde Naties",
+      "onderwerp": "Verslag van een schriftelijk overleg het verslag over de inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties(Kamerstuk 26150-241)",
+      "vergaderjaar": "2025-2026",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "26150-241",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 26150-241"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "pdf",
+        "verwerkingsroute": "pdf_rechtstreeks",
+        "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n26 150                                      Algemene Vergadering der Verenigde Naties\n\n\n\n\n\n\n\n\n\nNr. 249                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 9 september 2026\n\n                                            De vaste commissie voor Buitenlandse Zaken heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Buitenlandse Zaken over\n                                            het verslag van de 80ste Algemene Vergadering van de Verenigde Naties\n                                            (AVVN) van 23 tot en met 28 september 2025 (Kamerstuk 26 150, nr. 241)\n                                            en de inzet voor het 81e zittingsjaar van de Algemene Vergadering van de\n                                            Verenigde Naties (Kamerstuk 26 150, nr. 248).\n\n                                            De vragen en opmerkingen zijn op 2 september aan de Minister van\n                                            Buitenlandse Zaken voorgelegd. Bij brief van 9 september 2026 zijn de\n                                            vragen beantwoord door de Ministers van Buitenlandse Zaken van\n                                            Buitenlandse Handel en Ontwikkelingssamenwerking.\n\n                                            De voorzitter van de commissie,\n                                            Klaver\n\n                                            Adjunct-griffier van de commissie,\n                                            Dekker\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-26150-249\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 26 150, nr. 249                           1",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "26150-241",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 26 150, nr. 241"
+          },
+          {
+            "kamerstuknummer": "26150-248",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 26 150, nr. 248"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "26150-241",
+          "gevonden_via": [
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "26150-248",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "26150-241",
+        "26150-248"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "26150-241",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "82fc927c-815c-4c5c-ac17-d89eb90bfc7e",
+              "documentnummer": "2025D46118",
+              "soort": "Brief regering",
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "onderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
+              "datum": "2025-11-11T00:00:00+01:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 241,
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "dossiernummer": 26150,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "eee827c4-e556-420d-a9ec-c19d44ae5e37",
+              "zaaknummer": "2025Z19648",
+              "soort": "Brief regering",
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "onderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 241,
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "dossiernummer": 26150,
+              "toevoeging": null,
+              "document_id": "82fc927c-815c-4c5c-ac17-d89eb90bfc7e",
+              "documentnummer": "2025D46118",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "26150-248",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "4e638719-1e06-46e3-a722-76d9b1dd8afe",
+              "documentnummer": "2026D39706",
+              "soort": "Brief regering",
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "onderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
+              "datum": "2026-08-28T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 248,
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "dossiernummer": 26150,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "86e85a1b-2530-4a4b-9251-069375b7f363",
+              "zaaknummer": "2026Z17396",
+              "soort": "Brief regering",
+              "titel": "Algemene Vergadering der Verenigde Naties",
+              "onderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 248,
+              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
+              "dossiernummer": 26150,
+              "toevoeging": null,
+              "document_id": "4e638719-1e06-46e3-a722-76d9b1dd8afe",
+              "documentnummer": "2026D39706",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "eee827c4-e556-420d-a9ec-c19d44ae5e37",
+          "zaaknummer": "2025Z19648",
+          "soort": "Brief regering",
+          "titel": "Algemene Vergadering der Verenigde Naties",
+          "onderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "26150-241"
+          ]
+        },
+        {
+          "zaak_id": "86e85a1b-2530-4a4b-9251-069375b7f363",
+          "zaaknummer": "2026Z17396",
+          "soort": "Brief regering",
+          "titel": "Algemene Vergadering der Verenigde Naties",
+          "onderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "26150-248"
+          ]
+        }
+      ]
+    },
+    {
       "document_id": "e2be157b-f610-42e6-81ec-8c97b370da94",
       "documentnummer": "2026D41619",
       "datum": "2026-09-08T00:00:00+02:00",
@@ -11130,6 +11837,166 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "29477-970"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "9f157dee-18a6-4531-91f8-e552760be998",
+      "documentnummer": "2026D40331",
+      "datum": "2026-09-01T00:00:00+02:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+      "onderwerp": "Verslag van een schriftelijk overleg over o.a. het Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36945-VIII-1)",
+      "vergaderjaar": "2025-2026",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "36945-VIII-1",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 36945-VIII-1"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "pdf",
+        "verwerkingsroute": "pdf_rechtstreeks",
+        "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                            2\n\n\nVergaderjaar 2025–2026\n\n\n\n36 945 VIII                        Jaarverslag en slotwet Ministerie van Onderwijs,\n                                             Cultuur en Wetenschap 2025\n\n\n\n\n\n\n\n\n\nNr. 11                                             VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n\n                                             Vastgesteld 9 september 2026\n\n                                             De vaste commissie voor Onderwijs, Cultuur en Wetenschap heeft een\n                                             aantal vragen en opmerkingen voorgelegd aan de Minister en Staatsse-\n                                             cretaris van Onderwijs, Cultuur en Wetenschap over de volgende brieven:\n                                             –    d.d. 20 mei 2026 van de Minister van OCW inzake Jaarverslag\n                                                 Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk\n                                                 36 945 VIII, nr. 1);\n                                             –    d.d. 9 juni 2026 van de Minister van OCW inzake beantwoording\n                                                 vragen commissie over het jaarverslag Ministerie van Onderwijs,\n                                                 Cultuur en Wetenschap 2025 (Kamerstuk 36 945 VIII, nr. 7);\n                                             –    d.d. 24 juni 2026 van de Minister van OCW inzake beantwoording\n                                                 openstaande vragen commissie over het jaarverslag Ministerie van\n                                                 Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36 945 VIII, nr. 10);\n                                             –    d.d. 20 mei 2026 van de president van Algemene Rekenkamer inzake\n                                                 aanbieding van het rapport Resultaten verantwoordingsonderzoek\n                                                 2025 bij het Ministerie van Onderwijs, Cultuur en Wetenschap\n                                                 (Kamerstuk 36 945 VIII, nr. 2);\n                                             –    d.d. 9 juni 2026 van de president van Algemene Rekenkamer inzake\n                                                 beantwoording vragen commissie, gesteld aan de Algemene Rekenka-\n                                                 mer, over het rapport Resultaten verantwoordingsonderzoek 2025 bij\n                                                 het Ministerie van Onderwijs, Cultuur en Wetenschap (Kamerstuk\n                                                 36 945 VIII, nr. 5);\n                                             –    d.d. 9 juni 2026 van de Minister van OCW inzake Beantwoording\n                                                 vragen commissie over het rapport Resultaten verantwoordingsonder-\n                                                 zoek 2025 bij het Ministerie van Onderwijs, Cultuur en Wetenschap\n                                                 (Kamerstuk 36 945 VIII, nr. 6);\n                                             –    d.d. 15 april 2026 van de Minister van OCW inzake beleidsreactie op\n                                                 Staat van het Onderwijs 2026 (Kamerstuk 36 800 VIII, nr. 146);\n                                             –    d.d. 17 juni 2026 van de Minister van OCW inzake beantwoording\n                                                 vragen commissie over de beleidsreactie op Staat van het Onderwijs\n                                                 2026 (Kamerstuk 36 800 VIII, nr. 171);\n                                             –    d.d. 20 mei 2026 van de Minister van OCW inzake Rapportage\n                                                 burgerbrieven 2025 van het Ministerie van Onderwijs, Cultuur en\n                                                 Wetenschap (Kamerstuk 29 362, nr. 401);\n\n\n\n\n\n\n\n\nkst-36945-VIII-11\nISSN 0921 - 7371\n’s-Gravenhage 2026                           Tweede Kamer, vergaderjaar 2025–2026, 36 945 VIII, nr. 11                       1",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "29362-401",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 29 362, nr. 401"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "36945-VIII-1",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        },
+        {
+          "kamerstuknummer": "29362-401",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "36945-VIII-1",
+        "29362-401"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "36945-VIII-1",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "1394f7a6-e976-4daa-a4ac-791c24d6a343",
+              "documentnummer": "2026D19199",
+              "soort": "Jaarverslag",
+              "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "onderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "datum": "2026-05-20T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1,
+              "kamerstukdossier_id": "54c4df6f-6ce7-44d3-bd34-013c5b4d55b4",
+              "dossiernummer": 36945,
+              "toevoeging": "VIII"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "fd0fcf47-2cc8-471c-806f-565270566b0c",
+              "zaaknummer": "2026Z08558",
+              "soort": "Brief regering",
+              "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "onderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1,
+              "kamerstukdossier_id": "54c4df6f-6ce7-44d3-bd34-013c5b4d55b4",
+              "dossiernummer": 36945,
+              "toevoeging": "VIII",
+              "document_id": "1394f7a6-e976-4daa-a4ac-791c24d6a343",
+              "documentnummer": "2026D19199",
+              "documentsoort": "Jaarverslag",
+              "documentonderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "29362-401",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "e04619b9-7605-4b47-881a-1a38a1e33205",
+              "documentnummer": "2026D23251",
+              "soort": "Brief regering",
+              "titel": "Modernisering van de overheid",
+              "onderwerp": "Rapportage burgerbrieven 2025 van het Ministerie van Onderwijs, Cultuur en Wetenschap",
+              "datum": "2026-05-20T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 401,
+              "kamerstukdossier_id": "92f633db-e5fd-4231-b277-8d4d80d6f1a8",
+              "dossiernummer": 29362,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "4d46bd62-d468-4261-9d25-a48a422ba7d3",
+              "zaaknummer": "2026Z10309",
+              "soort": "Brief regering",
+              "titel": "Modernisering van de overheid",
+              "onderwerp": "Rapportage burgerbrieven 2025 van het Ministerie van Onderwijs, Cultuur en Wetenschap",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 401,
+              "kamerstukdossier_id": "92f633db-e5fd-4231-b277-8d4d80d6f1a8",
+              "dossiernummer": 29362,
+              "toevoeging": null,
+              "document_id": "e04619b9-7605-4b47-881a-1a38a1e33205",
+              "documentnummer": "2026D23251",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Rapportage burgerbrieven 2025 van het Ministerie van Onderwijs, Cultuur en Wetenschap",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "fd0fcf47-2cc8-471c-806f-565270566b0c",
+          "zaaknummer": "2026Z08558",
+          "soort": "Brief regering",
+          "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+          "onderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "36945-VIII-1"
+          ]
+        },
+        {
+          "zaak_id": "4d46bd62-d468-4261-9d25-a48a422ba7d3",
+          "zaaknummer": "2026Z10309",
+          "soort": "Brief regering",
+          "titel": "Modernisering van de overheid",
+          "onderwerp": "Rapportage burgerbrieven 2025 van het Ministerie van Onderwijs, Cultuur en Wetenschap",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "29362-401"
           ]
         }
       ]

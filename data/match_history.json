@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-03T16:18:18.909797+00:00",
-  "aantal_matches": 292,
+  "bijgewerkt_op": "2026-12-03T18:04:23.450983+00:00",
+  "aantal_matches": 296,
   "samenvatting": {
-    "beantwoord_exact": 281,
+    "beantwoord_exact": 285,
     "beantwoord_vragenmatch": 11
   },
   "matches": [
@@ -7837,6 +7837,47 @@
       }
     },
     {
+      "inbreng_document_id": "4f85642a-7a89-4df1-a317-30e2edda9ec8",
+      "verslag_document_id": "9f157dee-18a6-4531-91f8-e552760be998",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-03T18:04:23.450983+00:00",
+      "inbreng": {
+        "datum": "2026-06-25T00:00:00+02:00",
+        "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+        "onderwerp": "Inbreng verslag schriftelijk overleg over het Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36945-VIII-1)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+            "afkorting": "OCW",
+            "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D40331",
+        "datum": "2026-09-01T00:00:00+02:00",
+        "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. het Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36945-VIII-1)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "4d46bd62-d468-4261-9d25-a48a422ba7d3",
+          "fd0fcf47-2cc8-471c-806f-565270566b0c"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z10309",
+          "2026Z08558"
+        ],
+        "matchende_kamerstuknummers": [
+          "29362-401",
+          "36945-VIII-1"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
       "inbreng_document_id": "3ddca2b4-f30b-4165-b6e2-9611db2e1933",
       "verslag_document_id": "5b7604fa-7869-4e8b-944d-8b300e648b1e",
       "status": "beantwoord_exact",
@@ -8942,6 +8983,47 @@
       }
     },
     {
+      "inbreng_document_id": "76bd3be8-8b3b-44ca-9f72-b29cb9fec16b",
+      "verslag_document_id": "99c8f5ad-68fb-4050-90d2-31558854a594",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-03T18:04:23.450983+00:00",
+      "inbreng": {
+        "datum": "2026-09-02T00:00:00+02:00",
+        "titel": "Algemene Vergadering der Verenigde Naties",
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg het verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025 (Kamerstuk 26150-241)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+            "afkorting": "BuZa",
+            "naam": "vaste commissie voor Buitenlandse Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D42298",
+        "datum": "2026-09-09T00:00:00+02:00",
+        "titel": "Algemene Vergadering der Verenigde Naties",
+        "onderwerp": "Verslag van een schriftelijk overleg het verslag over de inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties(Kamerstuk 26150-241)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "86e85a1b-2530-4a4b-9251-069375b7f363",
+          "eee827c4-e556-420d-a9ec-c19d44ae5e37"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z17396",
+          "2025Z19648"
+        ],
+        "matchende_kamerstuknummers": [
+          "26150-248",
+          "26150-241"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
       "inbreng_document_id": "e505a389-6b3c-4d0b-b765-7167745ec360",
       "verslag_document_id": "2479ef68-d317-47e6-a1d8-6f1649881583",
       "status": "beantwoord_exact",
@@ -9362,6 +9444,50 @@
             "score": 0.9357
           }
         ]
+      }
+    },
+    {
+      "inbreng_document_id": "ba6bf0a2-136c-4bf0-968f-99c5d2324111",
+      "verslag_document_id": "bedc6d3d-b939-4a4f-846f-90dc294a7c12",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-03T18:04:23.450983+00:00",
+      "inbreng": {
+        "datum": "2026-09-07T00:00:00+02:00",
+        "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+        "onderwerp": "Inbreng schriftelijk overleg Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+            "afkorting": "LVVN",
+            "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D56677",
+        "datum": "2026-11-09T00:00:00+01:00",
+        "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+        "onderwerp": "Verslag van een schriftelijk overleg over de Nederlandse Voedsel- en Warenautoriteit (NVWA)(Kamerstuk 33835, nr. 262)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "080ae317-80e0-4d09-8fa7-3fd7ca496983",
+          "5cb2e5be-af8e-46a8-b418-8fcaa1d2e924",
+          "e6680020-85ca-491f-aeca-a5b120e591fa"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z13747",
+          "2026Z13950",
+          "2026Z13726"
+        ],
+        "matchende_kamerstuknummers": [
+          "33835-263",
+          "33835-264",
+          "33835-262"
+        ],
+        "aantal_exacte_antwoorden": 1
       }
     },
     {
@@ -9974,6 +10100,44 @@
         ],
         "matchende_kamerstuknummers": [
           "21501-28-311"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "5e300097-cc82-426c-a22e-d3032980e9ec",
+      "verslag_document_id": "db155a08-6a94-4060-8e34-fb642309f032",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-03T18:04:23.450983+00:00",
+      "inbreng": {
+        "datum": "2026-09-21T00:00:00+02:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over de geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026 (Kamerstuk 21501-32-1834)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+            "afkorting": "LVVN",
+            "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D45781",
+        "datum": "2026-09-24T00:00:00+02:00",
+        "titel": "Landbouw- en Visserijraad",
+        "onderwerp": "Verslag van een schriftelijk overleg over de geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026 (Kamerstuk 21501-32-1834)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "d61334a1-552d-4d66-a7a3-0d39199ae7ad"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z18748"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-32-1834"
         ],
         "aantal_exacte_antwoorden": 1
       }

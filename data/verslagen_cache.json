@@ -1,14 +1,109 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-03T15:20:30.465544+00:00",
+  "bijgewerkt_op": "2026-12-03T15:50:04.560673+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_verslagen": 304,
+  "aantal_verslagen": 305,
   "samenvatting": {
-    "resolved_met_zaken": 289,
+    "resolved_met_zaken": 290,
     "verwerkt_zonder_zaken": 15,
     "onvolledig": 0
   },
   "verslagen": [
+    {
+      "document_id": "19b9bd2a-35bb-4564-a830-a651d6a88d29",
+      "documentnummer": "2026D63284",
+      "datum": "2026-12-03T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Verslag van een schriftelijk overleg over RIVM-onderzoek naar vraaguitval in de ouderenzorg (Kamerstuk 29389-188)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "29389-188",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 29389-188"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "> Retouradres Postbus 20350 2500 EJ  Den Haag\n\nVoorzitter van de Tweede Kamer                                                                                 Postbus 20350\nder Staten-Generaal                                                                                            2500 EJ  Den Haag\nPostbus 20018\n2500 EA  DEN HAAG                                                                                              Onze referentie\n\n                                                                                                               4582339-1106616-LZ\n\n\n                                                                                                               Uw referentie\n                                                                                                               29 389 nr. 188\n\n\n                                                                                                               Bijlage(n)\nDatum           3 december 2026                                                                                1\nBetreft         Beantwoording vragen vaste commissie Volksgezondheid,\n                Welzijn en Sport over RIVM-onderzoek naar vraaguitval\n                ouderenzorg                                                                                    Correspondentie uitsluitend\n                                                                                                               richten aan het retouradres\nGeachte voorzitter,                                                                                            met vermelding van de datum\n                                                                                                               en het kenmerk van deze\n                                                                                                               brief.\nHierbij zend ik u de antwoorden op gestelde vragen van de enkele fracties van de\nvaste commissie voor Volksgezondheid, Welzijn en Sport over het RIVM-onderzoek\nnaar vraaguitval in de ouderenzorg.\n\nHoogachtend,\n\nde minister van Langdurige Zorg,\nJeugd en Sport,\n\n\n\n\n\n\n\n\nMirjam Sterk\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                               Pagina 1 van 25",
+        "kamerstuknummers": [],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "29389-188",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "29389-188"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "29389-188",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "23996905-b515-4b46-a33d-867e62cca4f5",
+              "documentnummer": "2026D40748",
+              "soort": "Brief regering",
+              "titel": "Vergrijzing en het integrale ouderenbeleid",
+              "onderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
+              "datum": "2026-09-03T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 188,
+              "kamerstukdossier_id": "1fca74fe-db91-4085-87a2-82a9e66a44aa",
+              "dossiernummer": 29389,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "4acbe297-1adc-486f-99ac-394f70f6a8db",
+              "zaaknummer": "2026Z17854",
+              "soort": "Brief regering",
+              "titel": "Vergrijzing en het integrale ouderenbeleid",
+              "onderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 188,
+              "kamerstukdossier_id": "1fca74fe-db91-4085-87a2-82a9e66a44aa",
+              "dossiernummer": 29389,
+              "toevoeging": null,
+              "document_id": "23996905-b515-4b46-a33d-867e62cca4f5",
+              "documentnummer": "2026D40748",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "4acbe297-1adc-486f-99ac-394f70f6a8db",
+          "zaaknummer": "2026Z17854",
+          "soort": "Brief regering",
+          "titel": "Vergrijzing en het integrale ouderenbeleid",
+          "onderwerp": "RIVM-onderzoek naar vraaguitval in de ouderenzorg",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "29389-188"
+          ]
+        }
+      ]
+    },
     {
       "document_id": "1af95543-aa38-47df-90b8-6be9011d48e7",
       "documentnummer": "2026D62497",

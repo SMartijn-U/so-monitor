@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-03T15:20:59.162576+00:00",
-  "aantal_matches": 291,
+  "bijgewerkt_op": "2026-12-03T15:52:09.229950+00:00",
+  "aantal_matches": 292,
   "samenvatting": {
-    "beantwoord_exact": 280,
+    "beantwoord_exact": 281,
     "beantwoord_vragenmatch": 11
   },
   "matches": [
@@ -11327,6 +11327,44 @@
         ],
         "matchende_kamerstuknummers": [
           "22112-4452"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "33500dc9-9562-4e2c-a876-649fe5490a55",
+      "verslag_document_id": "19b9bd2a-35bb-4564-a830-a651d6a88d29",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-03T15:52:09.229950+00:00",
+      "inbreng": {
+        "datum": "2026-11-05T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over RIVM-onderzoek naar vraaguitval in de ouderenzorg (Kamerstuk 29389-188)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+            "afkorting": "VWS",
+            "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D63284",
+        "datum": "2026-12-03T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Verslag van een schriftelijk overleg over RIVM-onderzoek naar vraaguitval in de ouderenzorg (Kamerstuk 29389-188)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "4acbe297-1adc-486f-99ac-394f70f6a8db"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z17854"
+        ],
+        "matchende_kamerstuknummers": [
+          "29389-188"
         ],
         "aantal_exacte_antwoorden": 1
       }

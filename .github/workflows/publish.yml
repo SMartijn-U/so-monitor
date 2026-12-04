@@ -149,9 +149,11 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python -u src/semantic_question_matcher.py
 
-
       - name: Finalize matches
         run: python src/finalize_matches.py
+
+      - name: Generate dashboard data
+        run: python src/generate_dashboard_data.py
 
       - name: Update match history
         run: python src/update_match_history.py
@@ -197,4 +199,5 @@ jobs:
             data/match_history.json
             data/verslagen_cache.json
             data/semantic_matches.json
+            data/dashboard-data.json
           if-no-files-found: warn

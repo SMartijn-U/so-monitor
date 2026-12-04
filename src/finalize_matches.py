@@ -28,6 +28,10 @@ QUESTION_SETS_PATH = DATA_DIR / (
     "question_sets.json"
 )
 
+SEMANTIC_MATCHES_PATH = DATA_DIR / (
+    "semantic_matches.json"
+)
+
 # Permanente beantwoorde koppelingen uit eerdere runs.
 MATCH_HISTORY_PATH = DATA_DIR / (
     "match_history.json"
@@ -1125,6 +1129,242 @@ def maak_vragenmatchinformatie(
         "historisch": False,
     }
 
+# ============================================================
+# Semantische matches uit huidige run
+# ============================================================
+
+def bouw_semantische_match_index():
+    """
+    Leest semantic_matches.json en indexeert uitsluitend
+    positieve semantische matches.
+
+    Alleen status 'beantwoord_semantisch' mag een inbreng
+    als beantwoord markeren.
+
+    'geen_semantische_match' en technische fouten veranderen
+    dus niets aan de status van een inbreng.
+    """
+
+    data = load_json(
+        SEMANTIC_MATCHES_PATH,
+        required=False,
+    )
+
+    if data is None:
+        print()
+        print(
+            "Geen semantic_matches.json gevonden. "
+            "Lege semantische matchset gebruikt."
+        )
+
+        return {}
+
+    if not isinstance(
+        data,
+        dict,
+    ):
+        raise TypeError(
+            f"{SEMANTIC_MATCHES_PATH} moet op "
+            "hoofdniveau een object bevatten."
+        )
+
+    resultaten = data.get(
+        "resultaten",
+        [],
+    )
+
+    if not isinstance(
+        resultaten,
+        list,
+    ):
+        raise TypeError(
+            f"Het veld 'resultaten' in "
+            f"{SEMANTIC_MATCHES_PATH} moet een lijst zijn."
+        )
+
+    index = {}
+
+    statussen = Counter()
+
+    zonder_id = 0
+
+    for resultaat in resultaten:
+        if not isinstance(
+            resultaat,
+            dict,
+        ):
+            continue
+
+        status = resultaat.get(
+            "status"
+        )
+
+        statussen[
+            str(status)
+        ] += 1
+
+        inbreng_id = get_inbreng_id(
+            resultaat
+        )
+
+        if not inbreng_id:
+            zonder_id += 1
+            continue
+
+        # Alleen expliciet positieve semantische matches.
+        if status != "beantwoord_semantisch":
+            continue
+
+        totaal_matches = resultaat.get(
+            "aantal_matches_totaal",
+            0,
+        )
+
+        matchdrempel = resultaat.get(
+            "matchdrempel",
+            DEFAULT_VRAAGMATCHDREMPEL,
+        )
+
+        if not isinstance(
+            totaal_matches,
+            int,
+        ):
+            continue
+
+        if not isinstance(
+            matchdrempel,
+            int,
+        ):
+            continue
+
+        # Harde tweede controle. We vertrouwen niet alleen
+        # de status uit semantic_question_matcher.py.
+        if totaal_matches < matchdrempel:
+            continue
+
+        if inbreng_id in index:
+            raise ValueError(
+                "Meerdere positieve semantische matches "
+                f"voor inbreng {inbreng_id}."
+            )
+
+        index[
+            inbreng_id
+        ] = resultaat
+
+    print()
+    print("DIAGNOSTIEK SEMANTISCHE MATCHES")
+    print("-" * 80)
+
+    print(
+        f"Resultaten gelezen          : "
+        f"{len(resultaten)}"
+    )
+
+    print(
+        f"Records zonder inbreng-ID   : "
+        f"{zonder_id}"
+    )
+
+    print(
+        f"Unieke positieve inbrengen  : "
+        f"{len(index)}"
+    )
+
+    print("Statusverdeling:")
+
+    for status, aantal in sorted(
+        statussen.items()
+    ):
+        print(
+            f"  {status}: {aantal}"
+        )
+
+    return index
+
+
+def maak_semantische_matchinformatie(
+    semantische_match,
+):
+    """
+    Maakt de definitieve matchinformatie voor een positieve
+    semantische vragenmatch.
+    """
+
+    return {
+        "methode": "semantisch",
+        "verslag_document_id": (
+            semantische_match.get(
+                "verslag_document_id"
+            )
+        ),
+        "verslag_documentnummer": (
+            semantische_match.get(
+                "verslag_documentnummer"
+            )
+        ),
+        "verslag_datum": (
+            semantische_match.get(
+                "verslag_datum"
+            )
+        ),
+        "verslag_onderwerp": (
+            semantische_match.get(
+                "verslag_onderwerp"
+            )
+        ),
+        "kandidaatscore": (
+            semantische_match.get(
+                "kandidaatscore"
+            )
+        ),
+        "provider": (
+            semantische_match.get(
+                "provider"
+            )
+        ),
+        "model": (
+            semantische_match.get(
+                "model"
+            )
+        ),
+        "matchdrempel": (
+            semantische_match.get(
+                "matchdrempel"
+            )
+        ),
+        "aantal_deterministische_matches": (
+            semantische_match.get(
+                "aantal_deterministische_matches",
+                0,
+            )
+        ),
+        "aantal_semantische_matches": (
+            semantische_match.get(
+                "aantal_semantische_matches",
+                0,
+            )
+        ),
+        "aantal_matches_totaal": (
+            semantische_match.get(
+                "aantal_matches_totaal",
+                0,
+            )
+        ),
+        "deterministische_matches": (
+            semantische_match.get(
+                "deterministische_matches",
+                [],
+            )
+        ),
+        "semantische_matches": (
+            semantische_match.get(
+                "semantische_matches",
+                [],
+            )
+        ),
+        "historisch": False,
+    }
 
 # ============================================================
 # Actief definitief record bouwen
@@ -1134,6 +1374,7 @@ def bouw_actief_record(
     inbreng,
     exacte_match,
     vragenmatch,
+    semantische_match,
     matchdrempel,
 ):
     """
@@ -1141,7 +1382,10 @@ def bouw_actief_record(
 
     1. exacte match;
     2. deterministische vragenmatch;
-    3. openstaand.
+    3. semantische vragenmatch;
+    4. openstaand.
+
+    Een zwakkere matchroute overschrijft nooit een sterkere.
     """
 
     record = dict(
@@ -1150,6 +1394,7 @@ def bouw_actief_record(
 
     if exacte_match is not None:
         status = "beantwoord_exact"
+
         methode = "exact"
 
         matchinformatie = (
@@ -1169,6 +1414,19 @@ def bouw_actief_record(
             maak_vragenmatchinformatie(
                 vragenmatch=vragenmatch,
                 matchdrempel=matchdrempel,
+            )
+        )
+
+    elif semantische_match is not None:
+        status = (
+            "beantwoord_semantisch"
+        )
+
+        methode = "semantisch"
+
+        matchinformatie = (
+            maak_semantische_matchinformatie(
+                semantische_match
             )
         )
 
@@ -1219,7 +1477,6 @@ def bouw_actief_record(
     ] = False
 
     return record
-
 
 # ============================================================
 # Historische en actieve records combineren
@@ -1544,6 +1801,10 @@ def main():
         )
     )
 
+    semantische_match_index = (
+        bouw_semantische_match_index()
+    )
+
     print_koppelcontrole(
         actieve_inbrengen=(
             actieve_inbrengen
@@ -1571,15 +1832,28 @@ def main():
 
         record = bouw_actief_record(
             inbreng=inbreng,
-            exacte_match=exact_index.get(
-                inbreng_id
+
+            exacte_match=(
+                exact_index.get(
+                    inbreng_id
+                )
             ),
+
             vragenmatch=(
                 vragenmatch_index.get(
                     inbreng_id
                 )
             ),
-            matchdrempel=matchdrempel,
+
+            semantische_match=(
+                semantische_match_index.get(
+                    inbreng_id
+                )
+            ),
+
+            matchdrempel=(
+                matchdrempel
+            ),
         )
 
         actieve_records.append(
@@ -1681,6 +1955,12 @@ def main():
                     0,
                 )
             ),
+            "beantwoord_semantisch": (
+                statustelling.get(
+                    "beantwoord_semantisch",
+                    0,
+                )
+            ),
             "openstaand": (
                 statustelling.get(
                     "openstaand",
@@ -1753,6 +2033,11 @@ def main():
     print(
         "Beantwoord vragenmatch    : "
         f"{statustelling.get('beantwoord_vragenmatch', 0)}"
+    )
+
+    print(
+        "Beantwoord semantisch     : "
+        f"{statustelling.get('beantwoord_semantisch', 0)}"
     )
 
     print(

@@ -13,7 +13,7 @@ INPUT_PATH = Path(
 )
 
 OUTPUT_PATH = Path(
-    "docs/dashboard-data.json"
+    "data/dashboard-data.json"
 )
 
 

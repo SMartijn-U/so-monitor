@@ -16,17 +16,18 @@ HISTORY_PATH = Path(
     "data/match_history.json"
 )
 
-# Alleen deze eindstatussen worden permanent opgeslagen.
+# Alleen deze definitief positieve statussen worden permanent.
 PERMANENTE_STATUSSEN = {
     "beantwoord_exact",
     "beantwoord_vragenmatch",
+    "beantwoord_semantisch",
 }
 
 HISTORY_VERSIE = 1
 
 
 # ============================================================
-# JSON helpers
+# JSON-helpers
 # ============================================================
 
 def load_json(
@@ -116,6 +117,12 @@ def unieke_lijst(
     oorspronkelijke volgorde.
     """
 
+    if not isinstance(
+        waarden,
+        list,
+    ):
+        return []
+
     resultaat = []
 
     gezien = set()
@@ -195,14 +202,26 @@ def laad_final_matches():
             f"{FINAL_MATCHES_PATH} moet een lijst zijn."
         )
 
-    return [
-        item
-        for item in inbrengen
-        if isinstance(
+    resultaat = []
+
+    for positie, item in enumerate(
+        inbrengen,
+        start=1,
+    ):
+        if not isinstance(
             item,
             dict,
+        ):
+            raise TypeError(
+                "Ongeldig record in final_matches.json "
+                f"op positie {positie}."
+            )
+
+        resultaat.append(
+            item
         )
-    ]
+
+    return resultaat
 
 
 def lege_historie():
@@ -222,6 +241,7 @@ def lege_historie():
         "samenvatting": {
             "beantwoord_exact": 0,
             "beantwoord_vragenmatch": 0,
+            "beantwoord_semantisch": 0,
         },
         "matches": [],
     }
@@ -364,6 +384,139 @@ def get_verslag_id(
 
 
 # ============================================================
+# Bewijscontrole
+# ============================================================
+
+def valideer_matchbewijs(
+    status,
+    match,
+):
+    """
+    Voert vóór permanente opslag nog een lokale harde
+    controle uit.
+
+    Een eindstatus uit final_matches.json wordt dus niet
+    blind in de historie opgenomen.
+    """
+
+    if status == "beantwoord_exact":
+        return
+
+    if status == "beantwoord_vragenmatch":
+        aantal = match.get(
+            "aantal_vraagmatches"
+        )
+
+        drempel = match.get(
+            "matchdrempel"
+        )
+
+        if not isinstance(
+            aantal,
+            int,
+        ):
+            raise ValueError(
+                "Vragenmatch mist een geldig "
+                "aantal_vraagmatches."
+            )
+
+        if not isinstance(
+            drempel,
+            int,
+        ):
+            raise ValueError(
+                "Vragenmatch mist een geldige "
+                "matchdrempel."
+            )
+
+        if aantal < drempel:
+            raise ValueError(
+                "Vragenmatch voldoet niet aan de "
+                "matchdrempel."
+            )
+
+        return
+
+    if status == "beantwoord_semantisch":
+        totaal = match.get(
+            "aantal_matches_totaal"
+        )
+
+        drempel = match.get(
+            "matchdrempel"
+        )
+
+        deterministisch = match.get(
+            "aantal_deterministische_matches",
+            0,
+        )
+
+        semantisch = match.get(
+            "aantal_semantische_matches",
+            0,
+        )
+
+        if not isinstance(
+            totaal,
+            int,
+        ):
+            raise ValueError(
+                "Semantische match mist een geldig "
+                "aantal_matches_totaal."
+            )
+
+        if not isinstance(
+            drempel,
+            int,
+        ):
+            raise ValueError(
+                "Semantische match mist een geldige "
+                "matchdrempel."
+            )
+
+        if not isinstance(
+            deterministisch,
+            int,
+        ):
+            raise ValueError(
+                "Semantische match mist een geldig "
+                "aantal_deterministische_matches."
+            )
+
+        if not isinstance(
+            semantisch,
+            int,
+        ):
+            raise ValueError(
+                "Semantische match mist een geldig "
+                "aantal_semantische_matches."
+            )
+
+        if (
+            deterministisch
+            + semantisch
+            != totaal
+        ):
+            raise ValueError(
+                "Semantische match bevat inconsistente "
+                "matchaantallen."
+            )
+
+        if totaal < drempel:
+            raise ValueError(
+                "Semantische match voldoet niet aan de "
+                "matchdrempel."
+            )
+
+        return
+
+    raise ValueError(
+        "Onbekende permanente matchstatus: "
+        f"{status}"
+    )
+
+
+# ============================================================
 # Permanent historierecord bouwen
 # ============================================================
 
@@ -374,21 +527,15 @@ def bouw_historierecord(
     """
     Bouwt één permanent historierecord.
 
-    Dit record bevat voldoende informatie om later vast te
-    stellen:
-    - welke inbreng was gematcht;
-    - met welk verslag;
-    - via welke methode;
-    - welk bewijs destijds beschikbaar was.
+    Bewaart voldoende informatie om later te reconstrueren
+    waarom deze koppeling definitief is gemaakt.
     """
 
     status = get_status(
         record
     )
 
-    if status not in (
-        PERMANENTE_STATUSSEN
-    ):
+    if status not in PERMANENTE_STATUSSEN:
         raise ValueError(
             "Kan alleen permanente matchstatussen "
             "naar de historie schrijven. "
@@ -420,17 +567,26 @@ def bouw_historierecord(
             f"Inbreng: {inbreng_id}"
         )
 
+    valideer_matchbewijs(
+        status=status,
+        match=match,
+    )
+
     basis = {
         "inbreng_document_id": (
             inbreng_id
         ),
+
         "verslag_document_id": (
             verslag_id
         ),
+
         "status": status,
+
         "methode": record.get(
             "matchmethode"
         ),
+
         "vastgesteld_op": (
             vastgesteld_op
         ),
@@ -439,12 +595,15 @@ def bouw_historierecord(
             "datum": record.get(
                 "datum"
             ),
+
             "titel": record.get(
                 "titel"
             ),
+
             "onderwerp": record.get(
                 "onderwerp"
             ),
+
             "voortouwcommissies": (
                 record.get(
                     "voortouwcommissies",
@@ -457,12 +616,15 @@ def bouw_historierecord(
             "documentnummer": match.get(
                 "verslag_documentnummer"
             ),
+
             "datum": match.get(
                 "verslag_datum"
             ),
+
             "titel": match.get(
                 "verslag_titel"
             ),
+
             "onderwerp": match.get(
                 "verslag_onderwerp"
             ),
@@ -514,23 +676,19 @@ def bouw_historierecord(
         }
 
     # --------------------------------------------------------
-    # Bewijs vragenmatch
+    # Bewijs deterministische vragenmatch
     # --------------------------------------------------------
 
     elif (
         status
         == "beantwoord_vragenmatch"
     ):
-        vraagmatches = match.get(
-            "vraagmatches",
-            [],
+        vraagmatches = unieke_lijst(
+            match.get(
+                "vraagmatches",
+                [],
+            )
         )
-
-        if not isinstance(
-            vraagmatches,
-            list,
-        ):
-            vraagmatches = []
 
         basis[
             "bewijs"
@@ -572,6 +730,93 @@ def bouw_historierecord(
             ),
         }
 
+    # --------------------------------------------------------
+    # Bewijs semantische vragenmatch
+    # --------------------------------------------------------
+
+    elif (
+        status
+        == "beantwoord_semantisch"
+    ):
+        deterministische_matches = (
+            unieke_lijst(
+                match.get(
+                    "deterministische_matches",
+                    [],
+                )
+            )
+        )
+
+        semantische_matches = (
+            unieke_lijst(
+                match.get(
+                    "semantische_matches",
+                    [],
+                )
+            )
+        )
+
+        basis[
+            "bewijs"
+        ] = {
+            "type": (
+                "semantische_vragenmatch"
+            ),
+
+            "matchdrempel": (
+                match.get(
+                    "matchdrempel"
+                )
+            ),
+
+            "aantal_deterministische_matches": (
+                match.get(
+                    "aantal_deterministische_matches",
+                    0,
+                )
+            ),
+
+            "aantal_semantische_matches": (
+                match.get(
+                    "aantal_semantische_matches",
+                    0,
+                )
+            ),
+
+            "aantal_matches_totaal": (
+                match.get(
+                    "aantal_matches_totaal",
+                    0,
+                )
+            ),
+
+            "kandidaatscore": (
+                match.get(
+                    "kandidaatscore"
+                )
+            ),
+
+            "provider": (
+                match.get(
+                    "provider"
+                )
+            ),
+
+            "model": (
+                match.get(
+                    "model"
+                )
+            ),
+
+            "deterministische_matches": (
+                deterministische_matches
+            ),
+
+            "semantische_matches": (
+                semantische_matches
+            ),
+        }
+
     return basis
 
 
@@ -585,8 +830,7 @@ def bouw_historie_index(
     """
     Indexeert historische matches op inbreng_document_id.
 
-    Een inbreng mag in deze architectuur maar één permanente
-    koppeling hebben.
+    Een inbreng mag maar één permanente koppeling hebben.
     """
 
     index = {}
@@ -645,9 +889,9 @@ def controleer_bestaande_match(
     """
     Een bestaande match wordt nooit automatisch vervangen.
 
-    Wanneer de nieuwe pipeline dezelfde inbreng aan een ander
-    verslag koppelt, stoppen we de run bewust met een fout.
-    Zo kan een historische koppeling nooit ongemerkt wijzigen.
+    Een afwijkend verslag-ID is een hard conflict.
+    Een andere methode voor hetzelfde verslag wordt gemeld,
+    maar verandert de historische koppeling niet.
     """
 
     bestaand_verslag_id = (
@@ -689,9 +933,6 @@ def controleer_bestaande_match(
         "status"
     )
 
-    # Dezelfde inbreng-verslagcombinatie kan theoretisch via
-    # een sterkere methode opnieuw worden gevonden. We wijzigen
-    # de historie dan nog steeds niet automatisch.
     if (
         bestaand_status
         != nieuw_status
@@ -732,9 +973,17 @@ def maak_samenvatting(
                 0,
             )
         ),
+
         "beantwoord_vragenmatch": (
             telling.get(
                 "beantwoord_vragenmatch",
+                0,
+            )
+        ),
+
+        "beantwoord_semantisch": (
+            telling.get(
+                "beantwoord_semantisch",
                 0,
             )
         ),
@@ -764,10 +1013,6 @@ def main():
 
     print()
 
-    # --------------------------------------------------------
-    # Input lezen
-    # --------------------------------------------------------
-
     final_records = (
         laad_final_matches()
     )
@@ -779,10 +1024,6 @@ def main():
             historie
         )
     )
-
-    # --------------------------------------------------------
-    # Alleen beantwoorde inbrengen uit de huidige run
-    # --------------------------------------------------------
 
     permanente_records = [
         record
@@ -819,10 +1060,6 @@ def main():
     nieuwe_matches = []
 
     reeds_bestaand = 0
-
-    # --------------------------------------------------------
-    # Nieuwe matches toevoegen
-    # --------------------------------------------------------
 
     for record in permanente_records:
         nieuw = bouw_historierecord(
@@ -864,10 +1101,6 @@ def main():
             nieuw
         )
 
-    # --------------------------------------------------------
-    # Metadata historie bijwerken
-    # --------------------------------------------------------
-
     historie[
         "bijgewerkt_op"
     ] = vastgesteld_op
@@ -888,8 +1121,7 @@ def main():
         ]
     )
 
-    # Sorteer historie deterministisch:
-    # oudste inbrengdatum eerst, daarna inbreng-ID.
+    # Oudste inbreng eerst, daarna ID.
     historie[
         "matches"
     ].sort(
@@ -912,18 +1144,11 @@ def main():
         )
     )
 
-    # --------------------------------------------------------
-    # Bestand pas NA alle conflictcontroles schrijven
-    # --------------------------------------------------------
-
+    # Pas schrijven nadat alle conflictcontroles klaar zijn.
     schrijf_json(
         HISTORY_PATH,
         historie,
     )
-
-    # --------------------------------------------------------
-    # Diagnostiek
-    # --------------------------------------------------------
 
     print(
         f"Reeds historisch bekend : "
@@ -979,17 +1204,6 @@ def main():
                 match.get(
                     "status"
                 )
-                == "beantwoord_vragenmatch"
-            ):
-                print(
-                    "Vraagmatches: "
-                    f"{bewijs.get('aantal_vraagmatches')}"
-                )
-
-            elif (
-                match.get(
-                    "status"
-                )
                 == "beantwoord_exact"
             ):
                 zaaknummers = bewijs.get(
@@ -1007,6 +1221,48 @@ def main():
                     )
                 )
 
+            elif (
+                match.get(
+                    "status"
+                )
+                == "beantwoord_vragenmatch"
+            ):
+                print(
+                    "Vraagmatches: "
+                    f"{bewijs.get('aantal_vraagmatches')}"
+                )
+
+            elif (
+                match.get(
+                    "status"
+                )
+                == "beantwoord_semantisch"
+            ):
+                print(
+                    "Deterministisch: "
+                    f"{bewijs.get('aantal_deterministische_matches')}"
+                )
+
+                print(
+                    "Semantisch     : "
+                    f"{bewijs.get('aantal_semantische_matches')}"
+                )
+
+                print(
+                    "Totaal         : "
+                    f"{bewijs.get('aantal_matches_totaal')}"
+                )
+
+                print(
+                    "Provider       : "
+                    f"{bewijs.get('provider')}"
+                )
+
+                print(
+                    "Model          : "
+                    f"{bewijs.get('model')}"
+                )
+
             print()
 
     print("=" * 80)
@@ -1019,22 +1275,27 @@ def main():
     )
 
     print(
-        "Exact              : "
+        "Exact               : "
         f"{historie['samenvatting'].get('beantwoord_exact', 0)}"
     )
 
     print(
-        "Vragenmatch        : "
+        "Vragenmatch         : "
         f"{historie['samenvatting'].get('beantwoord_vragenmatch', 0)}"
     )
 
     print(
-        f"Nieuw deze run     : "
+        "Semantisch          : "
+        f"{historie['samenvatting'].get('beantwoord_semantisch', 0)}"
+    )
+
+    print(
+        f"Nieuw deze run      : "
         f"{len(nieuwe_matches)}"
     )
 
     print(
-        f"Reeds bekend       : "
+        f"Reeds bekend        : "
         f"{reeds_bestaand}"
     )
 

@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-03T17:39:24.764213+00:00",
+  "bijgewerkt_op": "2026-12-04T11:00:14.460346+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_inbrengen": 51,
+  "aantal_inbrengen": 47,
   "inbrengen": [
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
@@ -1463,46 +1463,6 @@
       ]
     },
     {
-      "document_id": "5e300097-cc82-426c-a22e-d3032980e9ec",
-      "datum": "2026-09-21T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026 (Kamerstuk 21501-32-1834)",
-      "zaken": [
-        {
-          "zaak_id": "d61334a1-552d-4d66-a7a3-0d39199ae7ad",
-          "zaaknummer": "2026Z18748",
-          "soort": "Brief regering",
-          "titel": "Landbouw- en Visserijraad",
-          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
-          "gestart_op": "2026-09-14T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 1834,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
-              "nummer": 21501,
-              "toevoeging": "32",
-              "titel": "Landbouw- en Visserijraad",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "21501-32-1834"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
-              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-              "afkorting": "LVVN",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "document_id": "43d8d6a9-42c9-40d7-890c-5a115eed8d2f",
       "datum": "2026-09-18T00:00:00+02:00",
       "soort": "Inbreng verslag schriftelijk overleg",
@@ -1703,117 +1663,6 @@
       ]
     },
     {
-      "document_id": "ba6bf0a2-136c-4bf0-968f-99c5d2324111",
-      "datum": "2026-09-07T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
-      "onderwerp": "Inbreng schriftelijk overleg Nederlandse Voedsel- en Warenautoriteit (NVWA)",
-      "zaken": [
-        {
-          "zaak_id": "e6680020-85ca-491f-aeca-a5b120e591fa",
-          "zaaknummer": "2026Z13726",
-          "soort": "Brief regering",
-          "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
-          "onderwerp": "Modern toezicht Nederlandse Voedsel- en Warenautoriteit (NVWA)",
-          "gestart_op": "2026-06-18T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 262,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "822e8c1b-9520-473a-80f2-9fb5e2a3fd2b",
-              "nummer": 33835,
-              "toevoeging": null,
-              "titel": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "33835-262"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
-              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-              "afkorting": "LVVN",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "76bd3be8-8b3b-44ca-9f72-b29cb9fec16b",
-      "datum": "2026-09-02T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Algemene Vergadering der Verenigde Naties",
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg het verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025 (Kamerstuk 26150-241)",
-      "zaken": [
-        {
-          "zaak_id": "86e85a1b-2530-4a4b-9251-069375b7f363",
-          "zaaknummer": "2026Z17396",
-          "soort": "Brief regering",
-          "titel": "Algemene Vergadering der Verenigde Naties",
-          "onderwerp": "Inzet 81e zittingsjaar van de Algemene Vergadering van de Verenigde Naties",
-          "gestart_op": "2026-08-28T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 248,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
-              "nummer": 26150,
-              "toevoeging": null,
-              "titel": "Algemene Vergadering der Verenigde Naties",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "26150-248"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
-              "naam": "vaste commissie voor Buitenlandse Zaken",
-              "afkorting": "BuZa",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        },
-        {
-          "zaak_id": "eee827c4-e556-420d-a9ec-c19d44ae5e37",
-          "zaaknummer": "2025Z19648",
-          "soort": "Brief regering",
-          "titel": "Algemene Vergadering der Verenigde Naties",
-          "onderwerp": "Verslag van het 80ste Algemene Vergadering van de Verenigde Naties (AVVN) van 23 tot en met 28 september 2025",
-          "gestart_op": "2025-11-11T00:00:00+01:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 241,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "452dea7b-9425-49cf-9b3f-d1bb474bf130",
-              "nummer": 26150,
-              "toevoeging": null,
-              "titel": "Algemene Vergadering der Verenigde Naties",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "26150-241"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
-              "naam": "vaste commissie voor Buitenlandse Zaken",
-              "afkorting": "BuZa",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "document_id": "4b923343-b043-43ac-b07d-66f2e4bd0aa6",
       "datum": "2026-07-20T00:00:00+02:00",
       "soort": "Inbreng verslag schriftelijk overleg",
@@ -1887,46 +1736,6 @@
               "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
               "naam": "vaste commissie voor Infrastructuur en Waterstaat",
               "afkorting": "I&W",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "4f85642a-7a89-4df1-a317-30e2edda9ec8",
-      "datum": "2026-06-25T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
-      "onderwerp": "Inbreng verslag schriftelijk overleg over het Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025 (Kamerstuk 36945-VIII-1)",
-      "zaken": [
-        {
-          "zaak_id": "fd0fcf47-2cc8-471c-806f-565270566b0c",
-          "zaaknummer": "2026Z08558",
-          "soort": "Brief regering",
-          "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
-          "onderwerp": "Jaarverslag Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
-          "gestart_op": "2026-05-20T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 1,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "54c4df6f-6ce7-44d3-bd34-013c5b4d55b4",
-              "nummer": 36945,
-              "toevoeging": "VIII",
-              "titel": "Jaarverslag en slotwet Ministerie van Onderwijs, Cultuur en Wetenschap 2025",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "36945-VIII-1"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
-              "naam": "vaste commissie voor Onderwijs, Cultuur en Wetenschap",
-              "afkorting": "OCW",
               "relatie": "Voortouwcommissie"
             }
           ]

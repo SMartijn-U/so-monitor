@@ -1,10 +1,10 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-05T13:39:49.306025+00:00",
+  "bijgewerkt_op": "2026-12-05T14:24:12.841321+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_verslagen": 309,
+  "aantal_verslagen": 310,
   "samenvatting": {
-    "resolved_met_zaken": 294,
+    "resolved_met_zaken": 295,
     "verwerkt_zonder_zaken": 15,
     "onvolledig": 0
   },
@@ -2713,7 +2713,7 @@
       "documentnummer": "2026D57997",
       "datum": "2026-11-16T00:00:00+01:00",
       "soort": "Verslag van een schriftelijk overleg",
-      "titel": null,
+      "titel": "Raad voor de Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken",
       "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde agenda informele Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO-Raad) van 23 november 2026 in Tralee, Ierland (Kamerstuk 21501-31-845)",
       "vergaderjaar": "2026-2027",
       "kamerstuknummers_metadata": [
@@ -2731,8 +2731,27 @@
         "status": "ok",
         "bronformaat": "docx",
         "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
-        "tekst": "De voorzitter van de Tweede Kamer der Staten-Generaal                                                       Emancipatie\nPostbus 20018                                                                                               Rijnstraat 50\n                                                                                                            Den Haag\n2500 EA  DEN HAAG                                                                                           Postbus 16375\n                                                                                                            2500 BJ Den Haag\n                                                                                                            www.rijksoverheid.nl\n\n                                                                                                            Contactpersoon\n\n\n\n\n\n\n                                                                                                            Onze referentie\n                                                                                                            67178841\n>Retouradres Postbus 16375 2500 BJ Den Haag                                                                 Uw brief\nDatum        16 november 2026                                                                               06 november 2026\nBetreft      Verslag van een schriftelijk overleg over de informele EPSCO-Raad van                          Uw referentie\n             23 november 2026                                                                               21 501\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHierbij stuur ik u de reactie op het verzoek van de commissie naar aanleiding van\nmijn brief van 30 oktober 2026 inzake de geannoteerde agenda informele EPSCO-\nRaad 23 november in Tralee, Ierland (Kamerstuk 2026Z23651).\n\nHoogachtend,\n\nde staatssecretaris van Onderwijs en Emancipatie,\n\n\n\n\n\n\n\n\nJudith Zs.C.M. Tielen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                             Pagina 1 van 7",
-        "kamerstuknummers": [],
+        "tekst": "21 501-31                Raad voor de Werkgelegenheid, Sociaal Beleid, Volksgezondheid en\n                         Consumentenzaken\n\nNr. 854                  VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                         Vastgesteld 16 november 2026\n\n                         De vaste commissie voor Onderwijs, Cultuur en Wetenschap heeft een\n                         aantal vragen en opmerkingen voorgelegd aan de staatssecretaris van\n                         Onderwijs, Cultuur en Wetenschap over de brief van 30 oktober 2026\n                         inzake de geannoteerde agenda informele Raad Werkgelegenheid,\n                         Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO-Raad)\n                         van 23 november 2026 in Tralee, Ierland (Kamerstuk 21 501-31, nr.\n                         845) en over de brief van 30 oktober 2025 inzake het verslag van de\n                         Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en\n                         Consumentenzaken (EPSCO) van 17 oktober 2025 in Luxemburg voor\n                         het onderdeel ‘sociaal beleid: gelijkheid’ (Kamerstuk 21 501-31, nr.\n                         803).\n\n                         De vragen en opmerkingen zijn op 6 november 2026 aan de\n                         staatssecretaris van Onderwijs, Cultuur en Wetenschap voorgelegd. Bij\n                         brief van 16 november 2026 zijn de vragen beantwoord.\n\n                         De voorzitter van de commissie,\n                         Hamstra\n\n                         Adjunct-griffier van de commissie,\n                         Easton",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-31",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501-31"
+          },
+          {
+            "kamerstuknummer": "21501-31-845",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501-31, nr. 845"
+          },
+          {
+            "kamerstuknummer": "21501-31-803",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501-31, nr. 803"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -2740,12 +2759,20 @@
         {
           "kamerstuknummer": "21501-31-845",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-31-803",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-31-845"
+        "21501-31-845",
+        "21501-31-803"
       ],
       "kamerstuk_resoluties": [
         {
@@ -2787,6 +2814,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-31-803",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "63d52b7b-9724-4ee4-8b4d-6af0ca45a796",
+              "documentnummer": "2025D45177",
+              "soort": "Brief regering",
+              "titel": "Raad voor de Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken",
+              "onderwerp": "Verslag van de Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO) van 17 oktober 2025 in Luxemburg voor het onderdeel ‘sociaal beleid: gelijkheid’",
+              "datum": "2025-10-30T00:00:00+01:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 803,
+              "kamerstukdossier_id": "56c9c8ca-646d-4ae6-8d6c-1a72832b378e",
+              "dossiernummer": 21501,
+              "toevoeging": "31"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "650e4e2b-98e9-4e19-900b-846800f42592",
+              "zaaknummer": "2025Z19329",
+              "soort": "Brief regering",
+              "titel": "Raad voor de Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken",
+              "onderwerp": "Verslag van de Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO) van 17 oktober 2025 in Luxemburg voor het onderdeel ‘sociaal beleid: gelijkheid’",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 803,
+              "kamerstukdossier_id": "56c9c8ca-646d-4ae6-8d6c-1a72832b378e",
+              "dossiernummer": 21501,
+              "toevoeging": "31",
+              "document_id": "63d52b7b-9724-4ee4-8b4d-6af0ca45a796",
+              "documentnummer": "2025D45177",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag van de Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO) van 17 oktober 2025 in Luxemburg voor het onderdeel ‘sociaal beleid: gelijkheid’",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -2799,6 +2866,17 @@
           "vergaderjaar": "2026-2027",
           "kamerstuknummers": [
             "21501-31-845"
+          ]
+        },
+        {
+          "zaak_id": "650e4e2b-98e9-4e19-900b-846800f42592",
+          "zaaknummer": "2025Z19329",
+          "soort": "Brief regering",
+          "titel": "Raad voor de Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken",
+          "onderwerp": "Verslag van de Raad Werkgelegenheid, Sociaal Beleid, Volksgezondheid en Consumentenzaken (EPSCO) van 17 oktober 2025 in Luxemburg voor het onderdeel ‘sociaal beleid: gelijkheid’",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-31-803"
           ]
         }
       ]
@@ -20238,6 +20316,109 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "28973-297"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "cc6c97ac-e072-40c7-880e-2342a839f00e",
+      "documentnummer": "2026D26680",
+      "datum": "2026-06-02T00:00:00+02:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Herziening Zorgstelsel",
+      "onderwerp": "Verslag schriftelijk overleg over 'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa)(Kamerstuk 29689-1327)",
+      "vergaderjaar": "2025-2026",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "29689-1327",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 29689-1327"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "pdf",
+        "verwerkingsroute": "pdf_rechtstreeks",
+        "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n29 689                                      Herziening Zorgstelsel\n\n\n\n\n\n\n\n\n\nNr. 1332                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 2 juni 2026\n\n                                            De vaste commissie voor Volksgezondheid, Welzijn en Sport heeft een\n                                            aantal vragen en opmerkingen voorgelegd aan de Minister van Volksge-\n                                            zondheid, Welzijn en Sport over de brief van 1 april 2026 over «Samen-\n                                            vattend rapport Zorgverzekeringswet 2025» van de Nederlandse Zorgau-\n                                            toriteit (NZa) (Kamerstuk 29 689, nr. 1327).\n\n                                            De vragen en opmerkingen zijn op 16 april 2026 aan de Minister van\n                                            Volksgezondheid, Welzijn en Sport voorgelegd. Bij brief van 2 juni 2026\n                                            zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Mohandis\n\n                                            Adjunct-griffier van de commissie,\n                                            Sjerp\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-29689-1332\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 29 689, nr. 1332                         1",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "29689-1327",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 29 689, nr. 1327"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "29689-1327",
+          "gevonden_via": [
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "29689-1327"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "29689-1327",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "e02efa62-5bac-4a1f-8e58-5b21be53aa40",
+              "documentnummer": "2026D15263",
+              "soort": "Brief regering",
+              "titel": "Herziening Zorgstelsel",
+              "onderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
+              "datum": "2026-04-01T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1327,
+              "kamerstukdossier_id": "ff16d5db-669f-4a18-b1ed-ad919e2bdd6a",
+              "dossiernummer": 29689,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "e62eefbf-0e88-41e4-af1e-e4dd864caa11",
+              "zaaknummer": "2026Z06759",
+              "soort": "Brief regering",
+              "titel": "Herziening Zorgstelsel",
+              "onderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1327,
+              "kamerstukdossier_id": "ff16d5db-669f-4a18-b1ed-ad919e2bdd6a",
+              "dossiernummer": 29689,
+              "toevoeging": null,
+              "document_id": "e02efa62-5bac-4a1f-8e58-5b21be53aa40",
+              "documentnummer": "2026D15263",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "e62eefbf-0e88-41e4-af1e-e4dd864caa11",
+          "zaaknummer": "2026Z06759",
+          "soort": "Brief regering",
+          "titel": "Herziening Zorgstelsel",
+          "onderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "29689-1327"
           ]
         }
       ]

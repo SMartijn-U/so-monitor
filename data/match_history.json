@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-05T13:48:25.830668+00:00",
-  "aantal_matches": 296,
+  "bijgewerkt_op": "2026-12-05T14:33:02.417030+00:00",
+  "aantal_matches": 297,
   "samenvatting": {
-    "beantwoord_exact": 285,
+    "beantwoord_exact": 286,
     "beantwoord_vragenmatch": 11,
     "beantwoord_semantisch": 0
   },
@@ -4749,6 +4749,44 @@
         ],
         "matchende_kamerstuknummers": [
           "36800-X-30"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "bac9e6b1-088d-401f-92ce-e5f3a73d5140",
+      "verslag_document_id": "cc6c97ac-e072-40c7-880e-2342a839f00e",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-05T14:33:02.417030+00:00",
+      "inbreng": {
+        "datum": "2026-04-16T00:00:00+02:00",
+        "titel": "Herziening Zorgstelsel",
+        "onderwerp": "Inbreng verslag schriftelijk overleg over 'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa)(Kamerstuk 29689-1327) ",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+            "afkorting": "VWS",
+            "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D26680",
+        "datum": "2026-06-02T00:00:00+02:00",
+        "titel": "Herziening Zorgstelsel",
+        "onderwerp": "Verslag schriftelijk overleg over 'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa)(Kamerstuk 29689-1327)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "e62eefbf-0e88-41e4-af1e-e4dd864caa11"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z06759"
+        ],
+        "matchende_kamerstuknummers": [
+          "29689-1327"
         ],
         "aantal_exacte_antwoorden": 1
       }

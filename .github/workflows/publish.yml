@@ -155,6 +155,9 @@ jobs:
       - name: Generate dashboard data
         run: python src/generate_dashboard_data.py
 
+      - name: Generate dashboard
+        run: python src/generate_dashboard.py
+
       - name: Update match history
         run: python src/update_match_history.py
 
@@ -200,4 +203,6 @@ jobs:
             data/verslagen_cache.json
             data/semantic_matches.json
             data/dashboard-data.json
+            docs/index.html
+            docs/dashboard-data.json
           if-no-files-found: warn

@@ -112,10 +112,196 @@ jobs:
       # ======================================================
 
       - name: Get verslagen
+        env:
+          FORCE_FULL_REFRESH: "true"
         run: python src/get_verslagen.py
 
       - name: Process verslagen
         run: python src/process_verslagen.py
+
+      - name: Debug processed report 2026D37311
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          DOCUMENTNUMMER = "2026D37311"
+
+          path = Path(
+              "data/verslagen_verwerkt.json"
+          )
+
+          if not path.exists():
+              raise FileNotFoundError(
+                  f"Bestand ontbreekt: {path}"
+              )
+
+          data = json.loads(
+              path.read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          if not isinstance(data, list):
+              raise TypeError(
+                  "verslagen_verwerkt.json moet een lijst zijn."
+              )
+
+          gevonden = [
+              item
+              for item in data
+              if (
+                  isinstance(item, dict)
+                  and item.get("documentnummer")
+                  == DOCUMENTNUMMER
+              )
+          ]
+
+          print("=" * 100)
+          print(
+              f"DEBUG VERSLAG {DOCUMENTNUMMER}"
+          )
+          print("=" * 100)
+          print(
+              f"Aantal records: {len(gevonden)}"
+          )
+
+          if not gevonden:
+              print(
+                  "Verslag niet gevonden in "
+                  "data/verslagen_verwerkt.json."
+              )
+              raise SystemExit(0)
+
+          verslag = gevonden[0]
+
+          print()
+          print(
+              f"Document-ID : "
+              f"{verslag.get('document_id')}"
+          )
+          print(
+              f"Datum       : "
+              f"{verslag.get('datum')}"
+          )
+          print(
+              f"Titel       : "
+              f"{verslag.get('titel')}"
+          )
+          print(
+              f"Onderwerp   : "
+              f"{verslag.get('onderwerp')}"
+          )
+
+          print()
+          print("METADATA-EXTRACTIE")
+          print("-" * 100)
+          print(
+              json.dumps(
+                  verslag.get(
+                      "kamerstuknummers_metadata",
+                      [],
+                  ),
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          print()
+          print("GECOMBINEERDE KANDIDATEN")
+          print("-" * 100)
+          print(
+              json.dumps(
+                  verslag.get(
+                      "kamerstukkandidaten",
+                      [],
+                  ),
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          eerste_pagina = verslag.get(
+              "eerste_pagina",
+              {},
+          )
+
+          if not isinstance(
+              eerste_pagina,
+              dict,
+          ):
+              eerste_pagina = {}
+
+          print()
+          print("EERSTE PAGINA")
+          print("-" * 100)
+          print(
+              f"Status            : "
+              f"{eerste_pagina.get('status')}"
+          )
+          print(
+              f"Bronformaat        : "
+              f"{eerste_pagina.get('bronformaat')}"
+          )
+          print(
+              f"Verwerkingsroute   : "
+              f"{eerste_pagina.get('verwerkingsroute')}"
+          )
+          print(
+              f"Fout               : "
+              f"{eerste_pagina.get('fout')}"
+          )
+
+          tekst = eerste_pagina.get(
+              "tekst",
+              "",
+          )
+
+          if not isinstance(tekst, str):
+              tekst = str(tekst or "")
+
+          print(
+              f"Tekstlengte        : "
+              f"{len(tekst)}"
+          )
+
+          print()
+          print("GEVONDEN KAMERSTUKNUMMERS")
+          print("-" * 100)
+          print(
+              json.dumps(
+                  eerste_pagina.get(
+                      "kamerstuknummers",
+                      [],
+                  ),
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          print()
+          print("CONTEXTUELE VERWIJZINGEN")
+          print("-" * 100)
+          print(
+              json.dumps(
+                  eerste_pagina.get(
+                      "contextuele_verwijzingen",
+                      [],
+                  ),
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          print()
+          print("EERSTE-PAGINATEKST")
+          print("-" * 100)
+          print(
+              tekst[:12000]
+              if tekst
+              else "GEEN TEKST"
+          )
+          PY
 
       - name: Resolve verslagen
         run: python src/resolve_verslagen.py

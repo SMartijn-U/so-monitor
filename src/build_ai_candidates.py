@@ -491,6 +491,8 @@ def verslag_is_niet_eerder(
 def maak_kandidaat(
     verslag,
     scores,
+    gevonden_via,
+    matchende_dossiers,
 ):
     """
     Maakt een compact kandidaatverslag voor de volgende
@@ -545,8 +547,115 @@ def maak_kandidaat(
                 "tekst_verslag"
             ),
         },
+        "gevonden_via": (
+            gevonden_via
+        ),
+        "matchende_kamerstukdossiers": (
+            matchende_dossiers
+        ),
     }
 
+def kamerstukdossier_sleutel(
+    kamerstuknummer,
+):
+    """
+    Zet een volledig Kamerstuknummer om naar de
+    dossiersleutel zonder volgnummer.
+
+    Voorbeelden:
+        36740-VII-0 -> 36740-VII
+        36740-VII-1 -> 36740-VII
+        21501-20-2470 -> 21501-20
+    """
+    if not kamerstuknummer:
+        return None
+
+    delen = str(
+        kamerstuknummer
+    ).strip().split("-")
+
+    if len(delen) < 3:
+        return None
+
+    return "-".join(
+        delen[:-1]
+    )
+
+
+def get_inbreng_dossiers(
+    inbreng,
+):
+    """
+    Verzamelt de Kamerstukdossiers uit de reeds
+    geresolveerde inbrengzaken.
+    """
+    dossiers = set()
+
+    for zaak in inbreng.get(
+        "inbreng_zaken",
+        [],
+    ):
+        for nummer in zaak.get(
+            "kamerstuknummers",
+            [],
+        ):
+            sleutel = (
+                kamerstukdossier_sleutel(
+                    nummer
+                )
+            )
+
+            if sleutel:
+                dossiers.add(
+                    sleutel
+                )
+
+    return dossiers
+
+
+def get_verslag_dossiers(
+    verslag,
+):
+    """
+    Verzamelt de Kamerstukdossiers uit de reeds
+    geresolveerde verslagzaken.
+    """
+    dossiers = set()
+
+    for zaak in verslag.get(
+        "geagendeerde_zaken",
+        [],
+    ):
+        for nummer in zaak.get(
+            "kamerstuknummers",
+            [],
+        ):
+            sleutel = (
+                kamerstukdossier_sleutel(
+                    nummer
+                )
+            )
+
+            if sleutel:
+                dossiers.add(
+                    sleutel
+                )
+
+    return dossiers
+
+
+def gemeenschappelijke_dossiers(
+    inbreng,
+    verslag,
+):
+    return sorted(
+        get_inbreng_dossiers(
+            inbreng
+        )
+        & get_verslag_dossiers(
+            verslag
+        )
+    )
 
 # ============================================================
 # Kandidaten voor één inbreng
@@ -577,21 +686,55 @@ def build_candidates_for_inbreng(
             verslag=verslag,
         )
 
-        if (
+        matchende_dossiers = (
+            gemeenschappelijke_dossiers(
+                inbreng=inbreng,
+                verslag=verslag,
+            )
+        )
+
+        if matchende_dossiers:
+            gevonden_via = (
+                "gemeenschappelijk_kamerstukdossier"
+            )
+
+        elif (
             scores["score"]
-            < MIN_SCORE
+            >= MIN_SCORE
         ):
+            gevonden_via = (
+                "tekstscore"
+            )
+
+        else:
             continue
 
         kandidaten.append(
             maak_kandidaat(
                 verslag=verslag,
                 scores=scores,
+                gevonden_via=(
+                    gevonden_via
+                ),
+                matchende_dossiers=(
+                    matchende_dossiers
+                ),
             )
         )
 
     kandidaten.sort(
         key=lambda item: (
+            (
+                0
+                if item.get(
+                    "gevonden_via"
+                )
+                == (
+                    "gemeenschappelijk_"
+                    "kamerstukdossier"
+                )
+                else 1
+            ),
             -item[
                 "kandidaatscore"
             ],

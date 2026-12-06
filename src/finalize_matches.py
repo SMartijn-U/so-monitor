@@ -50,6 +50,7 @@ DEFAULT_VRAAGMATCHDREMPEL = 5
 PERMANENTE_STATUSSEN = {
     "beantwoord_exact",
     "beantwoord_vragenmatch",
+    "beantwoord_semantisch",
 }
 
 
@@ -655,6 +656,65 @@ def bouw_historisch_record(
                 "vraagmatches": (
                     bewijs.get(
                         "vraagmatches",
+                        [],
+                    )
+                ),
+            }
+        )
+
+    elif (
+        status
+        == "beantwoord_semantisch"
+    ):
+        matchinformatie.update(
+            {
+                "provider": (
+                    bewijs.get(
+                        "provider"
+                    )
+                ),
+                "model": (
+                    bewijs.get(
+                        "model"
+                    )
+                ),
+                "matchdrempel": (
+                    bewijs.get(
+                        "matchdrempel"
+                    )
+                ),
+                "aantal_deterministische_matches": (
+                    bewijs.get(
+                        "aantal_deterministische_matches",
+                        0,
+                    )
+                ),
+                "aantal_semantische_matches": (
+                    bewijs.get(
+                        "aantal_semantische_matches",
+                        0,
+                    )
+                ),
+                "aantal_matches_totaal": (
+                    bewijs.get(
+                        "aantal_matches_totaal",
+                        0,
+                    )
+                ),
+                "kandidaatscore": (
+                    bewijs.get(
+                        "kandidaatscore"
+                    )
+                ),
+                "deterministische_matches": (
+                    bewijs.get(
+                        "deterministische_matches",
+                        [],
+                    )
+                ),
+                "semantische_matches": (
+                    bewijs.get(
+                        "semantische_matches",
                         [],
                     )
                 ),
@@ -1581,6 +1641,7 @@ def print_koppelcontrole(
     actieve_inbrengen,
     exact_index,
     vragenmatch_index,
+    semantische_match_index,
 ):
     """
     Toont of de match-ID's aan actieve inbrengen gekoppeld
@@ -1606,6 +1667,10 @@ def print_koppelcontrole(
         vragenmatch_index
     )
 
+    semantische_ids = set(
+        semantische_match_index
+    )
+
     print()
     print("KOPPELCONTROLE")
     print("-" * 80)
@@ -1626,6 +1691,11 @@ def print_koppelcontrole(
     )
 
     print(
+        f"Semantische ID's gekoppeld  : "
+        f"{len(semantische_ids & actieve_ids)}"
+    )
+
+    print(
         f"Exacte ID's niet in inbrengen: "
         f"{len(exact_ids - actieve_ids)}"
     )
@@ -1633,6 +1703,11 @@ def print_koppelcontrole(
     print(
         f"Vraag-ID's niet in inbrengen : "
         f"{len(vraag_ids - actieve_ids)}"
+    )
+
+    print(
+        f"Semantische ID's niet in inbrengen: "
+        f"{len(semantische_ids - actieve_ids)}"
     )
 
 
@@ -1705,6 +1780,37 @@ def print_record_diagnostiek(
             print(
                 "Vraagmatches: "
                 f"{matchinformatie.get('aantal_vraagmatches')}"
+            )
+
+        elif (
+            record.get(
+                "definitieve_status"
+            )
+            == "beantwoord_semantisch"
+        ):
+            print(
+                "Deterministisch: "
+                f"{matchinformatie.get('aantal_deterministische_matches')}"
+            )
+            print(
+                "Semantisch     : "
+                f"{matchinformatie.get('aantal_semantische_matches')}"
+            )
+            print(
+                "Totaal         : "
+                f"{matchinformatie.get('aantal_matches_totaal')}"
+            )
+            print(
+                "Drempel        : "
+                f"{matchinformatie.get('matchdrempel')}"
+            )
+            print(
+                "Provider       : "
+                f"{matchinformatie.get('provider')}"
+            )
+            print(
+                "Model          : "
+                f"{matchinformatie.get('model')}"
             )
 
     if (
@@ -1817,6 +1923,9 @@ def main():
         exact_index=exact_index,
         vragenmatch_index=(
             vragenmatch_index
+        ),
+        semantische_match_index=(
+            semantische_match_index
         ),
     )
 

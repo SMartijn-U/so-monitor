@@ -1,11 +1,11 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-06T20:36:28.413646+00:00",
-  "aantal_matches": 568,
+  "bijgewerkt_op": "2026-12-06T21:01:35.136909+00:00",
+  "aantal_matches": 569,
   "samenvatting": {
     "beantwoord_exact": 552,
-    "beantwoord_vragenmatch": 16,
+    "beantwoord_vragenmatch": 17,
     "beantwoord_semantisch": 0
   },
   "matches": [
@@ -7931,6 +7931,56 @@
           "30872-313"
         ],
         "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "3abb2681-65b3-4f14-b073-68a5ab9afdf5",
+      "verslag_document_id": "cf243f59-e2c0-4b51-99d1-bae2f614fca9",
+      "status": "beantwoord_vragenmatch",
+      "methode": "vragenmatch",
+      "vastgesteld_op": "2026-12-06T21:01:35.136909+00:00",
+      "inbreng": {
+        "datum": "2025-06-19T00:00:00+02:00",
+        "titel": "Voorstel van Rijkswet van het lid Taverne tot wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen",
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over de Evaluatie Rijkswet houdende wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen (Kamerstuk 34158-(R2048)-13)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+            "afkorting": "BuZa",
+            "naam": "vaste commissie voor Buitenlandse Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2025D31930",
+        "datum": "2025-07-03T00:00:00+02:00",
+        "titel": "Voorstel van Rijkswet van het lid Taverne tot wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. de Evaluatie Rijkswet houdende wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen (Kamerstuk 34158-(R2048)-13)"
+      },
+      "bewijs": {
+        "type": "vragenmatch",
+        "matchdrempel": 3,
+        "aantal_vraagmatches": 3,
+        "aantal_inbrengvragen": 3,
+        "aantal_verslagvragen": 3,
+        "kandidaatscore": 1.0,
+        "vraagmatches": [
+          {
+            "inbreng_vraag_id": "I-Q001",
+            "verslag_vraag_id": "V-Q001",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q002",
+            "verslag_vraag_id": "V-Q002",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q003",
+            "verslag_vraag_id": "V-Q003",
+            "score": 1.0
+          }
+        ]
       }
     },
     {

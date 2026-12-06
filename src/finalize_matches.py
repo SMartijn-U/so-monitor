@@ -965,6 +965,31 @@ def bouw_vragenmatch_index(
             zonder_id += 1
             continue
 
+        effectieve_matchdrempel = paar.get(
+            "effectieve_matchdrempel",
+            matchdrempel,
+        )
+
+        if not isinstance(
+            effectieve_matchdrempel,
+            int,
+        ):
+            # Niet-positieve en oude records hoeven de run niet
+            # te blokkeren. Een positief record zonder geldige
+            # drempel wordt hieronder niet geaccepteerd.
+            effectieve_matchdrempel = (
+                matchdrempel
+            )
+
+        if (
+            effectieve_matchdrempel < 1
+            or effectieve_matchdrempel
+            > matchdrempel
+        ):
+            effectieve_matchdrempel = (
+                matchdrempel
+            )
+
         matches = paar.get(
             "letterlijke_matches",
             [],
@@ -1042,7 +1067,7 @@ def bouw_vragenmatch_index(
             and len(
                 geldige_matches
             )
-            >= matchdrempel
+            >= effectieve_matchdrempel
         )
 
         if not is_positief:
@@ -1062,6 +1087,9 @@ def bouw_vragenmatch_index(
             "paar": paar,
             "geldige_matches": (
                 geldige_matches
+            ),
+            "effectieve_matchdrempel": (
+                effectieve_matchdrempel
             ),
         }
 
@@ -1156,7 +1184,10 @@ def maak_vragenmatchinformatie(
             )
         ),
         "matchdrempel": (
-            matchdrempel
+            vragenmatch.get(
+                "effectieve_matchdrempel",
+                matchdrempel,
+            )
         ),
         "aantal_vraagmatches": len(
             geldige_matches
@@ -1780,6 +1811,11 @@ def print_record_diagnostiek(
             print(
                 "Vraagmatches: "
                 f"{matchinformatie.get('aantal_vraagmatches')}"
+            )
+
+            print(
+                "Matchdrempel: "
+                f"{matchinformatie.get('matchdrempel')}"
             )
 
         elif (

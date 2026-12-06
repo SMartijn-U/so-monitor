@@ -1308,6 +1308,11 @@ def maak_semantische_matchinformatie(
                 "verslag_datum"
             )
         ),
+        "verslag_titel": (
+            semantische_match.get(
+                "verslag_titel"
+            )
+        ),
         "verslag_onderwerp": (
             semantische_match.get(
                 "verslag_onderwerp"

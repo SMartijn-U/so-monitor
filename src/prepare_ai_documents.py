@@ -426,6 +426,11 @@ def bouw_paren(
                             "verslag_datum"
                         )
                     ),
+                    "verslag_titel": (
+                        kandidaat.get(
+                            "verslag_titel"
+                        )
+                    ),
                     "verslag_onderwerp": (
                         kandidaat.get(
                             "verslag_onderwerp"

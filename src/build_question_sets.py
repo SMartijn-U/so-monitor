@@ -25,6 +25,11 @@ LANGE_VRAAG_TEKENS = 1500
 # Identieke vragen binnen één document worden samengevoegd.
 DEDUPLICATIE_DREMPEL = 0.97
 
+# Voor grotere schriftelijke overleggen zijn minimaal vijf
+# unieke vraagmatches nodig. Bij een inbreng met minder dan
+# vijf vragen moeten alle inbrengvragen worden teruggevonden.
+DEFAULT_MATCHDREMPEL = 5
+
 
 # ============================================================
 # Pagina’s herkennen
@@ -778,25 +783,64 @@ def verwerk_paar(
         )
     )
 
-    if (
-        len(inbrengvragen) < 5
-        or len(verslagvragen) < 5
-    ):
+    aantal_inbrengvragen = len(
+        inbrengvragen
+    )
+    aantal_verslagvragen = len(
+        verslagvragen
+    )
+
+    if aantal_inbrengvragen == 0:
+        effectieve_matchdrempel = None
         status = (
             "onvoldoende_vragen"
         )
-
-    elif len(
-        letterlijke_matches
-    ) >= 5:
-        status = (
-            "match_deterministisch"
+        reden_onvoldoende_vragen = (
+            "geen_inbrengvragen_gevonden"
         )
 
     else:
-        status = (
-            "klaar_voor_semantische_matching"
+        effectieve_matchdrempel = min(
+            DEFAULT_MATCHDREMPEL,
+            aantal_inbrengvragen,
         )
+
+        if aantal_verslagvragen == 0:
+            status = (
+                "onvoldoende_vragen"
+            )
+            reden_onvoldoende_vragen = (
+                "geen_verslagvragen_gevonden"
+            )
+
+        elif (
+            aantal_verslagvragen
+            < effectieve_matchdrempel
+        ):
+            status = (
+                "onvoldoende_vragen"
+            )
+            reden_onvoldoende_vragen = (
+                "verslag_bevat_minder_vragen_"
+                "dan_effectieve_matchdrempel"
+            )
+
+        elif (
+            len(
+                letterlijke_matches
+            )
+            >= effectieve_matchdrempel
+        ):
+            status = (
+                "match_deterministisch"
+            )
+            reden_onvoldoende_vragen = None
+
+        else:
+            status = (
+                "klaar_voor_semantische_matching"
+            )
+            reden_onvoldoende_vragen = None
 
     return {
         **paar,
@@ -824,6 +868,13 @@ def verwerk_paar(
 
         "aantal_letterlijke_matches": len(
             letterlijke_matches
+        ),
+
+        "effectieve_matchdrempel": (
+            effectieve_matchdrempel
+        ),
+        "reden_onvoldoende_vragen": (
+            reden_onvoldoende_vragen
         ),
 
         "inbrengvragen_modeltekst": (
@@ -879,6 +930,19 @@ def print_diagnostiek(
         f"Letterlijke matches : "
         f"{resultaat.get('aantal_letterlijke_matches', 0)}"
     )
+
+    print(
+        f"Effectieve drempel   : "
+        f"{resultaat.get('effectieve_matchdrempel')}"
+    )
+
+    if resultaat.get(
+        "reden_onvoldoende_vragen"
+    ):
+        print(
+            f"Reden onvoldoende   : "
+            f"{resultaat.get('reden_onvoldoende_vragen')}"
+        )
 
     print()
     print("Eerste inbrengvragen:")
@@ -1010,7 +1074,9 @@ def main():
     )
 
     output = {
-        "matchdrempel": 5,
+        "matchdrempel": (
+            DEFAULT_MATCHDREMPEL
+        ),
         "paren": resultaten,
     }
 

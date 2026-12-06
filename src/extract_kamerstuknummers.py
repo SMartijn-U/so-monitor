@@ -40,14 +40,16 @@ TOEVOEGING_DEEL = r"[A-Za-z0-9]+"
 # Volgnummer bestaat uit cijfers.
 VOLGNUMMER_DEEL = r"\d+"
 
-# In Kamerstukken komen verschillende visuele streeptekens voor:
+# In Kamerstukken komen verschillende visuele streeptekens
+# voor:
 #
 # -
 # –
 # —
 #
-# Voor nummerherkenning behandelen we die als equivalent.
+# Voor nummerherkenning behandelen we deze als equivalent.
 STREEP_DEEL = r"[-–—]"
+
 
 # ============================================================
 # Patronen met expliciet het woord Kamerstuk
@@ -59,7 +61,6 @@ STREEP_DEEL = r"[-–—]"
 # Kamerstuk 32 011, nr. 140
 # Kamerstuk 29398 nr. 1255
 # Kamerstuk 29398, nummer 1255
-#
 PATROON_KAMERSTUK_NR = re.compile(
     rf"""
     \bKamerstuk
@@ -83,6 +84,7 @@ PATROON_KAMERSTUK_NR = re.compile(
 #
 # Kamerstuk 21501-04, nr. 308
 # Kamerstuk 21 501-04, nr. 308
+# Kamerstuk 21501–04, nr. 308
 # Kamerstuk 21501-VII, nr. 7
 #
 # Dit patroon moet vóór de eenvoudigere streepjesvorm worden
@@ -113,9 +115,9 @@ PATROON_KAMERSTUK_TOEVOEGING_NR = re.compile(
 #
 # Kamerstuk 32011-140
 # Kamerstuk 21501-04-308
+# Kamerstuk 21501–04–308
 # Kamerstuk 37020-VII-7
 # Kamerstuk 32 011-140
-#
 PATROON_KAMERSTUK_STREEPJES = re.compile(
     rf"""
     \bKamerstuk
@@ -134,18 +136,56 @@ PATROON_KAMERSTUK_STREEPJES = re.compile(
 
 
 # ============================================================
-# Zelfstandig Kamerstuknummer tussen haakjes
+# Volledige verwijzingen tussen haakjes met "nr."
 # ============================================================
 
-# Deze vorm gebruiken we alleen wanneer het VOLLEDIGE nummer
-# tussen haakjes staat:
+# Voorbeelden:
+#
+# (21501-20, nr. 2470)
+# (21 501-20, nr. 2470)
+# (21501–20, nr. 2470)
+# (29398, nr. 1255)
+#
+# Dit patroon is bewust begrensd tot een volledige verwijzing
+# tussen haakjes. Daardoor worden niet willekeurig twee losse
+# nummers uit lopende tekst gecombineerd.
+PATROON_KAMERSTUK_HAAKJES_NR = re.compile(
+    rf"""
+    \(
+    \s*
+    (?P<dossier>{DOSSIER_DEEL})
+    (?:
+        \s*{STREEP_DEEL}\s*
+        (?P<toevoeging>{TOEVOEGING_DEEL})
+    )?
+    \s*,?\s*
+    (?:
+        nr\.?
+        |
+        nummer
+    )
+    \s*
+    (?P<volgnummer>{VOLGNUMMER_DEEL})
+    \s*
+    \)
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+# ============================================================
+# Zelfstandig volledig Kamerstuknummer tussen haakjes
+# ============================================================
+
+# Voorbeelden:
 #
 # (37020-VII-7)
 # (21501-04-308)
+# (21501–04–308)
 # (32011-140)
 #
-# Dit patroon is bewust beperkt. We herkennen niet ieder los
-# nummer in willekeurige tekst.
+# Ook dit patroon is bewust beperkt tot een volledig nummer
+# tussen haakjes.
 PATROON_ZELFSTANDIG_TUSSEN_HAAKJES = re.compile(
     rf"""
     \(
@@ -188,11 +228,14 @@ PATROON_VOETNOOTREGEL = re.compile(
 # Normalisatie
 # ============================================================
 
-def normaliseer_dossiernummer(waarde):
+def normaliseer_dossiernummer(
+    waarde,
+):
     """
     Verwijdert witruimte uit een dossiernummer.
 
     Voorbeelden:
+
         32 011 -> 32011
         21 501 -> 21501
         37020  -> 37020
@@ -204,20 +247,26 @@ def normaliseer_dossiernummer(waarde):
     genormaliseerd = re.sub(
         r"\s+",
         "",
-        str(waarde),
+        str(
+            waarde
+        ),
     )
 
     return genormaliseerd or None
 
 
-def normaliseer_toevoeging(waarde):
+def normaliseer_toevoeging(
+    waarde,
+):
     """
     Normaliseert een dossier-toevoeging.
 
     Numerieke toevoegingen behouden eventuele voorloopnullen:
+
         04 -> 04
 
     Niet-numerieke toevoegingen worden hoofdletters:
+
         vii -> VII
     """
 
@@ -227,19 +276,25 @@ def normaliseer_toevoeging(waarde):
     genormaliseerd = re.sub(
         r"\s+",
         "",
-        str(waarde).strip(),
+        str(
+            waarde
+        ).strip(),
     )
 
     if not genormaliseerd:
         return None
 
     if not genormaliseerd.isdigit():
-        genormaliseerd = genormaliseerd.upper()
+        genormaliseerd = (
+            genormaliseerd.upper()
+        )
 
     return genormaliseerd
 
 
-def normaliseer_volgnummer(waarde):
+def normaliseer_volgnummer(
+    waarde,
+):
     """
     Normaliseert het volgnummer.
     """
@@ -250,7 +305,9 @@ def normaliseer_volgnummer(waarde):
     genormaliseerd = re.sub(
         r"\s+",
         "",
-        str(waarde),
+        str(
+            waarde
+        ),
     )
 
     return genormaliseerd or None
@@ -265,6 +322,7 @@ def maak_kamerstuknummer(
     Bouwt één genormaliseerd Kamerstuknummer.
 
     Voorbeelden:
+
         32 011 + 140
         -> 32011-140
 
@@ -290,14 +348,22 @@ def maak_kamerstuknummer(
     if not dossier or not volgnummer:
         return None
 
-    delen = [dossier]
+    delen = [
+        dossier
+    ]
 
     if toevoeging:
-        delen.append(toevoeging)
+        delen.append(
+            toevoeging
+        )
 
-    delen.append(volgnummer)
+    delen.append(
+        volgnummer
+    )
 
-    return "-".join(delen)
+    return "-".join(
+        delen
+    )
 
 
 # ============================================================
@@ -310,16 +376,19 @@ def bepaal_context(
 ):
     """
     Bepaalt of een gevonden verwijzing in de hoofdtekst,
-    in een agenda/opsomming of in een herkenbare voetnoot staat.
+    in een agenda/opsomming of in een herkenbare voetnoot
+    staat.
 
-    context_hint kan door een aanroepend script worden gebruikt
-    om vooraf een context door te geven.
+    context_hint kan door een aanroepend script worden
+    gebruikt om vooraf een context door te geven.
     """
 
     if context_hint:
         return context_hint
 
-    if PATROON_VOETNOOTREGEL.search(regel):
+    if PATROON_VOETNOOTREGEL.search(
+        regel
+    ):
         return "voetnoot"
 
     opgeschoond = regel.strip()
@@ -349,15 +418,22 @@ def maak_resultaat(
     context_hint=None,
 ):
     """
-    Zet één regexmatch om naar een gestandaardiseerd resultaat.
+    Zet één regexmatch om naar een gestandaardiseerd
+    resultaat.
     """
 
     groepen = match.groupdict()
 
     kamerstuknummer = maak_kamerstuknummer(
-        dossier=groepen.get("dossier"),
-        toevoeging=groepen.get("toevoeging"),
-        volgnummer=groepen.get("volgnummer"),
+        dossier=groepen.get(
+            "dossier"
+        ),
+        toevoeging=groepen.get(
+            "toevoeging"
+        ),
+        volgnummer=groepen.get(
+            "volgnummer"
+        ),
     )
 
     if not kamerstuknummer:
@@ -375,22 +451,35 @@ def maak_resultaat(
     )
 
     return {
-        "kamerstuknummer": kamerstuknummer,
-        "originele_tekst": match.group(0),
-        "context": context,
+        "kamerstuknummer": (
+            kamerstuknummer
+        ),
+        "originele_tekst": (
+            match.group(0)
+        ),
+        "context": (
+            context
+        ),
         "automatisch_geagendeerd": (
             automatisch_geagendeerd
         ),
-        "patroon": patroon,
-        "regel": regel.strip(),
+        "patroon": (
+            patroon
+        ),
+        "regel": (
+            regel.strip()
+        ),
     }
 
 
 # ============================================================
-# Kamerstuknummers uit tekst halen
+# Regelvensters
 # ============================================================
 
-def maak_regelvensters(tekst, maximaal_regels=3):
+def maak_regelvensters(
+    tekst,
+    maximaal_regels=3,
+):
     """
     Maakt overlappende tekstvensters van maximaal drie regels.
 
@@ -402,8 +491,8 @@ def maak_regelvensters(tekst, maximaal_regels=3):
 
     of:
 
-        Kamerstuk 21501-04, nr.
-        308
+        (21501-20, nr.
+        2470)
 
     Een voetnootregel wordt niet aan voorafgaande hoofdtekst
     vastgeplakt. Daardoor blijft de context 'voetnoot'
@@ -415,32 +504,40 @@ def maak_regelvensters(tekst, maximaal_regels=3):
 
     regels = [
         regel.strip()
-        for regel in tekst.splitlines()
+        for regel in str(
+            tekst
+        ).splitlines()
         if regel.strip()
     ]
 
     vensters = []
 
-    for start_index, eerste_regel in enumerate(regels):
-        # Startcontext wordt bepaald door de eerste regel van
-        # het venster.
+    for start_index, eerste_regel in enumerate(
+        regels
+    ):
         eerste_is_voetnoot = bool(
             PATROON_VOETNOOTREGEL.search(
                 eerste_regel
             )
         )
 
-        onderdelen = [eerste_regel]
+        onderdelen = [
+            eerste_regel
+        ]
 
         vensters.append(
             {
-                "tekst": eerste_regel,
+                "tekst": (
+                    eerste_regel
+                ),
                 "context_hint": (
                     "voetnoot"
                     if eerste_is_voetnoot
                     else None
                 ),
-                "bronregels": [eerste_regel],
+                "bronregels": [
+                    eerste_regel
+                ],
             }
         )
 
@@ -448,9 +545,14 @@ def maak_regelvensters(tekst, maximaal_regels=3):
             1,
             maximaal_regels,
         ):
-            volgende_index = start_index + offset
+            volgende_index = (
+                start_index
+                + offset
+            )
 
-            if volgende_index >= len(regels):
+            if volgende_index >= len(
+                regels
+            ):
                 break
 
             volgende_regel = regels[
@@ -501,6 +603,11 @@ def maak_regelvensters(tekst, maximaal_regels=3):
 
     return vensters
 
+
+# ============================================================
+# Documentkop herkennen
+# ============================================================
+
 def extract_documentkop_kamerstuknummer(
     tekst,
 ):
@@ -508,7 +615,7 @@ def extract_documentkop_kamerstuknummer(
     Herkent het Kamerstuknummer van het document zelf uit de
     standaard documentkop op pagina 1.
 
-    Voorbeeld:
+    Voorbeeld 1:
 
         21 501-08 Milieuraad
         ...
@@ -518,14 +625,23 @@ def extract_documentkop_kamerstuknummer(
 
         21501-08-1042
 
-    Deze extractor is bewust streng:
-    - alleen het eerste deel van pagina 1 wordt bekeken;
-    - het dossiernummer moet op een afzonderlijke kopregel
-      beginnen;
-    - daarna moet een regel met 'Nr.' of 'Nummer' volgen.
+    Voorbeeld 2:
 
-    Daardoor koppelen we niet willekeurig een dossiernummer
-    uit de lopende tekst aan een later volgnummer.
+        22 112 Nieuwe Commissievoorstellen en initiatieven
+        van de lidstaten van de Europese Unie
+        ...
+        Nr. 4481 VERSLAG VAN EEN SCHRIFTELIJK OVERLEG
+
+    wordt:
+
+        22112-4481
+
+    Deze extractor is bewust streng:
+
+    - alleen het eerste deel van pagina 1 wordt bekeken;
+    - de dossierregel moet met een dossiernummer beginnen;
+    - daarna moet binnen een beperkt aantal niet-lege regels
+      een regel met 'Nr.' of 'Nummer' volgen.
     """
 
     if not tekst:
@@ -539,8 +655,10 @@ def extract_documentkop_kamerstuknummer(
         if regel.strip()
     ]
 
-    # De Kamerstukkop hoort vroeg in pagina 1 te staan.
-    regels = regels[:25]
+    # De Kamerstukkop hoort vroeg op pagina 1 te staan.
+    regels = regels[
+        :30
+    ]
 
     dossier_patronen = re.compile(
         rf"""
@@ -583,12 +701,13 @@ def extract_documentkop_kamerstuknummer(
         if not dossier_match:
             continue
 
-        # Zoek alleen kort ná de dossierregel naar "Nr. xxxx".
-        # De speling is nodig vanwege kopregels en witruimte
-        # in geëxtraheerde PDF's.
+        # Zoek na de dossierregel binnen maximaal tien
+        # niet-lege regels naar "Nr. xxxx".
         einde = min(
-            len(regels),
-            dossier_index + 8,
+            len(
+                regels
+            ),
+            dossier_index + 11,
         )
 
         for nummer_regel in regels[
@@ -641,6 +760,10 @@ def extract_documentkop_kamerstuknummer(
                 "patroon": (
                     "documentkop_kamerstuknummer"
                 ),
+                "regel": (
+                    f"{regel} | "
+                    f"{nummer_regel}"
+                ),
                 "bronregels": [
                     regel,
                     nummer_regel,
@@ -649,6 +772,161 @@ def extract_documentkop_kamerstuknummer(
 
     return None
 
+
+# ============================================================
+# Positie-overlap
+# ============================================================
+
+def positie_overlap(
+    positie,
+    gebruikte_posities,
+):
+    """
+    Controleert of een regexmatch overlapt met een al eerder
+    gebruikte match in hetzelfde tekstvenster.
+    """
+
+    begin, einde = positie
+
+    for (
+        gebruikt_begin,
+        gebruikt_einde,
+    ) in gebruikte_posities:
+        if (
+            begin < gebruikt_einde
+            and einde > gebruikt_begin
+        ):
+            return True
+
+    return False
+
+
+# ============================================================
+# Resultaten dedupliceren
+# ============================================================
+
+def context_prioriteit(
+    context,
+):
+    """
+    Bepaalt welke context bij hetzelfde Kamerstuknummer
+    voorrang krijgt.
+
+    De documentkop is het sterkst, gevolgd door metadata en
+    normale hoofdtekst. Voetnoten zijn het zwakst.
+    """
+
+    prioriteiten = {
+        "documentkop": 6,
+        "onderwerp": 5,
+        "titel": 5,
+        "agenda_of_opsomming": 4,
+        "hoofdtekst": 3,
+        "voetnoot": 1,
+    }
+
+    return prioriteiten.get(
+        context,
+        2,
+    )
+
+
+def dedupliceer_resultaten(
+    resultaten,
+):
+    """
+    Houdt per Kamerstuknummer één beste vondst over.
+
+    Dit voorkomt dat hetzelfde nummer door overlappende
+    regelvensters of verschillende patronen meerdere keren
+    terugkomt.
+
+    Bij gelijke nummers krijgt de sterkste context voorrang.
+    Bij gelijke context krijgt de meest volledige originele
+    tekst voorrang.
+    """
+
+    uniek_per_nummer = {}
+
+    for resultaat in resultaten:
+        nummer = resultaat.get(
+            "kamerstuknummer"
+        )
+
+        if not nummer:
+            continue
+
+        bestaand = uniek_per_nummer.get(
+            nummer
+        )
+
+        if bestaand is None:
+            uniek_per_nummer[
+                nummer
+            ] = resultaat
+
+            continue
+
+        bestaande_prioriteit = (
+            context_prioriteit(
+                bestaand.get(
+                    "context"
+                )
+            )
+        )
+
+        nieuwe_prioriteit = (
+            context_prioriteit(
+                resultaat.get(
+                    "context"
+                )
+            )
+        )
+
+        if (
+            nieuwe_prioriteit
+            > bestaande_prioriteit
+        ):
+            uniek_per_nummer[
+                nummer
+            ] = resultaat
+
+            continue
+
+        if (
+            nieuwe_prioriteit
+            < bestaande_prioriteit
+        ):
+            continue
+
+        bestaande_lengte = len(
+            bestaand.get(
+                "originele_tekst",
+                "",
+            )
+        )
+
+        nieuwe_lengte = len(
+            resultaat.get(
+                "originele_tekst",
+                "",
+            )
+        )
+
+        if nieuwe_lengte > bestaande_lengte:
+            uniek_per_nummer[
+                nummer
+            ] = resultaat
+
+    return list(
+        uniek_per_nummer.values()
+    )
+
+
+# ============================================================
+# Kamerstuknummers uit tekst halen
+# ============================================================
+
 def extract_kamerstuknummers(
     tekst,
     context_hint=None,
@@ -656,9 +934,18 @@ def extract_kamerstuknummers(
     """
     Zoekt Kamerstukverwijzingen in tekst.
 
+    Ondersteunde vormen zijn onder meer:
+
+        Kamerstuk 29398, nr. 1255
+        Kamerstuk 21501-04, nr. 308
+        Kamerstuk 21501–04, nr. 308
+        Kamerstuk 21501-04-308
+        (21501-20, nr. 2470)
+        (21501-20-2470)
+
     Er worden overlappende tekstvensters van maximaal drie
-    regels gebruikt. Daardoor kunnen ook verwijzingen worden
-    herkend die bij rendering over regels zijn afgebroken.
+    regels gebruikt. Daardoor worden ook afgebroken
+    verwijzingen herkend.
 
     Voetnootverwijzingen worden bewaard, maar krijgen
     automatisch_geagendeerd = false.
@@ -669,21 +956,28 @@ def extract_kamerstuknummers(
 
     resultaten = []
 
-    # Bij Onderwerp en Titel is meerregelige reconstructie niet
+    # Bij onderwerp en titel is meerregelige reconstructie niet
     # nodig. Voor geëxtraheerde paginatekst gebruiken we wel
     # regelvensters.
     if context_hint:
         vensters = [
             {
                 "tekst": " ".join(
-                    str(tekst).split()
+                    str(
+                        tekst
+                    ).split()
                 ),
-                "context_hint": context_hint,
+                "context_hint": (
+                    context_hint
+                ),
                 "bronregels": [
-                    str(tekst).strip()
+                    str(
+                        tekst
+                    ).strip()
                 ],
             }
         ]
+
     else:
         vensters = maak_regelvensters(
             tekst=tekst,
@@ -691,19 +985,24 @@ def extract_kamerstuknummers(
         )
 
     for venster in vensters:
-        regel = venster["tekst"]
+        regel = venster[
+            "tekst"
+        ]
 
         venster_context = (
             context_hint
-            or venster["context_hint"]
+            or venster[
+                "context_hint"
+            ]
         )
 
         gebruikte_posities = []
 
         # ----------------------------------------------------
-        # Samengesteld dossier met ", nr."
+        # Kamerstuk met toevoeging en "nr."
         #
         # Kamerstuk 21501-04, nr. 308
+        # Kamerstuk 21501–04, nr. 308
         # ----------------------------------------------------
 
         for match in (
@@ -721,9 +1020,11 @@ def extract_kamerstuknummers(
             )
 
             if resultaat:
-                resultaat["bronregels"] = (
-                    venster["bronregels"]
-                )
+                resultaat[
+                    "bronregels"
+                ] = venster[
+                    "bronregels"
+                ]
 
                 resultaten.append(
                     resultaat
@@ -734,7 +1035,7 @@ def extract_kamerstuknummers(
                 )
 
         # ----------------------------------------------------
-        # Gewone vorm met ", nr."
+        # Gewone vorm met "nr."
         #
         # Kamerstuk 32 011, nr. 140
         # ----------------------------------------------------
@@ -753,14 +1054,18 @@ def extract_kamerstuknummers(
             resultaat = maak_resultaat(
                 match=match,
                 regel=regel,
-                patroon="kamerstuk_nr",
+                patroon=(
+                    "kamerstuk_nr"
+                ),
                 context_hint=venster_context,
             )
 
             if resultaat:
-                resultaat["bronregels"] = (
-                    venster["bronregels"]
-                )
+                resultaat[
+                    "bronregels"
+                ] = venster[
+                    "bronregels"
+                ]
 
                 resultaten.append(
                     resultaat
@@ -771,7 +1076,7 @@ def extract_kamerstuknummers(
                 )
 
         # ----------------------------------------------------
-        # Volledige streepjesvorm
+        # Volledige streepjesvorm met woord Kamerstuk
         #
         # Kamerstuk 21501-04-308
         # ----------------------------------------------------
@@ -790,14 +1095,18 @@ def extract_kamerstuknummers(
             resultaat = maak_resultaat(
                 match=match,
                 regel=regel,
-                patroon="kamerstuk_streepjes",
+                patroon=(
+                    "kamerstuk_streepjes"
+                ),
                 context_hint=venster_context,
             )
 
             if resultaat:
-                resultaat["bronregels"] = (
-                    venster["bronregels"]
-                )
+                resultaat[
+                    "bronregels"
+                ] = venster[
+                    "bronregels"
+                ]
 
                 resultaten.append(
                     resultaat
@@ -808,9 +1117,52 @@ def extract_kamerstuknummers(
                 )
 
         # ----------------------------------------------------
-        # Zelfstandige vorm tussen haakjes
+        # Volledige verwijzing tussen haakjes met "nr."
+        #
+        # (21501-20, nr. 2470)
+        # (29398, nr. 1255)
+        # ----------------------------------------------------
+
+        for match in (
+            PATROON_KAMERSTUK_HAAKJES_NR.finditer(
+                regel
+            )
+        ):
+            if positie_overlap(
+                match.span(),
+                gebruikte_posities,
+            ):
+                continue
+
+            resultaat = maak_resultaat(
+                match=match,
+                regel=regel,
+                patroon=(
+                    "kamerstuk_haakjes_nr"
+                ),
+                context_hint=venster_context,
+            )
+
+            if resultaat:
+                resultaat[
+                    "bronregels"
+                ] = venster[
+                    "bronregels"
+                ]
+
+                resultaten.append(
+                    resultaat
+                )
+
+                gebruikte_posities.append(
+                    match.span()
+                )
+
+        # ----------------------------------------------------
+        # Zelfstandige volledige streepjesvorm tussen haakjes
         #
         # (37020-VII-7)
+        # (21501-04-308)
         # ----------------------------------------------------
 
         for match in (
@@ -834,93 +1186,22 @@ def extract_kamerstuknummers(
             )
 
             if resultaat:
-                resultaat["bronregels"] = (
-                    venster["bronregels"]
-                )
+                resultaat[
+                    "bronregels"
+                ] = venster[
+                    "bronregels"
+                ]
 
                 resultaten.append(
                     resultaat
                 )
 
+                gebruikte_posities.append(
+                    match.span()
+                )
+
     return dedupliceer_resultaten(
         resultaten
-    )
-
-def positie_overlap(
-    positie,
-    gebruikte_posities,
-):
-    """
-    Controleert of een regexmatch overlapt met een al eerder
-    gebruikte match op dezelfde regel.
-    """
-
-    begin, einde = positie
-
-    for gebruikt_begin, gebruikt_einde in (
-        gebruikte_posities
-    ):
-        if (
-            begin < gebruikt_einde
-            and einde > gebruikt_begin
-        ):
-            return True
-
-    return False
-
-
-def dedupliceer_resultaten(resultaten):
-    """
-    Houdt per Kamerstuknummer en context één resultaat over.
-
-    Bij meerdere vondsten krijgt de meest volledige originele
-    tekst voorrang. Daardoor wint bijvoorbeeld:
-
-        Kamerstuk 21501-04, nr. 308
-
-    van een eventuele onvolledige deelmatch.
-    """
-
-    uniek_per_sleutel = {}
-
-    for resultaat in resultaten:
-        sleutel = (
-            resultaat["kamerstuknummer"],
-            resultaat["context"],
-        )
-
-        bestaand = uniek_per_sleutel.get(
-            sleutel
-        )
-
-        if bestaand is None:
-            uniek_per_sleutel[
-                sleutel
-            ] = resultaat
-
-            continue
-
-        bestaande_lengte = len(
-            bestaand.get(
-                "originele_tekst",
-                "",
-            )
-        )
-
-        nieuwe_lengte = len(
-            resultaat.get(
-                "originele_tekst",
-                "",
-            )
-        )
-
-        if nieuwe_lengte > bestaande_lengte:
-            uniek_per_sleutel[
-                sleutel
-            ] = resultaat
-
-    return list(
-        uniek_per_sleutel.values()
     )
 
 
@@ -928,26 +1209,35 @@ def dedupliceer_resultaten(resultaten):
 # Eén inbreng verwerken
 # ============================================================
 
-def verwerk_inbreng(inbreng):
+def verwerk_inbreng(
+    inbreng,
+):
     """
-    Zoekt in Onderwerp en Titel naar Kamerstukverwijzingen.
+    Zoekt in onderwerp en titel naar Kamerstukverwijzingen.
 
     Teksten van de bovenliggende zaak worden bewust niet
-    onderzocht.
+    onderzocht. Die zaakgegevens zijn al gestructureerd
+    beschikbaar in het inbrengrecord.
     """
 
-    resultaat_inbreng = dict(inbreng)
+    resultaat_inbreng = dict(
+        inbreng
+    )
 
     gevonden = {}
 
     tekstvelden = [
         (
             "onderwerp",
-            inbreng.get("onderwerp"),
+            inbreng.get(
+                "onderwerp"
+            ),
         ),
         (
             "titel",
-            inbreng.get("titel"),
+            inbreng.get(
+                "titel"
+            ),
         ),
     ]
 
@@ -963,46 +1253,74 @@ def verwerk_inbreng(inbreng):
             ]
 
             if nummer not in gevonden:
-                gevonden[nummer] = {
-                    "kamerstuknummer": nummer,
+                gevonden[
+                    nummer
+                ] = {
+                    "kamerstuknummer": (
+                        nummer
+                    ),
                     "gevonden_via": [],
                     "originele_teksten": [],
                     "contexten": [],
                     "automatisch_geagendeerd": True,
                 }
 
-            gevonden[nummer][
+            gevonden[
+                nummer
+            ][
                 "gevonden_via"
-            ].append(veldnaam)
-
-            gevonden[nummer][
-                "originele_teksten"
             ].append(
-                extractie["originele_tekst"]
+                veldnaam
             )
 
-            gevonden[nummer][
+            gevonden[
+                nummer
+            ][
+                "originele_teksten"
+            ].append(
+                extractie[
+                    "originele_tekst"
+                ]
+            )
+
+            gevonden[
+                nummer
+            ][
                 "contexten"
             ].append(
-                extractie["context"]
+                extractie[
+                    "context"
+                ]
             )
 
     for item in gevonden.values():
-        item["gevonden_via"] = list(
+        item[
+            "gevonden_via"
+        ] = list(
             dict.fromkeys(
-                item["gevonden_via"]
+                item[
+                    "gevonden_via"
+                ]
             )
         )
 
-        item["originele_teksten"] = list(
+        item[
+            "originele_teksten"
+        ] = list(
             dict.fromkeys(
-                item["originele_teksten"]
+                item[
+                    "originele_teksten"
+                ]
             )
         )
 
-        item["contexten"] = list(
+        item[
+            "contexten"
+        ] = list(
             dict.fromkeys(
-                item["contexten"]
+                item[
+                    "contexten"
+                ]
             )
         )
 
@@ -1019,7 +1337,9 @@ def verwerk_inbreng(inbreng):
 # Diagnostische hulpmiddelen
 # ============================================================
 
-def get_zaak_kamerstuknummers(inbreng):
+def get_zaak_kamerstuknummers(
+    inbreng,
+):
     """
     Verzamelt de nummers uit de gestructureerde zaakroute.
     """
@@ -1038,17 +1358,23 @@ def get_zaak_kamerstuknummers(inbreng):
         )
 
     return list(
-        dict.fromkeys(nummers)
+        dict.fromkeys(
+            nummers
+        )
     )
 
 
-def get_tekst_kamerstuknummers(inbreng):
+def get_tekst_kamerstuknummers(
+    inbreng,
+):
     """
-    Geeft de nummers uit Onderwerp en Titel.
+    Geeft de nummers uit onderwerp en titel.
     """
 
     return [
-        item["kamerstuknummer"]
+        item[
+            "kamerstuknummer"
+        ]
         for item in inbreng.get(
             "kamerstuknummers_tekst",
             [],
@@ -1056,7 +1382,9 @@ def get_tekst_kamerstuknummers(inbreng):
     ]
 
 
-def print_diagnostiek(inbreng):
+def print_diagnostiek(
+    inbreng,
+):
     """
     Toont de resultaten uit de zaakroute en tekstvelden.
     """
@@ -1065,17 +1393,22 @@ def print_diagnostiek(inbreng):
     print("=" * 80)
 
     print(
-        f"Document-ID : "
+        f"Document-ID    : "
         f"{inbreng.get('document_id')}"
     )
 
     print(
-        f"Onderwerp   : "
+        f"Documentnummer : "
+        f"{inbreng.get('documentnummer')}"
+    )
+
+    print(
+        f"Onderwerp      : "
         f"{inbreng.get('onderwerp')}"
     )
 
     print(
-        f"Titel       : "
+        f"Titel          : "
         f"{inbreng.get('titel')}"
     )
 
@@ -1088,43 +1421,62 @@ def print_diagnostiek(inbreng):
     )
 
     print()
+
     print(
-        "Via zaak    : "
+        "Via zaak       : "
         + (
-            ", ".join(zaaknummers)
+            ", ".join(
+                zaaknummers
+            )
             if zaaknummers
             else "NIETS"
         )
     )
 
     print(
-        "Via tekst   : "
+        "Via tekst      : "
         + (
-            ", ".join(tekstnummers)
+            ", ".join(
+                tekstnummers
+            )
             if tekstnummers
             else "NIETS"
         )
     )
 
     overlap = sorted(
-        set(zaaknummers)
-        & set(tekstnummers)
+        set(
+            zaaknummers
+        )
+        & set(
+            tekstnummers
+        )
     )
 
     alleen_zaak = sorted(
-        set(zaaknummers)
-        - set(tekstnummers)
+        set(
+            zaaknummers
+        )
+        - set(
+            tekstnummers
+        )
     )
 
     alleen_tekst = sorted(
-        set(tekstnummers)
-        - set(zaaknummers)
+        set(
+            tekstnummers
+        )
+        - set(
+            zaaknummers
+        )
     )
 
     print(
-        "Overlap     : "
+        "Overlap        : "
         + (
-            ", ".join(overlap)
+            ", ".join(
+                overlap
+            )
             if overlap
             else "GEEN"
         )
@@ -1132,14 +1484,18 @@ def print_diagnostiek(inbreng):
 
     if alleen_zaak:
         print(
-            "Alleen zaak : "
-            + ", ".join(alleen_zaak)
+            "Alleen zaak    : "
+            + ", ".join(
+                alleen_zaak
+            )
         )
 
     if alleen_tekst:
         print(
-            "Alleen tekst: "
-            + ", ".join(alleen_tekst)
+            "Alleen tekst   : "
+            + ", ".join(
+                alleen_tekst
+            )
         )
 
     details = inbreng.get(
@@ -1149,31 +1505,40 @@ def print_diagnostiek(inbreng):
 
     if details:
         print()
-        print("Tekstdetails:")
+        print(
+            "Tekstdetails:"
+        )
 
         for detail in details:
             print(
-                f"  {detail['kamerstuknummer']}"
+                f"  "
+                f"{detail['kamerstuknummer']}"
             )
 
             print(
                 "    gevonden via : "
                 + ", ".join(
-                    detail["gevonden_via"]
+                    detail[
+                        "gevonden_via"
+                    ]
                 )
             )
 
             print(
                 "    context       : "
                 + ", ".join(
-                    detail["contexten"]
+                    detail[
+                        "contexten"
+                    ]
                 )
             )
 
             print(
                 "    origineel     : "
                 + " | ".join(
-                    detail["originele_teksten"]
+                    detail[
+                        "originele_teksten"
+                    ]
                 )
             )
 
@@ -1189,7 +1554,8 @@ def main():
 
     if not INPUT_PATH.exists():
         raise FileNotFoundError(
-            f"Inputbestand ontbreekt: {INPUT_PATH}. "
+            f"Inputbestand ontbreekt: "
+            f"{INPUT_PATH}. "
             "Voer eerst src/get_inbrengen.py en daarna "
             "src/filter_active_inbrengen.py uit."
         )
@@ -1198,7 +1564,9 @@ def main():
         "r",
         encoding="utf-8",
     ) as bestand:
-        inbrengen = json.load(bestand)
+        inbrengen = json.load(
+            bestand
+        )
 
     if not isinstance(
         inbrengen,
@@ -1230,9 +1598,13 @@ def main():
             inbreng
         )
 
-        resultaten.append(verwerkt)
+        resultaten.append(
+            verwerkt
+        )
 
-        print_diagnostiek(verwerkt)
+        print_diagnostiek(
+            verwerkt
+        )
 
     OUTPUT_PATH.parent.mkdir(
         parents=True,
@@ -1250,12 +1622,18 @@ def main():
             indent=2,
         )
 
+    if not OUTPUT_PATH.exists():
+        raise RuntimeError(
+            f"Outputbestand is niet aangemaakt: "
+            f"{OUTPUT_PATH}"
+        )
+
     print()
     print("=" * 80)
 
     print(
-        f"Klaar. Resultaat opgeslagen in "
-        f"{OUTPUT_PATH}"
+        f"Klaar. {len(resultaten)} actieve inbrengen "
+        f"opgeslagen in {OUTPUT_PATH}"
     )
 
 

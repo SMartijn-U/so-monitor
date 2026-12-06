@@ -33,7 +33,7 @@ OUTPUT_PATH = Path(
 TIMEOUT = 30
 
 # Eerste opbouw of handmatige volledige herbouw.
-BOOTSTRAP_DAGEN = 365
+BOOTSTRAP_DAGEN = 730
 
 # Normale incrementele run.
 #
@@ -585,7 +585,7 @@ def get_inbrengen(
     Haalt inbrengdocumenten op vanaf de gekozen startdatum.
 
     In incrementele modus betreft dit alleen de laatste acht
-    dagen. In bootstrapmodus betreft dit de laatste 365 dagen.
+    dagen. In bootstrapmodus betreft dit de laatste 730 dagen.
     """
 
     params = {
@@ -948,6 +948,11 @@ def verwerk_inbreng(
     return {
         "document_id": (
             document_id
+        ),
+        "documentnummer": (
+            document.get(
+                "DocumentNummer"
+            )
         ),
         "datum": document.get(
             "Datum"

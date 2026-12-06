@@ -1,11 +1,11 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-06T22:45:13.437680+00:00",
-  "aantal_matches": 569,
+  "bijgewerkt_op": "2026-12-06T23:00:32.595129+00:00",
+  "aantal_matches": 570,
   "samenvatting": {
     "beantwoord_exact": 552,
-    "beantwoord_vragenmatch": 17,
+    "beantwoord_vragenmatch": 18,
     "beantwoord_semantisch": 0
   },
   "matches": [
@@ -7234,6 +7234,311 @@
           "36740-XVII-1"
         ],
         "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "d7aa3e58-d906-4d91-8d2d-165f26338e43",
+      "verslag_document_id": "a1cfb5b5-b9d1-4465-9484-a6e710c58e70",
+      "status": "beantwoord_vragenmatch",
+      "methode": "vragenmatch",
+      "vastgesteld_op": "2026-12-06T23:00:32.595129+00:00",
+      "inbreng": {
+        "datum": "2025-06-16T00:00:00+02:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over de jaarverslagen 2024 (onderdeel Herstel Groningen) (Kamerstuk 36740-VII)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "177eb895-6307-4268-94f6-a0f80dc3e358",
+            "afkorting": "BiZa",
+            "naam": "vaste commissie voor Binnenlandse Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2025D29488",
+        "datum": "2025-06-23T00:00:00+02:00",
+        "titel": "Jaarverslag en slotwet Ministerie van Binnenlandse Zaken en Koninkrijksrelaties 2024 ",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. de jaarverslagen van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (Kamerstuk 36740-VII-1)"
+      },
+      "bewijs": {
+        "type": "vragenmatch",
+        "matchdrempel": 5,
+        "aantal_vraagmatches": 54,
+        "aantal_inbrengvragen": 59,
+        "aantal_verslagvragen": 59,
+        "kandidaatscore": 0.2096,
+        "vraagmatches": [
+          {
+            "inbreng_vraag_id": "I-Q002",
+            "verslag_vraag_id": "V-Q002",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q003",
+            "verslag_vraag_id": "V-Q003",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q004",
+            "verslag_vraag_id": "V-Q004",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q005",
+            "verslag_vraag_id": "V-Q005",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q006",
+            "verslag_vraag_id": "V-Q006",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q007",
+            "verslag_vraag_id": "V-Q007",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q008",
+            "verslag_vraag_id": "V-Q008",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q009",
+            "verslag_vraag_id": "V-Q009",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q010",
+            "verslag_vraag_id": "V-Q010",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q011",
+            "verslag_vraag_id": "V-Q011",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q012",
+            "verslag_vraag_id": "V-Q012",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q014",
+            "verslag_vraag_id": "V-Q014",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q015",
+            "verslag_vraag_id": "V-Q015",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q017",
+            "verslag_vraag_id": "V-Q017",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q018",
+            "verslag_vraag_id": "V-Q018",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q019",
+            "verslag_vraag_id": "V-Q019",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q020",
+            "verslag_vraag_id": "V-Q020",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q021",
+            "verslag_vraag_id": "V-Q021",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q022",
+            "verslag_vraag_id": "V-Q022",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q023",
+            "verslag_vraag_id": "V-Q023",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q024",
+            "verslag_vraag_id": "V-Q024",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q026",
+            "verslag_vraag_id": "V-Q026",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q027",
+            "verslag_vraag_id": "V-Q027",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q028",
+            "verslag_vraag_id": "V-Q028",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q029",
+            "verslag_vraag_id": "V-Q029",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q030",
+            "verslag_vraag_id": "V-Q030",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q031",
+            "verslag_vraag_id": "V-Q031",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q032",
+            "verslag_vraag_id": "V-Q032",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q033",
+            "verslag_vraag_id": "V-Q033",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q034",
+            "verslag_vraag_id": "V-Q034",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q035",
+            "verslag_vraag_id": "V-Q035",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q036",
+            "verslag_vraag_id": "V-Q036",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q037",
+            "verslag_vraag_id": "V-Q037",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q039",
+            "verslag_vraag_id": "V-Q039",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q040",
+            "verslag_vraag_id": "V-Q040",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q041",
+            "verslag_vraag_id": "V-Q041",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q042",
+            "verslag_vraag_id": "V-Q042",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q043",
+            "verslag_vraag_id": "V-Q043",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q044",
+            "verslag_vraag_id": "V-Q044",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q045",
+            "verslag_vraag_id": "V-Q045",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q046",
+            "verslag_vraag_id": "V-Q046",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q048",
+            "verslag_vraag_id": "V-Q048",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q050",
+            "verslag_vraag_id": "V-Q050",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q051",
+            "verslag_vraag_id": "V-Q051",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q052",
+            "verslag_vraag_id": "V-Q052",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q053",
+            "verslag_vraag_id": "V-Q053",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q054",
+            "verslag_vraag_id": "V-Q054",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q055",
+            "verslag_vraag_id": "V-Q055",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q057",
+            "verslag_vraag_id": "V-Q057",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q058",
+            "verslag_vraag_id": "V-Q058",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q059",
+            "verslag_vraag_id": "V-Q059",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q013",
+            "verslag_vraag_id": "V-Q013",
+            "score": 0.9732
+          },
+          {
+            "inbreng_vraag_id": "I-Q049",
+            "verslag_vraag_id": "V-Q049",
+            "score": 0.9731
+          },
+          {
+            "inbreng_vraag_id": "I-Q001",
+            "verslag_vraag_id": "V-Q001",
+            "score": 0.907
+          }
+        ]
       }
     },
     {

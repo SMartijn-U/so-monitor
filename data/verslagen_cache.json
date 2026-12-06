@@ -1,11 +1,11 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-06T17:31:29.031070+00:00",
+  "bijgewerkt_op": "2026-12-06T19:38:16.944055+00:00",
   "bewaarperiode_dagen": 730,
   "aantal_verslagen": 595,
   "samenvatting": {
-    "resolved_met_zaken": 580,
-    "verwerkt_zonder_zaken": 15,
+    "resolved_met_zaken": 579,
+    "verwerkt_zonder_zaken": 16,
     "onvolledig": 0
   },
   "verslagen": [
@@ -69134,8 +69134,22 @@
         {
           "kamerstuknummer": "22112-4012",
           "status": "resolved",
-          "resolutiepad": "fallback_zaak_volgnummer",
-          "documenten": [],
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "e82f9c9d-0d5e-4039-a628-94a39269762f",
+              "documentnummer": "2025D12686",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Voorstel Omnibus I (CSRD & CSDDD)",
+              "datum": "2025-03-24T00:00:00+01:00",
+              "vergaderjaar": "2024-2025",
+              "volgnummer": 4012,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null
+            }
+          ],
           "matches": [
             {
               "zaak_id": "4aa75155-c938-43d1-ab61-892e3f4118ad",
@@ -69148,16 +69162,14 @@
               "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
               "dossiernummer": 22112,
               "toevoeging": null,
-              "resolutiebron": "odata_dossier_en_volgnummer"
+              "document_id": "e82f9c9d-0d5e-4039-a628-94a39269762f",
+              "documentnummer": "2025D12686",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Fiche: Voorstel Omnibus I (CSRD & CSDDD)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
             }
           ],
-          "fouten": [
-            {
-              "stap": "documenten_van_dossier_ophalen",
-              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
-              "fout": "HTTPSConnectionPool(host='gegevensmagazijn.tweedekamer.nl', port=443): Read timed out. (read timeout=30)"
-            }
-          ]
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -74113,58 +74125,14 @@
       "kamerstuk_resoluties": [
         {
           "kamerstuknummer": "31765-869",
-          "status": "resolved",
-          "resolutiepad": "kamerstukdossier_document_zaak",
-          "documenten": [
-            {
-              "document_id": "4771808d-2509-4b12-97eb-d19f4b7d0125",
-              "documentnummer": "2024D34307",
-              "soort": "Verslag van een schriftelijk overleg",
-              "titel": "Kwaliteit van zorg ",
-              "onderwerp": "Verslag van een schriftelijk overleg over de rapporten transformatie passende zorg medisch specialistische bedrijven (Kamerstuk 31765-844)",
-              "datum": "2024-09-20T00:00:00+02:00",
-              "vergaderjaar": "2024-2025",
-              "volgnummer": 869,
-              "kamerstukdossier_id": "4e897532-2eb8-418e-9fae-f033c9eed743",
-              "dossiernummer": 31765,
-              "toevoeging": null
-            }
-          ],
-          "matches": [
-            {
-              "zaak_id": "a00aaa7b-2699-4c54-9e68-a53fd8734d92",
-              "zaaknummer": "2024Z13985",
-              "soort": "Brief regering",
-              "titel": "Kwaliteit van zorg ",
-              "onderwerp": "Antwoorden op vragen commissie over de rapporten transformatie passende zorg medisch specialistische bedrijven (Kamerstuk 31765-844)",
-              "vergaderjaar": "2024-2025",
-              "volgnummer": 869,
-              "kamerstukdossier_id": "4e897532-2eb8-418e-9fae-f033c9eed743",
-              "dossiernummer": 31765,
-              "toevoeging": null,
-              "document_id": "4771808d-2509-4b12-97eb-d19f4b7d0125",
-              "documentnummer": "2024D34307",
-              "documentsoort": "Verslag van een schriftelijk overleg",
-              "documentonderwerp": "Verslag van een schriftelijk overleg over de rapporten transformatie passende zorg medisch specialistische bedrijven (Kamerstuk 31765-844)",
-              "resolutiebron": "odata_document_en_zaakrelatie"
-            }
-          ],
-          "fouten": []
+          "status": "api_error",
+          "resolutiepad": "kamerstukdossier_zoeken",
+          "documenten": [],
+          "matches": [],
+          "fout": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
         }
       ],
-      "geagendeerde_zaken": [
-        {
-          "zaak_id": "a00aaa7b-2699-4c54-9e68-a53fd8734d92",
-          "zaaknummer": "2024Z13985",
-          "soort": "Brief regering",
-          "titel": "Kwaliteit van zorg ",
-          "onderwerp": "Antwoorden op vragen commissie over de rapporten transformatie passende zorg medisch specialistische bedrijven (Kamerstuk 31765-844)",
-          "vergaderjaar": "2024-2025",
-          "kamerstuknummers": [
-            "31765-869"
-          ]
-        }
-      ]
+      "geagendeerde_zaken": []
     },
     {
       "document_id": "f2d10c11-8f98-44ef-97b2-42b295bc4086",

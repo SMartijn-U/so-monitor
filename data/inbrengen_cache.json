@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-06T16:58:15.141016+00:00",
+  "bijgewerkt_op": "2026-12-06T18:56:00.292646+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_inbrengen": 52,
+  "aantal_inbrengen": 51,
   "inbrengen": [
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
@@ -796,47 +796,6 @@
               "commissie_id": "14cac666-51cb-4154-80da-9b0e2eeb5014",
               "naam": "vaste commissie voor Justitie en Veiligheid",
               "afkorting": "J&V",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "331588a1-7b7a-4558-ac38-737b1ef0bbef",
-      "documentnummer": "2026D55888",
-      "datum": "2026-11-05T00:00:00+01:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
-      "zaken": [
-        {
-          "zaak_id": "6945b521-fac1-4172-8bc1-36ff1a6c5df7",
-          "zaaknummer": "2026Z23335",
-          "soort": "Brief regering",
-          "titel": "Europese Raad",
-          "onderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
-          "gestart_op": "2026-10-28T00:00:00+01:00",
-          "vergaderjaar": "2026-2027",
-          "volgnummer": 2470,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "0eccfde6-9d74-4bf8-9fdb-9af73f6d8063",
-              "nummer": 21501,
-              "toevoeging": "20",
-              "titel": "Europese Raad",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "21501-20-2470"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "c58607ca-914d-4c14-b911-76ee39ca3dda",
-              "naam": "vaste commissie voor Europese Zaken",
-              "afkorting": "EU",
               "relatie": "Voortouwcommissie"
             }
           ]

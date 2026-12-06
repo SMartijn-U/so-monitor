@@ -276,6 +276,247 @@ jobs:
       - name: Build AI candidates
         run: python src/build_ai_candidates.py
 
+      - name: Debug candidate selection 2025D27945
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(
+              0,
+              str(
+                  Path("src").resolve()
+              ),
+          )
+
+          import build_ai_candidates as bac
+
+          INBRENG_ID = (
+              "d7aa3e58-d906-4d91-8d2d-"
+              "165f26338e43"
+          )
+          VERSLAG_ID = (
+              "a1cfb5b5-b9d1-4465-9484-"
+              "a6e710c58e70"
+          )
+          VERSLAG_NR = "2025D29488"
+
+          def laad(path):
+              return json.loads(
+                  Path(path).read_text(
+                      encoding="utf-8"
+                  )
+              )
+
+          matches = laad(
+              "data/matches.json"
+          )
+          verslagen = laad(
+              "data/verslagen_met_zaken.json"
+          )
+          ai_candidates = laad(
+              "data/ai_candidates.json"
+          )
+
+          matchrecord = next(
+              (
+                  item
+                  for item in matches
+                  if item.get(
+                      "inbreng_document_id"
+                  )
+                  == INBRENG_ID
+              ),
+              None,
+          )
+
+          verslagrecord = next(
+              (
+                  item
+                  for item in verslagen
+                  if (
+                      item.get(
+                          "document_id"
+                      )
+                      == VERSLAG_ID
+                      or item.get(
+                          "documentnummer"
+                      )
+                      == VERSLAG_NR
+                  )
+              ),
+              None,
+          )
+
+          kandidaatrecord = next(
+              (
+                  item
+                  for item in ai_candidates
+                  if item.get(
+                      "inbreng_document_id"
+                  )
+                  == INBRENG_ID
+              ),
+              None,
+          )
+
+          print("=" * 100)
+          print("MATCHRECORD")
+          print("=" * 100)
+          print(
+              json.dumps(
+                  matchrecord,
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          print()
+          print("=" * 100)
+          print("DOELVERSLAG")
+          print("=" * 100)
+          print(
+              json.dumps(
+                  {
+                      "document_id": (
+                          verslagrecord.get(
+                              "document_id"
+                          )
+                      ),
+                      "documentnummer": (
+                          verslagrecord.get(
+                              "documentnummer"
+                          )
+                      ),
+                      "datum": (
+                          verslagrecord.get(
+                              "datum"
+                          )
+                      ),
+                      "titel": (
+                          verslagrecord.get(
+                              "titel"
+                          )
+                      ),
+                      "onderwerp": (
+                          verslagrecord.get(
+                              "onderwerp"
+                          )
+                      ),
+                  },
+                  ensure_ascii=False,
+                  indent=2,
+              )
+              if verslagrecord
+              else "NIET GEVONDEN"
+          )
+
+          if (
+              matchrecord
+              and verslagrecord
+          ):
+              scores = bac.bereken_score(
+                  inbreng=matchrecord,
+                  verslag=verslagrecord,
+              )
+
+              print()
+              print("=" * 100)
+              print("SCORE JUISTE PAAR")
+              print("=" * 100)
+              print(
+                  json.dumps(
+                      scores,
+                      ensure_ascii=False,
+                      indent=2,
+                  )
+              )
+
+          print()
+          print("=" * 100)
+          print("GESELECTEERD KANDIDAATRECORD")
+          print("=" * 100)
+          print(
+              json.dumps(
+                  kandidaatrecord,
+                  ensure_ascii=False,
+                  indent=2,
+              )
+          )
+
+          if matchrecord:
+              alle_scores = []
+
+              for verslag in verslagen:
+                  if not bac.verslag_is_niet_eerder(
+                      inbreng=matchrecord,
+                      verslag=verslag,
+                  ):
+                      continue
+
+                  scores = bac.bereken_score(
+                      inbreng=matchrecord,
+                      verslag=verslag,
+                  )
+
+                  alle_scores.append(
+                      {
+                          "documentnummer": (
+                              verslag.get(
+                                  "documentnummer"
+                              )
+                          ),
+                          "document_id": (
+                              verslag.get(
+                                  "document_id"
+                              )
+                          ),
+                          "datum": verslag.get(
+                              "datum"
+                          ),
+                          "onderwerp": verslag.get(
+                              "onderwerp"
+                          ),
+                          "score": scores.get(
+                              "score"
+                          ),
+                          "containment": scores.get(
+                              "containment"
+                          ),
+                          "jaccard": scores.get(
+                              "jaccard"
+                          ),
+                          "sequence": scores.get(
+                              "sequence"
+                          ),
+                      }
+                  )
+
+              alle_scores.sort(
+                  key=lambda item: (
+                      -item["score"],
+                      item.get(
+                          "documentnummer"
+                      )
+                      or "",
+                  )
+              )
+
+              print()
+              print("=" * 100)
+              print("TOP 10 KANDIDATEN VOOR DEZE INBRENG")
+              print("=" * 100)
+              print(
+                  json.dumps(
+                      alle_scores[:10],
+                      ensure_ascii=False,
+                      indent=2,
+                  )
+              )
+
+          PY
+
       - name: Prepare AI documents
         run: python src/prepare_ai_documents.py
 

@@ -1530,6 +1530,11 @@ def print_resultaat(
     )
 
     log(
+        f"Matchdrempel    : "
+        f"{resultaat.get('matchdrempel')}"
+    )
+
+    log(
         f"Lokale paren    : "
         f"{resultaat.get('lokale_kandidaatparen')}"
     )
@@ -1692,11 +1697,44 @@ def main():
             f"{paar.get('verslag_onderwerp')}"
         )
 
+        effectieve_matchdrempel = paar.get(
+            "effectieve_matchdrempel",
+            matchdrempel,
+        )
+
+        if not isinstance(
+            effectieve_matchdrempel,
+            int,
+        ):
+            raise TypeError(
+                "effectieve_matchdrempel moet voor een "
+                "semantisch kandidaatpaar een geheel getal zijn."
+            )
+
+        if effectieve_matchdrempel < 1:
+            raise ValueError(
+                "effectieve_matchdrempel moet voor een "
+                "semantisch kandidaatpaar minimaal 1 zijn."
+            )
+
+        if effectieve_matchdrempel > matchdrempel:
+            raise ValueError(
+                "effectieve_matchdrempel mag niet hoger zijn "
+                "dan de algemene matchdrempel."
+            )
+
+        log(
+            f"Effectieve matchdrempel: "
+            f"{effectieve_matchdrempel}"
+        )
+
         try:
             resultaat = beoordeel_kandidaat(
                 client=client,
                 paar=paar,
-                matchdrempel=matchdrempel,
+                matchdrempel=(
+                    effectieve_matchdrempel
+                ),
             )
 
         except Exception as exc:
@@ -1756,7 +1794,7 @@ def main():
                 "provider": None,
                 "model": None,
                 "matchdrempel": (
-                    matchdrempel
+                    effectieve_matchdrempel
                 ),
                 "aantal_deterministische_matches": 0,
                 "aantal_semantische_matches": 0,

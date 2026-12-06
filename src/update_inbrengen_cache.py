@@ -10,7 +10,7 @@ CACHE_PATH = DATA_DIR / "inbrengen_cache.json"
 HISTORY_PATH = DATA_DIR / "match_history.json"
 
 CACHE_VERSIE = 1
-BEWAARDAGEN = 365
+BEWAARDAGEN = 730
 
 
 def load_json(path, required=True):

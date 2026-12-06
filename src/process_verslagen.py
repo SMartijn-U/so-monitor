@@ -3,6 +3,7 @@ from pathlib import Path
 
 from extract_kamerstuknummers import (
     extract_kamerstuknummers,
+    extract_documentkop_kamerstuknummer,
 )
 
 from extract_eerste_pagina import (
@@ -60,6 +61,18 @@ def extract_uit_metadata(verslag):
             tekst,
             context_hint=veldnaam,
         )
+
+        documentkop = (
+            extract_documentkop_kamerstuknummer(
+                tekst
+            )
+        )
+
+        if documentkop:
+            extracties.insert(
+                0,
+                documentkop
+            )
 
         for extractie in extracties:
             nummer = extractie.get(

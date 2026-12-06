@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-06T20:58:08.844879+00:00",
+  "bijgewerkt_op": "2026-12-06T22:26:30.132325+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_inbrengen": 51,
+  "aantal_inbrengen": 50,
   "inbrengen": [
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
@@ -1862,47 +1862,6 @@
               "commissie_id": "b18e6abf-15b8-445f-a177-e1823ee63424",
               "naam": "vaste commissie voor Sociale Zaken en Werkgelegenheid",
               "afkorting": "SZW",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "3abb2681-65b3-4f14-b073-68a5ab9afdf5",
-      "documentnummer": "2025D29075",
-      "datum": "2025-06-19T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Voorstel van Rijkswet van het lid Taverne tot wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen",
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de Evaluatie Rijkswet houdende wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen (Kamerstuk 34158-(R2048)-13)",
-      "zaken": [
-        {
-          "zaak_id": "be6a460c-2f31-41ff-8b38-3107c0441c65",
-          "zaaknummer": "2024Z18489",
-          "soort": "Brief regering",
-          "titel": "Voorstel van Rijkswet van het lid Taverne tot wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen",
-          "onderwerp": "Evaluatie Rijkswet houdende wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen (Kamerstuk 34158-(R2048))",
-          "gestart_op": "2024-11-14T00:00:00+01:00",
-          "vergaderjaar": "2024-2025",
-          "volgnummer": 13,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "cc5912cc-eb31-4844-bb29-ef886ca11b8d",
-              "nummer": 34158,
-              "toevoeging": "(R2048)",
-              "titel": "Voorstel van Rijkswet van het lid Taverne tot wijziging van de Rijkswet goedkeuring en bekendmaking verdragen in verband met het informeren van de Staten-Generaal over een ieder verbindende bepalingen van verdragen",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "34158-(R2048)-13"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
-              "naam": "vaste commissie voor Buitenlandse Zaken",
-              "afkorting": "BuZa",
               "relatie": "Voortouwcommissie"
             }
           ]

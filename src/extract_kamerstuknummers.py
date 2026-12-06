@@ -40,6 +40,14 @@ TOEVOEGING_DEEL = r"[A-Za-z0-9]+"
 # Volgnummer bestaat uit cijfers.
 VOLGNUMMER_DEEL = r"\d+"
 
+# In Kamerstukken komen verschillende visuele streeptekens voor:
+#
+# -
+# –
+# —
+#
+# Voor nummerherkenning behandelen we die als equivalent.
+STREEP_DEEL = r"[-–—]"
 
 # ============================================================
 # Patronen met expliciet het woord Kamerstuk
@@ -85,7 +93,7 @@ PATROON_KAMERSTUK_TOEVOEGING_NR = re.compile(
     \bKamerstuk
     \s+
     (?P<dossier>{DOSSIER_DEEL})
-    \s*-\s*
+    \s*{STREEP_DEEL}\s*
     (?P<toevoeging>{TOEVOEGING_DEEL})
     \s*,?\s*
     (?:
@@ -113,10 +121,10 @@ PATROON_KAMERSTUK_STREEPJES = re.compile(
     \bKamerstuk
     \s+
     (?P<dossier>{DOSSIER_DEEL})
-    \s*-\s*
+    \s*{STREEP_DEEL}\s*
     (?:
         (?P<toevoeging>{TOEVOEGING_DEEL})
-        \s*-\s*
+        \s*{STREEP_DEEL}\s*
     )?
     (?P<volgnummer>{VOLGNUMMER_DEEL})
     \b
@@ -143,10 +151,10 @@ PATROON_ZELFSTANDIG_TUSSEN_HAAKJES = re.compile(
     \(
     \s*
     (?P<dossier>{DOSSIER_DEEL})
-    \s*-\s*
+    \s*{STREEP_DEEL}\s*
     (?:
         (?P<toevoeging>{TOEVOEGING_DEEL})
-        \s*-\s*
+        \s*{STREEP_DEEL}\s*
     )?
     (?P<volgnummer>{VOLGNUMMER_DEEL})
     \s*
@@ -492,6 +500,154 @@ def maak_regelvensters(tekst, maximaal_regels=3):
             )
 
     return vensters
+
+def extract_documentkop_kamerstuknummer(
+    tekst,
+):
+    """
+    Herkent het Kamerstuknummer van het document zelf uit de
+    standaard documentkop op pagina 1.
+
+    Voorbeeld:
+
+        21 501-08 Milieuraad
+        ...
+        Nr. 1042 VERSLAG VAN EEN SCHRIFTELIJK OVERLEG
+
+    wordt:
+
+        21501-08-1042
+
+    Deze extractor is bewust streng:
+    - alleen het eerste deel van pagina 1 wordt bekeken;
+    - het dossiernummer moet op een afzonderlijke kopregel
+      beginnen;
+    - daarna moet een regel met 'Nr.' of 'Nummer' volgen.
+
+    Daardoor koppelen we niet willekeurig een dossiernummer
+    uit de lopende tekst aan een later volgnummer.
+    """
+
+    if not tekst:
+        return None
+
+    regels = [
+        regel.strip()
+        for regel in str(
+            tekst
+        ).splitlines()
+        if regel.strip()
+    ]
+
+    # De Kamerstukkop hoort vroeg in pagina 1 te staan.
+    regels = regels[:25]
+
+    dossier_patronen = re.compile(
+        rf"""
+        ^
+        (?P<dossier>{DOSSIER_DEEL})
+        (?:
+            \s*{STREEP_DEEL}\s*
+            (?P<toevoeging>{TOEVOEGING_DEEL})
+        )?
+        (?:\s+.*)?
+        $
+        """,
+        re.IGNORECASE | re.VERBOSE,
+    )
+
+    nummer_patronen = re.compile(
+        rf"""
+        ^
+        (?:
+            nr\.?
+            |
+            nummer
+        )
+        \s*
+        (?P<volgnummer>{VOLGNUMMER_DEEL})
+        \b
+        """,
+        re.IGNORECASE | re.VERBOSE,
+    )
+
+    for dossier_index, regel in enumerate(
+        regels
+    ):
+        dossier_match = (
+            dossier_patronen.search(
+                regel
+            )
+        )
+
+        if not dossier_match:
+            continue
+
+        # Zoek alleen kort ná de dossierregel naar "Nr. xxxx".
+        # De speling is nodig vanwege kopregels en witruimte
+        # in geëxtraheerde PDF's.
+        einde = min(
+            len(regels),
+            dossier_index + 8,
+        )
+
+        for nummer_regel in regels[
+            dossier_index + 1:einde
+        ]:
+            nummer_match = (
+                nummer_patronen.search(
+                    nummer_regel
+                )
+            )
+
+            if not nummer_match:
+                continue
+
+            kamerstuknummer = (
+                maak_kamerstuknummer(
+                    dossier=(
+                        dossier_match.group(
+                            "dossier"
+                        )
+                    ),
+                    toevoeging=(
+                        dossier_match.group(
+                            "toevoeging"
+                        )
+                    ),
+                    volgnummer=(
+                        nummer_match.group(
+                            "volgnummer"
+                        )
+                    ),
+                )
+            )
+
+            if not kamerstuknummer:
+                continue
+
+            return {
+                "kamerstuknummer": (
+                    kamerstuknummer
+                ),
+                "originele_tekst": (
+                    f"{regel} | "
+                    f"{nummer_regel}"
+                ),
+                "context": (
+                    "documentkop"
+                ),
+                "automatisch_geagendeerd": True,
+                "patroon": (
+                    "documentkop_kamerstuknummer"
+                ),
+                "bronregels": [
+                    regel,
+                    nummer_regel,
+                ],
+            }
+
+    return None
 
 def extract_kamerstuknummers(
     tekst,

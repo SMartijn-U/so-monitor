@@ -377,6 +377,9 @@ def match_inbreng(
         "inbreng_document_id": inbreng.get(
             "document_id"
         ),
+        "inbreng_documentnummer": inbreng.get(
+            "documentnummer"
+        ),
         "inbreng_datum": inbreng.get(
             "datum"
         ),
@@ -422,6 +425,9 @@ def maak_openstaand_record(match):
     return {
         "inbreng_document_id": match.get(
             "inbreng_document_id"
+        ),
+        "inbreng_documentnummer": match.get(
+            "inbreng_documentnummer"
         ),
         "inbreng_datum": match.get(
             "inbreng_datum"

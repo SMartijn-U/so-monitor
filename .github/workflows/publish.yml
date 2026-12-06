@@ -84,6 +84,8 @@ jobs:
       # ======================================================
 
       - name: Get inbrengen
+        env:
+          FORCE_FULL_REFRESH: "true"
         run: python src/get_inbrengen.py
 
       - name: Filter active inbrengen
@@ -118,6 +120,245 @@ jobs:
 
       - name: Process verslagen
         run: python src/process_verslagen.py
+
+      - name: Resolve verslagen
+        run: python src/resolve_verslagen.py
+
+      - name: Update verslagen cache
+        run: python src/update_verslagen_cache.py
+
+      - name: Debug 2026D55888 versus 2026D56754
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          INBRENG_NR = "2026D55888"
+          VERSLAG_NR = "2026D56754"
+
+          bestanden = [
+              "data/inbrengen.json",
+              "data/inbrengen_actief.json",
+              "data/inbrengen_met_tekstnummers.json",
+              "data/inbrengen_definitief.json",
+              "data/verslagen.json",
+              "data/verslagen_verwerkt.json",
+              "data/verslagen_met_zaken.json",
+              "data/matches.json",
+              "data/ai_candidates.json",
+              "data/ai_documents.json",
+              "data/question_sets.json",
+              "data/semantic_matches.json",
+              "data/final_matches.json",
+              "data/openstaande_overleggen.json",
+              "data/match_history.json",
+          ]
+
+          def laad(path):
+              p = Path(path)
+
+              if not p.exists():
+                  print()
+                  print("=" * 100)
+                  print(path)
+                  print("BESTAND ONTBREEKT")
+                  return None
+
+              return json.loads(
+                  p.read_text(
+                      encoding="utf-8"
+                  )
+              )
+
+          def bevat_nummer(obj, nummer):
+              try:
+                  tekst = json.dumps(
+                      obj,
+                      ensure_ascii=False,
+                  )
+              except TypeError:
+                  return False
+
+              return nummer in tekst
+
+          def zoek_records(data, nummer):
+              resultaten = []
+
+              if isinstance(data, list):
+                  for item in data:
+                      if bevat_nummer(
+                          item,
+                          nummer,
+                      ):
+                          resultaten.append(
+                              item
+                          )
+
+              elif isinstance(data, dict):
+                  # Zoek eerst in bekende lijstvelden.
+                  for veld in (
+                      "inbrengen",
+                      "verslagen",
+                      "matches",
+                      "paren",
+                      "resultaten",
+                  ):
+                      waarde = data.get(
+                          veld
+                      )
+
+                      if not isinstance(
+                          waarde,
+                          list,
+                      ):
+                          continue
+
+                      for item in waarde:
+                          if bevat_nummer(
+                              item,
+                              nummer,
+                          ):
+                              resultaten.append(
+                                  item
+                              )
+
+                  # Als niets gevonden is, controleer het
+                  # volledige object zelf.
+                  if (
+                      not resultaten
+                      and bevat_nummer(
+                          data,
+                          nummer,
+                      )
+                  ):
+                      resultaten.append(
+                          data
+                      )
+
+              return resultaten
+
+          def compacte_weergave(record):
+              if not isinstance(
+                  record,
+                  dict,
+              ):
+                  print(
+                      repr(record)[:2000]
+                  )
+                  return
+
+              interessante_velden = [
+                  "document_id",
+                  "documentnummer",
+                  "datum",
+                  "soort",
+                  "titel",
+                  "onderwerp",
+                  "status",
+                  "definitieve_status",
+                  "matchmethode",
+                  "kamerstuknummers_tekst",
+                  "kamerstukkandidaten",
+                  "kamerstuk_resoluties",
+                  "geagendeerde_zaken",
+                  "zaken",
+                  "match",
+                  "inbreng_document_id",
+                  "verslag_document_id",
+                  "verslag_documentnummer",
+                  "inbreng_onderwerp",
+                  "verslag_onderwerp",
+                  "letterlijke_matches",
+                  "aantal_letterlijke_matches",
+                  "semantische_matches",
+                  "aantal_matches_totaal",
+              ]
+
+              compact = {
+                  veld: record.get(
+                      veld
+                  )
+                  for veld in interessante_velden
+                  if veld in record
+              }
+
+              print(
+                  json.dumps(
+                      compact,
+                      ensure_ascii=False,
+                      indent=2,
+                  )[:12000]
+              )
+
+          for bestand in bestanden:
+              print()
+              print("=" * 100)
+              print(bestand)
+              print("=" * 100)
+
+              data = laad(
+                  bestand
+              )
+
+              if data is None:
+                  continue
+
+              for nummer in (
+                  INBRENG_NR,
+                  VERSLAG_NR,
+              ):
+                  resultaten = zoek_records(
+                      data,
+                      nummer,
+                  )
+
+                  print()
+                  print(
+                      f"{nummer}: "
+                      f"{len(resultaten)} record(s)"
+                  )
+
+                  for index, record in enumerate(
+                      resultaten[:3],
+                      start=1,
+                  ):
+                      print(
+                          f"--- resultaat {index} ---"
+                      )
+
+                      compacte_weergave(
+                          record
+                      )
+          PY
+
+      # ======================================================
+      # DETERMINISTISCHE MATCHING
+      # ======================================================
+
+      - name: Match written consultations
+        run: python src/match_overleggen.py
+
+      # ======================================================
+      # VERVOLGMATCHING VIA VRAGEN
+      # ======================================================
+
+      - name: Build AI candidates
+        run: python src/build_ai_candidates.py
+
+      - name: Prepare AI documents
+        run: python src/prepare_ai_documents.py
+
+      - name: Build question sets
+        run: python src/build_question_sets.py
+
+      - name: Semantic question matching
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python -u src/semantic_question_matcher.py
+
+      - name: Finalize matches
+        run: python src/finalize_matches.py
 
       - name: Debug processed report 2026D56754
         run: |
@@ -303,228 +544,6 @@ jobs:
           )
           PY
 
-      - name: Resolve verslagen
-        run: python src/resolve_verslagen.py
-
-      - name: Update verslagen cache
-        run: python src/update_verslagen_cache.py
-
-      - name: Debug 2026D55888 versus 2026D56754
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          INBRENG_NR = "2026D55888"
-          VERSLAG_NR = "2026D56754"
-
-          bestanden = [
-              "data/inbrengen.json",
-              "data/inbrengen_actief.json",
-              "data/inbrengen_met_tekstnummers.json",
-              "data/inbrengen_definitief.json",
-              "data/verslagen.json",
-              "data/verslagen_met_zaken.json",
-              "data/match_history.json",
-          ]
-
-          def laad(path):
-              p = Path(path)
-
-              if not p.exists():
-                  print()
-                  print("=" * 100)
-                  print(path)
-                  print("BESTAND ONTBREEKT")
-                  return None
-
-              return json.loads(
-                  p.read_text(
-                      encoding="utf-8"
-                  )
-              )
-
-          def bevat_nummer(obj, nummer):
-              try:
-                  tekst = json.dumps(
-                      obj,
-                      ensure_ascii=False,
-                  )
-              except TypeError:
-                  return False
-
-              return nummer in tekst
-
-          def zoek_records(data, nummer):
-              resultaten = []
-
-              if isinstance(data, list):
-                  for item in data:
-                      if bevat_nummer(
-                          item,
-                          nummer,
-                      ):
-                          resultaten.append(
-                              item
-                          )
-
-              elif isinstance(data, dict):
-                  # Zoek eerst in bekende lijstvelden.
-                  for veld in (
-                      "inbrengen",
-                      "verslagen",
-                      "matches",
-                      "paren",
-                      "resultaten",
-                  ):
-                      waarde = data.get(
-                          veld
-                      )
-
-                      if not isinstance(
-                          waarde,
-                          list,
-                      ):
-                          continue
-
-                      for item in waarde:
-                          if bevat_nummer(
-                              item,
-                              nummer,
-                          ):
-                              resultaten.append(
-                                  item
-                              )
-
-                  # Als niets gevonden is, controleer het
-                  # volledige object zelf.
-                  if (
-                      not resultaten
-                      and bevat_nummer(
-                          data,
-                          nummer,
-                      )
-                  ):
-                      resultaten.append(
-                          data
-                      )
-
-              return resultaten
-
-          def compacte_weergave(record):
-              if not isinstance(
-                  record,
-                  dict,
-              ):
-                  print(
-                      repr(record)[:2000]
-                  )
-                  return
-
-              interessante_velden = [
-                  "document_id",
-                  "documentnummer",
-                  "datum",
-                  "soort",
-                  "titel",
-                  "onderwerp",
-                  "status",
-                  "definitieve_status",
-                  "matchmethode",
-                  "kamerstuknummers_tekst",
-                  "kamerstukkandidaten",
-                  "kamerstuk_resoluties",
-                  "geagendeerde_zaken",
-                  "zaken",
-                  "match",
-              ]
-
-              compact = {
-                  veld: record.get(
-                      veld
-                  )
-                  for veld in interessante_velden
-                  if veld in record
-              }
-
-              print(
-                  json.dumps(
-                      compact,
-                      ensure_ascii=False,
-                      indent=2,
-                  )[:12000]
-              )
-
-          for bestand in bestanden:
-              print()
-              print("=" * 100)
-              print(bestand)
-              print("=" * 100)
-
-              data = laad(
-                  bestand
-              )
-
-              if data is None:
-                  continue
-
-              for nummer in (
-                  INBRENG_NR,
-                  VERSLAG_NR,
-              ):
-                  resultaten = zoek_records(
-                      data,
-                      nummer,
-                  )
-
-                  print()
-                  print(
-                      f"{nummer}: "
-                      f"{len(resultaten)} record(s)"
-                  )
-
-                  for index, record in enumerate(
-                      resultaten[:3],
-                      start=1,
-                  ):
-                      print(
-                          f"--- resultaat {index} ---"
-                      )
-
-                      compacte_weergave(
-                          record
-                      )
-          PY
-
-      # ======================================================
-      # DETERMINISTISCHE MATCHING
-      # ======================================================
-
-      - name: Match written consultations
-        run: python src/match_overleggen.py
-
-      # ======================================================
-      # VERVOLGMATCHING VIA VRAGEN
-      # ======================================================
-
-      - name: Build AI candidates
-        run: python src/build_ai_candidates.py
-
-      - name: Prepare AI documents
-        run: python src/prepare_ai_documents.py
-
-      - name: Build question sets
-        run: python src/build_question_sets.py
-
-      - name: Semantic question matching
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PYTHONUNBUFFERED: "1"
-        run: python -u src/semantic_question_matcher.py
-
-      - name: Finalize matches
-        run: python src/finalize_matches.py
-
       - name: Generate dashboard data
         run: python src/generate_dashboard_data.py
 
@@ -565,16 +584,24 @@ jobs:
         with:
           name: schriftelijke-overleggen-diagnostics
           path: |
+            data/inbrengen.json
+            data/inbrengen_actief.json
+            data/inbrengen_met_tekstnummers.json
             data/inbrengen_definitief.json
+            data/verslagen.json
+            data/verslagen_verwerkt.json
             data/verslagen_met_zaken.json
             data/matches.json
             data/openstaande_inbrengen.json
             data/ai_candidates.json
             data/ai_documents.json
             data/question_sets.json
-            data/match_history.json
-            data/verslagen_cache.json
             data/semantic_matches.json
+            data/final_matches.json
+            data/openstaande_overleggen.json
+            data/match_history.json
+            data/inbrengen_cache.json
+            data/verslagen_cache.json
             data/dashboard-data.json
             docs/index.html
             docs/dashboard-data.json

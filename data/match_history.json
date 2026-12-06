@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-05T14:33:02.417030+00:00",
-  "aantal_matches": 297,
+  "bijgewerkt_op": "2026-12-06T10:07:15.028861+00:00",
+  "aantal_matches": 299,
   "samenvatting": {
-    "beantwoord_exact": 286,
+    "beantwoord_exact": 288,
     "beantwoord_vragenmatch": 11,
     "beantwoord_semantisch": 0
   },
@@ -8756,6 +8756,44 @@
       }
     },
     {
+      "inbreng_document_id": "c1e2d05f-66b0-4747-aed7-2d2a96e34a0d",
+      "verslag_document_id": "bfd43e9b-6e16-4031-8af7-650a3a14e11e",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-06T10:07:15.028861+00:00",
+      "inbreng": {
+        "datum": "2026-07-14T00:00:00+02:00",
+        "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+        "onderwerp": "Inbreng verslag schriftelijk overleg over o.a. de geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+            "afkorting": "I&W",
+            "naam": "vaste commissie voor Infrastructuur en Waterstaat"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D37311",
+        "datum": "2026-07-22T00:00:00+02:00",
+        "titel": "Milieuraad",
+        "onderwerp": "Verslag van een schriftelijk overleg o.a. de geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "aa4af5f1-c76f-4dbc-8949-fc6536fa7037"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z16118"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-08-1041"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
       "inbreng_document_id": "4fd4b69c-2419-4d98-a5f8-b75404d65dea",
       "verslag_document_id": "036555b6-a056-4928-ab33-f3a7d74c2661",
       "status": "beantwoord_exact",
@@ -8789,6 +8827,44 @@
         ],
         "matchende_kamerstuknummers": [
           "36700-17"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "4b923343-b043-43ac-b07d-66f2e4bd0aa6",
+      "verslag_document_id": "91ccb490-361c-4739-9633-144055c1d2ab",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-06T10:07:15.028861+00:00",
+      "inbreng": {
+        "datum": "2026-07-20T00:00:00+02:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over de geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+            "afkorting": "LVVN",
+            "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D37317",
+        "datum": "2026-07-23T00:00:00+02:00",
+        "titel": "Landbouw- en Visserijraad",
+        "onderwerp": "Verslag van een schriftelijk overleg over de geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "0e05d235-c17c-46c5-89dd-7a6aeb37dab1"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z16239"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-32-1827"
         ],
         "aantal_exacte_antwoorden": 1
       }

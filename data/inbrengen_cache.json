@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-05T14:05:06.417786+00:00",
+  "bijgewerkt_op": "2026-12-06T09:47:41.781049+00:00",
   "bewaarperiode_dagen": 365,
-  "aantal_inbrengen": 47,
+  "aantal_inbrengen": 46,
   "inbrengen": [
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
@@ -1776,46 +1776,6 @@
               "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
               "naam": "vaste commissie voor Digitale Zaken",
               "afkorting": "DiZa",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "bac9e6b1-088d-401f-92ce-e5f3a73d5140",
-      "datum": "2026-04-16T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Herziening Zorgstelsel",
-      "onderwerp": "Inbreng verslag schriftelijk overleg over 'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa)(Kamerstuk 29689-1327) ",
-      "zaken": [
-        {
-          "zaak_id": "e62eefbf-0e88-41e4-af1e-e4dd864caa11",
-          "zaaknummer": "2026Z06759",
-          "soort": "Brief regering",
-          "titel": "Herziening Zorgstelsel",
-          "onderwerp": "'Samenvattend rapport Zorgverzekeringswet 2025' van de Nederlandse Zorgautoriteit (NZa) ",
-          "gestart_op": "2026-04-01T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 1327,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "ff16d5db-669f-4a18-b1ed-ad919e2bdd6a",
-              "nummer": 29689,
-              "toevoeging": null,
-              "titel": "Herziening Zorgstelsel",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "29689-1327"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
-              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
-              "afkorting": "VWS",
               "relatie": "Voortouwcommissie"
             }
           ]

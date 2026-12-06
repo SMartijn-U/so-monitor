@@ -1,11 +1,11 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-05T14:24:12.841321+00:00",
+  "bijgewerkt_op": "2026-12-06T10:02:23.376210+00:00",
   "bewaarperiode_dagen": 365,
   "aantal_verslagen": 310,
   "samenvatting": {
-    "resolved_met_zaken": 295,
-    "verwerkt_zonder_zaken": 15,
+    "resolved_met_zaken": 298,
+    "verwerkt_zonder_zaken": 12,
     "onvolledig": 0
   },
   "verslagen": [
@@ -8801,7 +8801,14 @@
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2026–2027\n\n\n\n21 501-28                         Defensieraad\n\n\n\n\n\n\n\n\n\nNr. 312                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 24 september 2026\n\n                                            De vaste commissie voor Defensie heeft een aantal vragen en opmer-\n                                            kingen voorgelegd aan de Minister van Defensie over de brief van\n                                            21 september 2026 over de Raad Buitenlandse Zaken Defensie van\n                                            28 september 2026 (Kamerstuk 21501–28, nr. 311).\n\n                                            De vragen en opmerkingen zijn op 21 september 2026 aan de Minister van\n                                            Defensie voorgelegd. Bij brief van 24 september 2026 zijn de vragen\n                                            beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Paternotte\n\n                                            Adjunct-griffier van de commissie,\n                                            Manten\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-28-312\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2026–2027, 21 501-28, nr. 312                      1",
         "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-28-311",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21501–28, nr. 311"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -10092,7 +10099,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2026–2027\n\n\n\n29 689                                      Herziening Zorgstelsel\n\n\n\n\n\n\n\n\n\nNr. 1359                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 15 september 2026\n\n                                            De vaste commissie voor Volksgezondheid, Welzijn en Sport heeft een\n                                            aantal vragen en opmerkingen voorgelegd aan de Minister van Volksge-\n                                            zondheid, Welzijn en Sport over de voorhang wijziging van het Besluit\n                                            zorgverzekering in verband met de risicoverevening 2025, 2026 en 2027\n                                            (Kamerstuk 29 689–1356)\n\n                                            De vragen en opmerkingen zijn op 7 september 2026 aan de Minister van\n                                            Volksgezondheid, Welzijn en Sport voorgelegd. Bij brief van 15 september\n                                            2026 zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Mohandis\n\n                                            Adjunct-griffier van de commissie,\n                                            Heller\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-29689-1359\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2026–2027, 29 689, nr. 1359                         1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "29689-1356",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 29 689–1356"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -10100,7 +10114,8 @@
         {
           "kamerstuknummer": "29689-1356",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -10193,6 +10208,18 @@
             "gevonden_via": "eerste_pagina",
             "context": "hoofdtekst",
             "originele_tekst": "Kamerstuk 21 501-33-1239"
+          },
+          {
+            "kamerstuknummer": "22112-4387",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 22112– 4387"
+          },
+          {
+            "kamerstuknummer": "22112-4386",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 22112–4386"
           }
         ],
         "contextuele_verwijzingen": [
@@ -10201,6 +10228,12 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-33-1236"
+          },
+          {
+            "kamerstuknummer": "22112-4387",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 22112– 4387"
           }
         ],
         "fout": null
@@ -10212,10 +10245,24 @@
             "onderwerp",
             "eerste_pagina"
           ]
+        },
+        {
+          "kamerstuknummer": "22112-4387",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "22112-4386",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-33-1239"
+        "21501-33-1239",
+        "22112-4387",
+        "22112-4386"
       ],
       "kamerstuk_resoluties": [
         {
@@ -10257,6 +10304,86 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "22112-4387",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "74967b71-e17a-436f-bb2e-53216990370d",
+              "documentnummer": "2026D31213",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Verordening multimodale boekingen / MDMS",
+              "datum": "2026-06-19T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4387,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "b4eac0db-bd3c-4438-81a4-ad1430d824dc",
+              "zaaknummer": "2026Z13927",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Verordening multimodale boekingen / MDMS",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4387,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null,
+              "document_id": "74967b71-e17a-436f-bb2e-53216990370d",
+              "documentnummer": "2026D31213",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Fiche: Verordening multimodale boekingen / MDMS",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "22112-4386",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "7da4d1c0-de71-48ca-9235-e6560afd69f2",
+              "documentnummer": "2026D31208",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Verordening trein ticketverkoop (RTR); herziening Verordening passagiersrechten spoor (herziening RPRR)",
+              "datum": "2026-06-19T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4386,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "e34df103-d457-4e96-a166-ca2382d0b987",
+              "zaaknummer": "2026Z13924",
+              "soort": "Brief regering",
+              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+              "onderwerp": "Fiche: Verordening trein ticketverkoop (RTR); herziening Verordening passagiersrechten spoor (herziening RPRR)",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 4386,
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "dossiernummer": 22112,
+              "toevoeging": null,
+              "document_id": "7da4d1c0-de71-48ca-9235-e6560afd69f2",
+              "documentnummer": "2026D31208",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Fiche: Verordening trein ticketverkoop (RTR); herziening Verordening passagiersrechten spoor (herziening RPRR)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -10269,6 +10396,28 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-33-1239"
+          ]
+        },
+        {
+          "zaak_id": "b4eac0db-bd3c-4438-81a4-ad1430d824dc",
+          "zaaknummer": "2026Z13927",
+          "soort": "Brief regering",
+          "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+          "onderwerp": "Fiche: Verordening multimodale boekingen / MDMS",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "22112-4387"
+          ]
+        },
+        {
+          "zaak_id": "e34df103-d457-4e96-a166-ca2382d0b987",
+          "zaaknummer": "2026Z13924",
+          "soort": "Brief regering",
+          "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+          "onderwerp": "Fiche: Verordening trein ticketverkoop (RTR); herziening Verordening passagiersrechten spoor (herziening RPRR)",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "22112-4386"
           ]
         }
       ]
@@ -10287,14 +10436,147 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-08                         Milieuraad\n\n\n\n\n\n\n\n\n\nNr. 1045                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 10 september 2026\n\n                                            De vaste commissie voor Europese zaken heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Economische Zaken en\n                                            Klimaat over de brief van 2 september 2026 over de geannoteerde agenda\n                                            informele Raad Algemene Zaken – Cohesie 14–15 september Dublin\n                                            (Kamerstuk 21501–08–1043) en over de brief van 15 juni 2026 over het\n                                            verslag informele Raad Algemene Zaken – Cohesie 4–5 juni 2026\n                                            (21501–08–1034).\n\n                                            De vragen en opmerkingen zijn op 7 september 2026 aan de Minister van\n                                            Economische Zaken en Klimaat voorgelegd. Bij brief van 10 september\n                                            2026 zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Van Meetelen\n\n                                            Adjunct-griffier van de commissie,\n                                            Moonen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-08-1045\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-08, nr. 1045                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-08-1043",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–08–1043"
+          },
+          {
+            "kamerstuknummer": "21501-08-1034",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "(21501–08–1034)"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
-      "kamerstukkandidaten": [],
-      "geagendeerde_kamerstuknummers": [],
-      "kamerstuk_resoluties": [],
-      "geagendeerde_zaken": []
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-08-1043",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-08-1034",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-08-1043",
+        "21501-08-1034"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-08-1043",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "298584a7-05c2-4c57-9e34-8b627c9df731",
+              "documentnummer": "2026D40440",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde agenda informele Raad Algemene Zaken - Cohesie 14-15 september Dublin",
+              "datum": "2026-09-02T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1043,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "37386629-7d6e-4e74-be65-374dd569ead6",
+              "zaaknummer": "2026Z17709",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde agenda informele Raad Algemene Zaken - Cohesie 14-15 september Dublin",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1043,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08",
+              "document_id": "298584a7-05c2-4c57-9e34-8b627c9df731",
+              "documentnummer": "2026D40440",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda informele Raad Algemene Zaken - Cohesie 14-15 september Dublin",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-08-1034",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "1e610514-03d8-4f39-be06-9938bf654769",
+              "documentnummer": "2026D29553",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Verslag informele Raad Algemene Zaken - Cohesie 4-5 juni 2026",
+              "datum": "2026-06-15T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1034,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "17573943-5ff6-4a05-9bde-117d31fc5292",
+              "zaaknummer": "2026Z13076",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Verslag informele Raad Algemene Zaken - Cohesie 4-5 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1034,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08",
+              "document_id": "1e610514-03d8-4f39-be06-9938bf654769",
+              "documentnummer": "2026D29553",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag informele Raad Algemene Zaken - Cohesie 4-5 juni 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "37386629-7d6e-4e74-be65-374dd569ead6",
+          "zaaknummer": "2026Z17709",
+          "soort": "Brief regering",
+          "titel": "Milieuraad",
+          "onderwerp": "Geannoteerde agenda informele Raad Algemene Zaken - Cohesie 14-15 september Dublin",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-08-1043"
+          ]
+        },
+        {
+          "zaak_id": "17573943-5ff6-4a05-9bde-117d31fc5292",
+          "zaaknummer": "2026Z13076",
+          "soort": "Brief regering",
+          "titel": "Milieuraad",
+          "onderwerp": "Verslag informele Raad Algemene Zaken - Cohesie 4-5 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-08-1034"
+          ]
+        }
+      ]
     },
     {
       "document_id": "0ea87dc4-54fe-43ad-9d2b-37760cf8070e",
@@ -10320,7 +10602,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                   2\n\n\nVergaderjaar 2025–2026\n\n\n\n22 112                                    Nieuwe Commissievoorstellen en initiatieven\n                                          van de lidstaten van de Europese Unie\n\n\n\n\n\n\n\n\n\nNr. 4431                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                          Vastgesteld 10 september 2026\n\n                                          De vaste commissie voor Europese Zaken heeft een aantal vragen en\n                                          opmerkingen voorgelegd aan de Minister van Economische Zaken en\n                                          Klimaat over de brief van 15 juli 2026 inzake het Fiche: Mededeling Betere\n                                          Regelgeving (Kamerstuk 22 112–4364).\n\n                                          De vragen en opmerkingen zijn op 13 augustus 2026 aan de Minister van\n                                          Buitenlandse Zaken voorgelegd. Bij brief van 10 september 2026 zijn de\n                                          vragen beantwoord door de Minister van Economische Zaken en Klimaat.\n\n                                          De voorzitter van de commissie,\n                                          Van Meetelen\n\n                                          Adjunct-griffier van de commissie,\n                                          Moonen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-22112-4431\nISSN 0921 - 7371\n’s-Gravenhage 2026                        Tweede Kamer, vergaderjaar 2025–2026, 22 112, nr. 4431                         1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "22112-4364",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 22 112–4364"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -10328,7 +10617,8 @@
         {
           "kamerstuknummer": "22112-4364",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -10512,6 +10802,12 @@
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                            Zaken\n\n\n\n\n\n\n\n\n\nNr. 3473                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 9 september 2026\n\n                                            De vaste commissie voor Europese Zaken heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Buitenlandse Zaken over de\n                                            brief van 4 september 2026 over de geannoteerde agenda inzake de Raad\n                                            Algemene Zaken d.d. 22 september 2026 (Kamerstuk 21 501–02, nr. 3469)\n                                            en de brief van Minister van Buitenlandse Zaken d.d. 13 juli 2026 inzake\n                                            het Jaarbericht over de inbreng van de Nederlandse regering in zaken\n                                            waarin het Hof van Justitie van de Europese Unie in 2025 uitspraak heeft\n                                            gedaan (Kamerstuk 36 800-V, nr. 106).\n\n                                            De vragen en opmerkingen zijn op 7 september 2026 aan de Minister van\n                                            Buitenlandse Zaken voorgelegd. Bij brief van 9 september 2026 zijn de\n                                            vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Van Meetelen\n\n                                            De griffier van de commissie,\n                                            Blom\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3473\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3473                     1",
         "kamerstuknummers": [
           {
+            "kamerstuknummer": "21501-02-3469",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3469"
+          },
+          {
             "kamerstuknummer": "36800-V-106",
             "gevonden_via": "eerste_pagina",
             "context": "hoofdtekst",
@@ -10525,7 +10821,8 @@
         {
           "kamerstuknummer": "21501-02-3469",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         },
         {
@@ -11043,7 +11340,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n30 872                                      Landelijk afvalbeheerplan\n\n\n\n\n\n\n\n\n\nNr. 328                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 8 september 2026\n\n                                            De vaste commissie voor Klimaat en Groene Groei heeft een aantal\n                                            vragen en opmerkingen voorgelegd aan de Minister van Klimaat en\n                                            Groene Groei over de brief van 1 december 2025 over Vaststelling\n                                            Circulair Materialenplan (Kamerstuk 30 872–321).\n\n                                            De vragen en opmerkingen zijn op 3 juli 2026 aan de Minister van Klimaat\n                                            en Groene Groei voorgelegd. Bij brief van 8 september 2026 zijn de\n                                            vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Zwinkels\n\n                                            De griffier van de commissie,\n                                            Nava\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-30872-328\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 30 872, nr. 328                           1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "30872-321",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 30 872–321"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -11051,7 +11355,8 @@
         {
           "kamerstuknummer": "30872-321",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -11539,15 +11844,30 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-32                         Landbouw- en Visserijraad\n\n\n\n\n\n\n\n\n\nNr. 1835                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 2 september 2026\n\n                                            De vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur\n                                            heeft een aantal vragen en opmerkingen voorgelegd aan de Minister van\n                                            Landbouw, Visserij, Voedselzekerheid en Natuur over de brief van\n                                            27 augustus 2026 over de geannoteerde agenda informele Landbouwraad\n                                            6–8 september 2026 (Kamerstuk 21 501–32–1831).\n\n                                            De vragen en opmerkingen zijn op 31 augustus 2026 aan de Minister van\n                                            Landbouw, Visserij, Voedselzekerheid en Natuur voorgelegd. Bij brief van\n                                            2 september 2026 zijn de vragen, mede namens de staatsecretaris van\n                                            Landbouw, Visserij, Voedselzekerheid en Natuur beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Steen\n\n                                            Adjunct-griffier van de commissie,\n                                            Bosman\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-32-1835\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-32, nr. 1835                     1",
-        "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-32-1831",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–32–1831"
+          }
+        ],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-32-1831",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21 501–32–1831"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
         {
           "kamerstuknummer": "21501-32-1831",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -12103,7 +12423,20 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                      2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                           Zaken\n\n\n\n\n\n\n\n\n\nNr. 3468                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                           Vastgesteld 2 september 2026\n\n                                           De vaste commissie voor Buitenlandse Zaken heeft een aantal vragen en\n                                           opmerkingen voorgelegd aan de Minister van Buitenlandse Zaken over\n                                           het verslag van de Raad Buitenlandse Zaken van 13 juli 2026 (Kamerstuk\n                                           21501–02, nr. 3461) en de geannoteerde agenda voor de Raad Buiten-\n                                           landse Zaken van 1 en 2 september 2026 (Kamerstuk 21501–02, nr. 3465).\n\n                                           De vragen en opmerkingen zijn op 24 augustus 2026 aan de Minister van\n                                           Buitenlandse Zaken voorgelegd. Bij brief van 31 augustus 2026 zijn de\n                                           vragen beantwoord.\n\n                                           De voorzitter van de commissie,\n                                           Klaver\n\n                                           Adjunct-griffier van de commissie,\n                                           Dekker\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3468\nISSN 0921 - 7371\n’s-Gravenhage 2026                         Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3468                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-02-3461",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–02, nr. 3461"
+          },
+          {
+            "kamerstuknummer": "21501-02-3465",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–02, nr. 3465"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -12111,12 +12444,20 @@
         {
           "kamerstuknummer": "21501-02-3465",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3461",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-02-3465"
+        "21501-02-3465",
+        "21501-02-3461"
       ],
       "kamerstuk_resoluties": [
         {
@@ -12158,6 +12499,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3461",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "9ef3cfa2-441f-40df-9020-3653ac6322c3",
+              "documentnummer": "2026D37308",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Buitenlandse Zaken van 13 juli 2026",
+              "datum": "2026-07-22T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3461,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "9527be0a-765e-4066-8f11-f6707b2015f3",
+              "zaaknummer": "2026Z16443",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Buitenlandse Zaken van 13 juli 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3461,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "9ef3cfa2-441f-40df-9020-3653ac6322c3",
+              "documentnummer": "2026D37308",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag van de Raad Buitenlandse Zaken van 13 juli 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -12170,6 +12551,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-02-3465"
+          ]
+        },
+        {
+          "zaak_id": "9527be0a-765e-4066-8f11-f6707b2015f3",
+          "zaaknummer": "2026Z16443",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Verslag van de Raad Buitenlandse Zaken van 13 juli 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-02-3461"
           ]
         }
       ]
@@ -12301,20 +12693,54 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                      2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                           Zaken\n\n\n\n\n\n\n\n\n\nNr. 3467                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                           Vastgesteld 28 augustus 2026\n\n                                           De vaste commissie voor Europese Zaken heeft een aantal vragen en\n                                           opmerkingen voorgelegd over de brief van de Minister van Buitenlandse\n                                           Zaken van 19 augustus 2026 inzake de geannoteerde agenda informele\n                                           Raad Algemene Zaken van 3 en 4 september 2026 (Kamerstuk 21501–02,\n                                           nr. 3464) en de brief van de Minister van Buitenlandse Zaken van 22 juli\n                                           2026 inzake het Verslag van de Raad Algemene Zaken van 14 juli 2026\n                                           (Kamerstuk 21501–02, nr. 3460).\n\n                                           De vragen en opmerkingen zijn op 24 augustus 2028 aan de Minister van\n                                           Buitenlandse Zaken voorgelegd. Bij brief van 28 augustus 2026 zijn de\n                                           vragen beantwoord.\n\n                                           De voorzitter van de commissie,\n                                           Van Meetelen\n\n                                           De griffier van de commissie,\n                                           Blom\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3467\nISSN 0921 - 7371\n’s-Gravenhage 2026                         Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3467                     1",
-        "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-02",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–02"
+          },
+          {
+            "kamerstuknummer": "21501-02-3464",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–02, nr. 3464"
+          },
+          {
+            "kamerstuknummer": "21501-02-3460",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–02, nr. 3460"
+          }
+        ],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-02-3460",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21501–02, nr. 3460"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
         {
           "kamerstuknummer": "21501-02-3464",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3460",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-02-3464"
+        "21501-02-3464",
+        "21501-02-3460"
       ],
       "kamerstuk_resoluties": [
         {
@@ -12356,6 +12782,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3460",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "baf09841-612a-4fcf-a44b-e80bb1b5d2c8",
+              "documentnummer": "2026D37295",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Algemene Zaken van 14 juli 2026",
+              "datum": "2026-07-22T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3460,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "b04922b2-7f04-4899-8c4b-0809f1306e1b",
+              "zaaknummer": "2026Z16440",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Algemene Zaken van 14 juli 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3460,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "baf09841-612a-4fcf-a44b-e80bb1b5d2c8",
+              "documentnummer": "2026D37295",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag van de Raad Algemene Zaken van 14 juli 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -12368,6 +12834,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-02-3464"
+          ]
+        },
+        {
+          "zaak_id": "b04922b2-7f04-4899-8c4b-0809f1306e1b",
+          "zaaknummer": "2026Z16440",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Verslag van de Raad Algemene Zaken van 14 juli 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-02-3460"
           ]
         }
       ]
@@ -12396,7 +12873,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-28                         Defensieraad\n\n\n\n\n\n\n\n\n\nNr. 309                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 28 augustus 2026\n\n                                            De vaste commissie voor Defensie heeft een aantal vragen en opmer-\n                                            kingen voorgelegd aan de Minister van Defensie over de brief van de\n                                            Minister van Defensie inzake de informele Raad Buitenlandse Zaken\n                                            Defensie van 31 augustus en 1 september (Kamerstuk 21501–28, nr. 308).\n                                            De vragen en opmerkingen zijn op 20 augustus 2028 aan de Minister van\n                                            Defensie voorgelegd. Bij brief van 28 augustus 2026 zijn de vragen\n                                            beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Paternotte\n\n                                            Adjunct-griffier van de commissie,\n                                            Manten\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-28-309\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-28, nr. 309                      1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-28-308",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–28, nr. 308"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -12404,7 +12888,8 @@
         {
           "kamerstuknummer": "21501-28-308",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -13006,7 +13491,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n32 317                                      JBZ-Raad\n\n\n\n\n\n\n\n\n\nNr. 1022                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 7 augustus 2026\n\n                                            De vaste commissie voor Asiel en Migratie heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Asiel en Migratie over de\n                                            brief van 3 augustus 2026 inzake de Nederlandse reactie op situatie bij\n                                            Ceuta op 30 en 31 juli jl en de Geannoteerde Agenda Informele JBZ-raad\n                                            op 4 augustus 2026 (Kamerstuk 32 317–1020).\n\n                                            De vragen en opmerkingen zijn op 3 augustus 2026 aan de Minister van\n                                            Asiel en Migratie voorgelegd. Bij brief van 7 augustus zijn de vragen\n                                            beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            De Groot\n\n                                            De griffier van de commissie,\n                                            Burger\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-32317-1022\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 32 317, nr. 1022                         1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "32317-1020",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 32 317–1020"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -13014,7 +13506,8 @@
         {
           "kamerstuknummer": "32317-1020",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -13194,14 +13687,147 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-32                         Landbouw- en Visserijraad\n\n\n\n\n\n\n\n\n\nNr. 1828                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 23 juli 2026\n\n                                            De vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur\n                                            heeft een aantal vragen en opmerkingen voorgelegd aan de Minister van\n                                            Landbouw, Visserij, Voedselzekerheid en Natuur over:\n                                            –    de brief van 15 juli 2026 over «Geannoteerde agenda van de informele\n                                                Visserijraad 28 en 29 juli 2026» (Kamerstuk 21 501–32, nr. 1827),\n                                            –    de brief van 3 juli 2026 over het Verslag van de Landbouw- en\n                                                Visserijraad van 22-23 juni 2026 (Kamerstuk 21 501–32, nr. 1825)\n\n                                            De voorzitter van de commissie,\n                                            Steen\n\n                                            Adjunct-griffier van de commissie,\n                                            Bosman\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-32-1828\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-32, nr. 1828                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-32-1827",
+            "gevonden_via": "eerste_pagina",
+            "context": "agenda_of_opsomming",
+            "originele_tekst": "Kamerstuk 21 501–32, nr. 1827"
+          },
+          {
+            "kamerstuknummer": "21501-32-1825",
+            "gevonden_via": "eerste_pagina",
+            "context": "agenda_of_opsomming",
+            "originele_tekst": "Kamerstuk 21 501–32, nr. 1825"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
-      "kamerstukkandidaten": [],
-      "geagendeerde_kamerstuknummers": [],
-      "kamerstuk_resoluties": [],
-      "geagendeerde_zaken": []
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-32-1827",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-32-1825",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-32-1827",
+        "21501-32-1825"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-32-1827",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "b8ac9bb8-ab3b-4540-9c7b-507dd7bf8399",
+              "documentnummer": "2026D36839",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+              "datum": "2026-07-15T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1827,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "0e05d235-c17c-46c5-89dd-7a6aeb37dab1",
+              "zaaknummer": "2026Z16239",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1827,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32",
+              "document_id": "b8ac9bb8-ab3b-4540-9c7b-507dd7bf8399",
+              "documentnummer": "2026D36839",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-32-1825",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "7007c695-a85e-444c-8aa6-6e41f5b27c59",
+              "documentnummer": "2026D35423",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Verslag Landbouw- en Visserijraad van 22-23 juni 2026",
+              "datum": "2026-07-03T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1825,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "fb4ec0b5-3ba9-4777-b85a-351ff25ba723",
+              "zaaknummer": "2026Z15782",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Verslag Landbouw- en Visserijraad van 22-23 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1825,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32",
+              "document_id": "7007c695-a85e-444c-8aa6-6e41f5b27c59",
+              "documentnummer": "2026D35423",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag Landbouw- en Visserijraad van 22-23 juni 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "0e05d235-c17c-46c5-89dd-7a6aeb37dab1",
+          "zaaknummer": "2026Z16239",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda van de informele Visserijraad 28 en 29 juli 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-32-1827"
+          ]
+        },
+        {
+          "zaak_id": "fb4ec0b5-3ba9-4777-b85a-351ff25ba723",
+          "zaaknummer": "2026Z15782",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Verslag Landbouw- en Visserijraad van 22-23 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-32-1825"
+          ]
+        }
+      ]
     },
     {
       "document_id": "bfd43e9b-6e16-4031-8af7-650a3a14e11e",
@@ -13217,14 +13843,89 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                          2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-08                         Milieuraad\n\n\n\n\n\n\n\n\n\nNr. 1042                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                             Vastgesteld op 22 juli 2026\n\n                                             De vaste commissie voor Infrastructuur en Waterstaat heeft een aantal\n                                             vragen en opmerkingen voorgelegd aan het kabinet over de geannoteerde\n                                             Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026\n                                             en de brief Nederlandse inzet Milieuomnibus (Kamerstuk 21501–08, nr.\n                                             1041).\n\n                                             De vragen en opmerkingen zijn op 14 juli 2026 aan het kabinet\n                                             voorgelegd. Bij brief van 22 juli zijn de vragen door de Staatssecretaris\n                                             van Infrastructuur, en de Ministers van Klimaat en Groene Groei en van\n                                             Landbouw, Visserij, Voedselzekerheid en Natuur beantwoord.\n\n                                             Voorzitter van de commissie,\n                                             Huizenga\n\n                                             Adjunct-griffier van de commissie,\n                                             Meedendorp\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-08-1042\nISSN 0921 - 7371\n’s-Gravenhage 2026                           Tweede Kamer, vergaderjaar 2025–2026, 21 501-08, nr. 1042                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-08",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–08"
+          },
+          {
+            "kamerstuknummer": "21501-08-1041",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–08, nr. 1041"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
-      "kamerstukkandidaten": [],
-      "geagendeerde_kamerstuknummers": [],
-      "kamerstuk_resoluties": [],
-      "geagendeerde_zaken": []
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-08-1041",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-08-1041"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-08-1041",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "d411d140-d66b-4aa6-852f-88a97129bc20",
+              "documentnummer": "2026D36511",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+              "datum": "2026-07-10T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1041,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "aa4af5f1-c76f-4dbc-8949-fc6536fa7037",
+              "zaaknummer": "2026Z16118",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1041,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08",
+              "document_id": "d411d140-d66b-4aa6-852f-88a97129bc20",
+              "documentnummer": "2026D36511",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "aa4af5f1-c76f-4dbc-8949-fc6536fa7037",
+          "zaaknummer": "2026Z16118",
+          "soort": "Brief regering",
+          "titel": "Milieuraad",
+          "onderwerp": "Geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-08-1041"
+          ]
+        }
+      ]
     },
     {
       "document_id": "d97d62c6-0880-474a-a6d6-67711ee647ce",
@@ -13269,6 +13970,12 @@
             "gevonden_via": "eerste_pagina",
             "context": "hoofdtekst",
             "originele_tekst": "Kamerstuk 32 317, nr. 1014"
+          },
+          {
+            "kamerstuknummer": "32317-1003",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 32 317–1003"
           }
         ],
         "contextuele_verwijzingen": [
@@ -13293,10 +14000,17 @@
           "gevonden_via": [
             "eerste_pagina"
           ]
+        },
+        {
+          "kamerstuknummer": "32317-1003",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "32317-1014"
+        "32317-1014",
+        "32317-1003"
       ],
       "kamerstuk_resoluties": [
         {
@@ -13338,6 +14052,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "32317-1003",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "2cc26079-553c-4d38-b70f-6071bddbb34c",
+              "documentnummer": "2026D24348",
+              "soort": "Brief regering",
+              "titel": "JBZ-Raad",
+              "onderwerp": "Geannoteerde agenda van de JBZ-Raad van 4-5 juni 2026",
+              "datum": "2026-05-22T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1003,
+              "kamerstukdossier_id": "e2c88638-4f40-4506-8c3d-1924edd86d45",
+              "dossiernummer": 32317,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "22de58cd-ee09-4278-9f82-f0446a4ff939",
+              "zaaknummer": "2026Z10756",
+              "soort": "Brief regering",
+              "titel": "JBZ-Raad",
+              "onderwerp": "Geannoteerde agenda van de JBZ-Raad van 4-5 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1003,
+              "kamerstukdossier_id": "e2c88638-4f40-4506-8c3d-1924edd86d45",
+              "dossiernummer": 32317,
+              "toevoeging": null,
+              "document_id": "2cc26079-553c-4d38-b70f-6071bddbb34c",
+              "documentnummer": "2026D24348",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda van de JBZ-Raad van 4-5 juni 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -13350,6 +14104,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "32317-1014"
+          ]
+        },
+        {
+          "zaak_id": "22de58cd-ee09-4278-9f82-f0446a4ff939",
+          "zaaknummer": "2026Z10756",
+          "soort": "Brief regering",
+          "titel": "JBZ-Raad",
+          "onderwerp": "Geannoteerde agenda van de JBZ-Raad van 4-5 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "32317-1003"
           ]
         }
       ]
@@ -13666,7 +14431,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-32                         Landbouw- en Visserijraad\n\n\n\n\n\n\n\n\n\nNr. 1826                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 13 juli 2026\n\n                                            De vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur\n                                            heeft een aantal vragen en opmerkingen voorgelegd aan de Minister en\n                                            Staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur over\n                                            de brief van 2 juli 2025 over de geannoteerde agenda Landbouw- en\n                                            Visserijraad 13 juli 2026 (Kamerstuk 21 501–32, nr. 1823)\n\n                                            De vragen en opmerkingen zijn op 6 juli 2026 aan de Minister en Staatsse-\n                                            cretaris van Landbouw, Visserij, Voedselzekerheid en Natuur voorgelegd.\n                                            Bij brief van 13 juli 2026 zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Steen\n\n                                            Adjunct-griffier van de commissie,\n                                            Bosman\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-32-1826\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-32, nr. 1826                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-32-1823",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–32, nr. 1823"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -13674,7 +14446,8 @@
         {
           "kamerstuknummer": "21501-32-1823",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -13959,7 +14732,20 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                            Zaken\n\n\n\n\n\n\n\n\n\nNr. 3456                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 10 juli 2026\n\n                                            Binnen de vaste commissie voor Europese Zaken heeft een aantal fracties\n                                            de behoefte vragen en opmerkingen voor te leggen over de brief van de\n                                            Minister van Buitenlandse inzake de geannoteerde agenda van de Raad\n                                            Algemene Zaken van 14 juli 2026 (Kamerstuk 21 501–02, nr. 3453) en de\n                                            brief van de Minister van Buitenlandse Zaken d.d. 22 juni 2026 inzake het\n                                            verslag van de Raad Algemene Zaken van 16 juni 2026 (Kamerstuk 21\n                                            501–02, nr. 3449).\n\n                                            De vragen en opmerkingen zijn op 6 juli 2026 aan de Minister van\n                                            Buitenlandse Zaken voorgelegd. Bij brief van 10 juli 2026 zijn de vragen\n                                            beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Van Meetelen\n\n                                            Adjunct-griffier van de commissie,\n                                            Moonen\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3456\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3456                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-02-3453",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3453"
+          },
+          {
+            "kamerstuknummer": "21501-02-3449",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3449"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -13967,12 +14753,20 @@
         {
           "kamerstuknummer": "21501-02-3453",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3449",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-02-3453"
+        "21501-02-3453",
+        "21501-02-3449"
       ],
       "kamerstuk_resoluties": [
         {
@@ -14014,6 +14808,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3449",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "8313868b-0b8d-4046-be37-a98caa09bad8",
+              "documentnummer": "2026D31575",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Algemene Zaken van 16 juni 2026",
+              "datum": "2026-06-22T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3449,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "f709742c-490d-4b09-bc4a-2879a2035c73",
+              "zaaknummer": "2026Z14082",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag van de Raad Algemene Zaken van 16 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3449,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "8313868b-0b8d-4046-be37-a98caa09bad8",
+              "documentnummer": "2026D31575",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag van de Raad Algemene Zaken van 16 juni 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -14026,6 +14860,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-02-3453"
+          ]
+        },
+        {
+          "zaak_id": "f709742c-490d-4b09-bc4a-2879a2035c73",
+          "zaaknummer": "2026Z14082",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Verslag van de Raad Algemene Zaken van 16 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-02-3449"
           ]
         }
       ]
@@ -14054,7 +14899,20 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                           Zaken\n\n\n\n\n\n\n\n\n\nNr. 3459                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                           Vastgesteld 10 juli 2026\n\n                                           De vaste commissie voor Buitenlandse Zaken heeft een aantal vragen en\n                                           opmerkingen voorgelegd aan de Minister van Buitenlandse Zaken over de\n                                           Geannoteerde agenda voor de Raad Buitenlandse Zaken van 13 juli 2026\n                                           (Kamerstuk 21 501–02, nr. 3452) en het Verslag Raad Buitenlandse Zaken\n                                           d.d. 15 juni 2026 (Kamerstuk 21 501–02, nr. 3451).\n\n                                           De vragen en opmerkingen zijn op 6 juli 2026 aan de Minister voorgelegd.\n                                           Bij brief van 10 juli 2026 zijn de vragen beantwoord.\n\n                                           De voorzitter van de commissie,\n                                           Klaver\n\n                                           Adjunct-griffier van de commissie,\n                                           Muller\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3459\nISSN 0921 - 7371\n’s-Gravenhage 2026                         Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3459                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-02-3452",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3452"
+          },
+          {
+            "kamerstuknummer": "21501-02-3451",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3451"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -14062,12 +14920,20 @@
         {
           "kamerstuknummer": "21501-02-3452",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3451",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-02-3452"
+        "21501-02-3452",
+        "21501-02-3451"
       ],
       "kamerstuk_resoluties": [
         {
@@ -14109,6 +14975,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3451",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "b78e6c7e-136e-4bf1-b944-8e226ee78e4e",
+              "documentnummer": "2026D31914",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag Raad Buitenlandse Zaken d.d. 15 juni 2026",
+              "datum": "2026-06-23T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3451,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "9ce1ca2b-d7fe-4eb1-90d9-a94c582d373c",
+              "zaaknummer": "2026Z14230",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Verslag Raad Buitenlandse Zaken d.d. 15 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3451,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "b78e6c7e-136e-4bf1-b944-8e226ee78e4e",
+              "documentnummer": "2026D31914",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Verslag Raad Buitenlandse Zaken d.d. 15 juni 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -14121,6 +15027,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-02-3452"
+          ]
+        },
+        {
+          "zaak_id": "9ce1ca2b-d7fe-4eb1-90d9-a94c582d373c",
+          "zaaknummer": "2026Z14230",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Verslag Raad Buitenlandse Zaken d.d. 15 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-02-3451"
           ]
         }
       ]
@@ -14253,7 +15170,14 @@
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                      2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-30                         Raad voor Concurrentievermogen\n\n\n\n\n\n\n\n\n\nNr. 707                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                           Vastgesteld 9 juli 2026\n\n                                           De vaste commissie voor Economische Zaken heeft een aantal vragen en\n                                           opmerkingen voorgelegd aan de Minister van Economische Zaken over de\n                                           Geannoteerde Agenda informele Raad voor Concurrentievermogen 9 en\n                                           10 juli 2026 (Kamerstuk 21501–30, nr. 706).\n\n                                           De vragen en opmerkingen zijn op 1 juli 2026 aan de Minister van\n                                           Economische Zaken voorgelegd. Bij brief van 9 juli 2026 zijn de vragen\n                                           beantwoord.\n\n                                           De voorzitter van de commissie,\n                                           Van Eijk\n\n                                           De griffier van de commissie,\n                                           Reinders\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-30-707\nISSN 0921 - 7371\n’s-Gravenhage 2026                         Tweede Kamer, vergaderjaar 2025–2026, 21 501-30, nr. 707                      1",
         "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-30-706",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21501–30, nr. 706"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -14347,20 +15271,48 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-07                         Raad voor Economische en Financiële Zaken\n\n\n\n\n\n\n\n\n\nNr. 2202                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 9 juli 2026\n\n                                            De vaste commissie voor Financiën heeft op 2 juli 2026 enkele vragen en\n                                            opmerkingen aan de Minister van Financiën voorgelegd over de brieven\n                                            van 29 juni 2026 (Kamerstuk 21501–07, nr. 2198 en 2199), waarmee de\n                                            Minister de geannoteerde agenda van de vergaderingen van de\n                                            Eurogroep en de Ecofinraad 9 en 10 juli 2026 respectievelijk het verslag\n                                            van de vergaderingen van de Eurogroep en de Ecofinraad van 11 en\n                                            12 juni 2026 heeft aangeboden, alsmede over de brief van 11 juni 2026\n                                            (Kamerstuk 21501–03, nr. 203), waarin de Minister op verzoek van de\n                                            commissie een toelichting heeft gegeven op het Budgettair Structureel\n                                            Plan.\n\n                                            De vragen en opmerkingen zijn op 2 juli 2026 aan de Minister van\n                                            Financiën voorgelegd. Bij brief van 9 juli 2026 zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Jansen\n\n                                            De griffier van de commissie,\n                                            Weeber\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-07-2202\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-07, nr. 2202                     1",
-        "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-07-2198",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–07, nr. 2198"
+          },
+          {
+            "kamerstuknummer": "21501-03-203",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501–03, nr. 203"
+          }
+        ],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-03-203",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21501–03, nr. 203"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
         {
           "kamerstuknummer": "21501-07-2198",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-03-203",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         }
       ],
       "geagendeerde_kamerstuknummers": [
-        "21501-07-2198"
+        "21501-07-2198",
+        "21501-03-203"
       ],
       "kamerstuk_resoluties": [
         {
@@ -14402,6 +15354,46 @@
             }
           ],
           "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-03-203",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "c7dfcfa8-fe76-4523-92b2-ec632b361504",
+              "documentnummer": "2026D29036",
+              "soort": "Brief regering",
+              "titel": "Begrotingsraad",
+              "onderwerp": "Reactie op verzoek commissie over het Budgettair Structureel Plan",
+              "datum": "2026-06-11T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 203,
+              "kamerstukdossier_id": "3f8a84d5-a50c-4ddb-924d-74a5a3cb1d5c",
+              "dossiernummer": 21501,
+              "toevoeging": "03"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "a927da79-4b13-4ed7-849d-d21f76b1e871",
+              "zaaknummer": "2026Z12839",
+              "soort": "Brief regering",
+              "titel": "Begrotingsraad",
+              "onderwerp": "Reactie op verzoek commissie over het Budgettair Structureel Plan",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 203,
+              "kamerstukdossier_id": "3f8a84d5-a50c-4ddb-924d-74a5a3cb1d5c",
+              "dossiernummer": 21501,
+              "toevoeging": "03",
+              "document_id": "c7dfcfa8-fe76-4523-92b2-ec632b361504",
+              "documentnummer": "2026D29036",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Reactie op verzoek commissie over het Budgettair Structureel Plan",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
         }
       ],
       "geagendeerde_zaken": [
@@ -14414,6 +15406,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-07-2198"
+          ]
+        },
+        {
+          "zaak_id": "a927da79-4b13-4ed7-849d-d21f76b1e871",
+          "zaaknummer": "2026Z12839",
+          "soort": "Brief regering",
+          "titel": "Begrotingsraad",
+          "onderwerp": "Reactie op verzoek commissie over het Budgettair Structureel Plan",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-03-203"
           ]
         }
       ]
@@ -16570,7 +17573,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                    2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-31                         Raad voor de Werkgelegenheid, Sociaal Beleid,\n                                          Volksgezondheid en Consumentenzaken\n\n\n\n\n\n\n\n\n\nNr. 829                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                          Vastgesteld 23 juni 2026\n\n                                          De vaste commissie voor Sociale Zaken en Werkgelegenheid heeft een\n                                          aantal vragen en opmerkingen voorgelegd aan de Minister van Sociale\n                                          Zaken en Werkgelegenheid over brief van 15 juni 2026 over de geanno-\n                                          teerde agenda Formele Raad WSB van 29 juni 2026 en Informele Raad\n                                          WSB van 6 juli 2026 (Kamerstuk 21 501–31, nr. 828).\n\n                                          De vragen en opmerkingen zijn op 19 juni 2026 aan de Minister van\n                                          Sociale Zaken en Werkgelegenheid voorgelegd. Bij brief van 23 juni 2026\n                                          zijn de vragen beantwoord.\n\n                                          De voorzitter van de commissie,\n                                          Van der Lee\n\n                                          Adjunct-griffier van de commissie,\n                                          Morrin\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-31-829\nISSN 0921 - 7371\n’s-Gravenhage 2026                        Tweede Kamer, vergaderjaar 2025–2026, 21 501-31, nr. 829                      1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-31-828",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–31, nr. 828"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -16578,7 +17588,8 @@
         {
           "kamerstuknummer": "21501-31-828",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -16665,7 +17676,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                           2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-08                         Milieuraad\n\n\n\n\n\n\n\n\n\nNr. 1035                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                             Vastgesteld 23 juni 2026\n\n                                             De vaste commissie voor Infrastructuur en Waterstaat heeft een aantal\n                                             vragen en opmerkingen voorgelegd aan de Staatssecretaris en Minister\n                                             van Infrastructuur en Waterstaat en de Minister van Landbouw, Visserij,\n                                             Voedselzekerheid en Natuur over de brief van 11 juni 2026 over de\n                                             geannoteerde agenda van de Milieuraad van 25 juni 2026 (Kamerstuk 21\n                                             501–08, nr. 1033).\n\n                                             De vragen en opmerkingen zijn op 16 juni 2026 aan de Staatssecretaris en\n                                             Minister van Infrastructuur en Waterstaat en de Minister van Landbouw,\n                                             Visserij, Voedselzekerheid en Natuur voorgelegd. Bij brief van 23 juni 2026\n                                             zijn de vragen beantwoord.\n\n                                             De voorzitter van de commissie,\n                                             Huizenga\n\n                                             Adjunct-griffier van de commissie,\n                                             Van der Graaf\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-08-1035\nISSN 0921 - 7371\n’s-Gravenhage 2026                           Tweede Kamer, vergaderjaar 2025–2026, 21 501-08, nr. 1035                     1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-08-1033",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–08, nr. 1033"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -16673,7 +17691,8 @@
         {
           "kamerstuknummer": "21501-08-1033",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -18057,20 +19076,46 @@
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-02                         Raad Algemene Zaken en Raad Buitenlandse\n                                            Zaken\n\n\n\n\n\n\n\n\n\nNr. 3447                                         VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 11 juni 2026\n\n                                            De vaste commissie voor Europese Zaken heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Buitenlandse Zaken over de\n                                            brief van 18 mei 2026 over inzake de geannoteerde agenda Raad\n                                            Algemene Zaken van 16 juni 2026 (Kamerstuk 21 501–02, nr. 3427), de\n                                            brief d.d. 16 januari 2026 inzake de Kabinetsreactie AIV-advies loyale\n                                            samenwerking in de EU (Kamerstuk 36 715, nr. 31) en de brief d.d. 18 mei\n                                            2026 inzake het Verslag informele Raad Algemene Zaken van 11 mei 2026\n                                            (Kamerstuk 21 501–02, nr. 3399).\n\n                                            De vragen en opmerkingen zijn op 8 juni 2026 aan de Minister van\n                                            Buitenlandse Zaken voorgelegd. Bij brief van 11 juni 2026 zijn de vragen\n                                            beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Van Meetelen\n\n                                            De griffier van de commissie,\n                                            Blom\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-02-3447\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-02, nr. 3447                     1",
         "kamerstuknummers": [
           {
+            "kamerstuknummer": "21501-02-3427",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3427"
+          },
+          {
             "kamerstuknummer": "36715-31",
             "gevonden_via": "eerste_pagina",
             "context": "hoofdtekst",
             "originele_tekst": "Kamerstuk 36 715, nr. 31"
+          },
+          {
+            "kamerstuknummer": "21501-02-3399",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3399"
           }
         ],
-        "contextuele_verwijzingen": [],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-02-3399",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21 501–02, nr. 3399"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
         {
           "kamerstuknummer": "21501-02-3399",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3427",
+          "gevonden_via": [
+            "eerste_pagina"
           ]
         },
         {
@@ -18082,6 +19127,7 @@
       ],
       "geagendeerde_kamerstuknummers": [
         "21501-02-3399",
+        "21501-02-3427",
         "36715-31"
       ],
       "kamerstuk_resoluties": [
@@ -18120,6 +19166,46 @@
               "documentnummer": "2026D22806",
               "documentsoort": "Brief regering",
               "documentonderwerp": "Verslag informele Raad Algemene Zaken van 11 mei 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3427",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "43d1f82f-fa67-474d-843f-d262dfa4fd73",
+              "documentnummer": "2026D26329",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Geannoteerde agenda Raad Algemene Zaken van 16 juni 2026",
+              "datum": "2026-06-01T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3427,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "464d2f96-d79e-4e96-ae63-46d7b1b01457",
+              "zaaknummer": "2026Z11541",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Geannoteerde agenda Raad Algemene Zaken van 16 juni 2026",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 3427,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "43d1f82f-fa67-474d-843f-d262dfa4fd73",
+              "documentnummer": "2026D26329",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda Raad Algemene Zaken van 16 juni 2026",
               "resolutiebron": "odata_document_en_zaakrelatie"
             }
           ],
@@ -18176,6 +19262,17 @@
           "vergaderjaar": "2025-2026",
           "kamerstuknummers": [
             "21501-02-3399"
+          ]
+        },
+        {
+          "zaak_id": "464d2f96-d79e-4e96-ae63-46d7b1b01457",
+          "zaaknummer": "2026Z11541",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Geannoteerde agenda Raad Algemene Zaken van 16 juni 2026",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-02-3427"
           ]
         },
         {
@@ -18429,7 +19526,14 @@
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                    2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-31                         Raad voor de Werkgelegenheid, Sociaal Beleid,\n                                           Volksgezondheid en Consumentenzaken\n\n\n\n\n\n\n\n\n\nNr. 821                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                           Vastgesteld 9 juni 2026\n\n                                           De vaste commissie voor Volksgezondheid, Welzijn en Sport heeft een\n                                           aantal vragen en opmerkingen voorgelegd aan de Minister van Volksge-\n                                           zondheid, Welzijn en Sport over de brief van 28 mei 2026 inzake de\n                                           geannoteerde agenda van de formele EU Gezondheidsraad van 16 juni\n                                           2026 (Kamerstuk 21 501–31, nr. 820).\n\n                                           De vragen en opmerkingen zijn op 2 juni 2026 aan de Minister van\n                                           Volksgezondheid, Welzijn en Sport voorgelegd. Bij brief van 9 december\n                                           2026 zijn de vragen beantwoord.\n\n                                           De voorzitter van de commissie,\n                                           Mohandis\n\n                                           Adjunct-griffier van de commissie,\n                                           Heller\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-31-821\nISSN 0921 - 7371\n’s-Gravenhage 2026                         Tweede Kamer, vergaderjaar 2025–2026, 21 501-31, nr. 821                      1",
         "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-31-820",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21 501–31, nr. 820"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -20249,7 +21353,14 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                       2\n\n\nVergaderjaar 2025–2026\n\n\n\n28 973                                      Toekomstvisie veehouderij\n\n\n\n\n\n\n\n\n\nNr. 300                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 2 juni 2026\n\n                                            De vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur\n                                            heeft een aantal vragen en opmerkingen voorgelegd aan de Minister van\n                                            Volksgezondheid, Welzijn en Sport inzake antwoorden VGO-onderzoekers\n                                            naar aanleiding van Gezondheidsraadadvies over gezondheidsrisico’s\n                                            voor omwonenden van geitenhouderijen (Kamerstuk 28 973–297).\n\n                                            De vragen en opmerkingen zijn op 4 mei 2026 aan de Minister van\n                                            Volksgezondheid, Welzijn en Sport voorgelegd. Bij brief van 2 juni 2026\n                                            zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Steen\n\n                                            Adjunct-griffier van de commissie,\n                                            De Keijzer\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-28973-300\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 28 973, nr. 300                           1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "28973-297",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 28 973–297"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
@@ -20257,7 +21368,8 @@
         {
           "kamerstuknummer": "28973-297",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],
@@ -20550,15 +21662,30 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                         2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-28                         Defensieraad\n\n\n\n\n\n\n\n\n\nNr. 306                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 1 juni 2026\n\n                                            De vaste commissie voor Defensie heeft een aantal vragen en opmer-\n                                            kingen voorgelegd aan de Minister van Defensie over de brief van 26 mei\n                                            2026 over de geannoteerde agenda informele Raad Buitenlandse Zaken\n                                            Defensie van 7 en 8 juni 2026 (Kamerstuk 21 501–28, nr. 304).\n\n                                            De vragen en opmerkingen zijn op 27 mei 2026 aan de Minister van\n                                            Defensie voorgelegd. Bij brief van 1 juni 2026 zijn de vragen beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Paternotte\n\n                                            Adjunct-griffier van de commissie,\n                                            Manten\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-28-306\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-28, nr. 306                      1",
-        "kamerstuknummers": [],
-        "contextuele_verwijzingen": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-28-304",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21 501–28, nr. 304"
+          }
+        ],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "21501-28-304",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 21 501–28, nr. 304"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
         {
           "kamerstuknummer": "21501-28-304",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         }
       ],

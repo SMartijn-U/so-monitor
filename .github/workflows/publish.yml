@@ -291,19 +291,24 @@ jobs:
       - name: Finalize matches
         run: python src/finalize_matches.py
 
-      - name: Debug 2026D55888 versus 2026D56754
+      - name: Debug 2025D27945 versus 2025D29488
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
 
-          INBRENG_NR = "2026D55888"
-          VERSLAG_NR = "2026D56754"
+          INBRENG_NR = "2025D27945"
+          VERSLAG_NR = "2025D29488"
 
+          # Ook kijken naar tussenbestanden die bepalen of het
+          # paar überhaupt de vragenmatching bereikt.
           bestanden = [
               "data/inbrengen.json",
               "data/inbrengen_actief.json",
               "data/inbrengen_met_tekstnummers.json",
+              "data/inbrengen_met_eerste_pagina.json",
+              "data/inbrengen_met_kandidaten.json",
+              "data/inbrengen_met_zaken.json",
               "data/inbrengen_definitief.json",
               "data/verslagen.json",
               "data/verslagen_verwerkt.json",
@@ -322,10 +327,6 @@ jobs:
               p = Path(path)
 
               if not p.exists():
-                  print()
-                  print("=" * 100)
-                  print(path)
-                  print("BESTAND ONTBREEKT")
                   return None
 
               return json.loads(
@@ -334,349 +335,277 @@ jobs:
                   )
               )
 
-          def bevat_nummer(obj, nummer):
+          def bevat(obj, zoekwaarde):
               try:
-                  tekst = json.dumps(
-                      obj,
-                      ensure_ascii=False,
+                  return (
+                      zoekwaarde
+                      in json.dumps(
+                          obj,
+                          ensure_ascii=False,
+                      )
                   )
               except TypeError:
                   return False
 
-              return nummer in tekst
-
-          def zoek_records(data, nummer):
+          def zoek_records(data, zoekwaarden):
               resultaten = []
 
-              if isinstance(data, list):
-                  for item in data:
-                      if bevat_nummer(
-                          item,
-                          nummer,
+              def bezoek(obj, pad="root"):
+                  if isinstance(obj, dict):
+                      # Alleen interessante records printen,
+                      # niet ieder genest vraagobject apart.
+                      if any(
+                          obj.get(veld) in zoekwaarden
+                          for veld in (
+                              "documentnummer",
+                              "inbreng_documentnummer",
+                              "verslag_documentnummer",
+                          )
                       ):
                           resultaten.append(
-                              item
+                              (pad, obj)
                           )
 
-              elif isinstance(data, dict):
-                  # Zoek eerst in bekende lijstvelden.
-                  for veld in (
-                      "inbrengen",
-                      "verslagen",
-                      "matches",
-                      "paren",
-                      "resultaten",
-                  ):
-                      waarde = data.get(
-                          veld
-                      )
-
-                      if not isinstance(
-                          waarde,
-                          list,
+                      # Een record dat beide nummers bevat is
+                      # juist belangrijk voor kandidaat/match.
+                      elif all(
+                          bevat(obj, waarde)
+                          for waarde in zoekwaarden
                       ):
-                          continue
+                          resultaten.append(
+                              (pad, obj)
+                          )
 
-                      for item in waarde:
-                          if bevat_nummer(
-                              item,
-                              nummer,
-                          ):
-                              resultaten.append(
-                                  item
-                              )
+                      for sleutel, waarde in obj.items():
+                          bezoek(
+                              waarde,
+                              f"{pad}.{sleutel}",
+                          )
 
-                  # Als niets gevonden is, controleer het
-                  # volledige object zelf.
-                  if (
-                      not resultaten
-                      and bevat_nummer(
-                          data,
-                          nummer,
-                      )
-                  ):
-                      resultaten.append(
-                          data
-                      )
+                  elif isinstance(obj, list):
+                      for index, waarde in enumerate(obj):
+                          bezoek(
+                              waarde,
+                              f"{pad}[{index}]",
+                          )
 
-              return resultaten
+              bezoek(data)
 
-          def compacte_weergave(record):
-              if not isinstance(
-                  record,
-                  dict,
-              ):
-                  print(
-                      repr(record)[:2000]
+              # Zelfde object niet meerdere keren tonen.
+              uniek = []
+              gezien = set()
+
+              for pad, record in resultaten:
+                  sleutel = json.dumps(
+                      record,
+                      ensure_ascii=False,
+                      sort_keys=True,
                   )
-                  return
 
-              interessante_velden = [
+                  if sleutel in gezien:
+                      continue
+
+                  gezien.add(
+                      sleutel
+                  )
+                  uniek.append(
+                      (pad, record)
+                  )
+
+              return uniek
+
+          def compact(record):
+              if not isinstance(record, dict):
+                  return record
+
+              velden = [
                   "document_id",
                   "documentnummer",
+                  "inbreng_document_id",
+                  "inbreng_documentnummer",
+                  "verslag_document_id",
+                  "verslag_documentnummer",
                   "datum",
+                  "inbreng_datum",
+                  "verslag_datum",
                   "soort",
                   "titel",
                   "onderwerp",
+                  "inbreng_onderwerp",
+                  "verslag_onderwerp",
                   "status",
                   "definitieve_status",
                   "matchmethode",
+                  "kandidaatscore",
                   "kamerstuknummers_tekst",
+                  "eerste_pagina",
                   "kamerstukkandidaten",
+                  "geagendeerde_kamerstuknummers",
                   "kamerstuk_resoluties",
                   "geagendeerde_zaken",
-                  "zaken",
-                  "match",
-                  "inbreng_document_id",
-                  "verslag_document_id",
-                  "verslag_documentnummer",
-                  "inbreng_onderwerp",
-                  "verslag_onderwerp",
+                  "exacte_antwoorden",
+                  "primair_exact_antwoord",
+                  "inbrengvragen",
+                  "verslagvragen",
+                  "aantal_inbrengvragen",
+                  "aantal_verslagvragen",
                   "letterlijke_matches",
                   "aantal_letterlijke_matches",
-                  "semantische_matches",
+                  "effectieve_matchdrempel",
+                  "reden_onvoldoende_vragen",
+                  "aantal_deterministische_matches",
+                  "aantal_semantische_matches",
                   "aantal_matches_totaal",
+                  "semantische_matches",
+                  "match",
               ]
 
-              compact = {
+              return {
                   veld: record.get(
                       veld
                   )
-                  for veld in interessante_velden
+                  for veld in velden
                   if veld in record
               }
 
-              print(
-                  json.dumps(
-                      compact,
-                      ensure_ascii=False,
-                      indent=2,
-                  )[:12000]
-              )
+          print("=" * 100)
+          print(
+              f"DEBUG {INBRENG_NR} -> {VERSLAG_NR}"
+          )
+          print("=" * 100)
 
-          for bestand in bestanden:
+          for bestandsnaam in bestanden:
               print()
               print("=" * 100)
-              print(bestand)
+              print(bestandsnaam)
               print("=" * 100)
 
+              data = laad(
+                  bestandsnaam
+              )
+
+              if data is None:
+                  print(
+                      "BESTAND ONTBREEKT"
+                  )
+                  continue
+
+              inbreng_aanwezig = bevat(
+                  data,
+                  INBRENG_NR,
+              )
+              verslag_aanwezig = bevat(
+                  data,
+                  VERSLAG_NR,
+              )
+
+              print(
+                  f"{INBRENG_NR} aanwezig: "
+                  f"{inbreng_aanwezig}"
+              )
+              print(
+                  f"{VERSLAG_NR} aanwezig: "
+                  f"{verslag_aanwezig}"
+              )
+
+              records = zoek_records(
+                  data,
+                  {
+                      INBRENG_NR,
+                      VERSLAG_NR,
+                  },
+              )
+
+              print(
+                  f"Relevante records: "
+                  f"{len(records)}"
+              )
+
+              for index, (pad, record) in enumerate(
+                  records[:5],
+                  start=1,
+              ):
+                  print()
+                  print(
+                      f"--- RECORD {index} @ {pad} ---"
+                  )
+
+                  uitvoer = json.dumps(
+                      compact(record),
+                      ensure_ascii=False,
+                      indent=2,
+                  )
+
+                  print(
+                      uitvoer[:30000]
+                  )
+
+          print()
+          print("=" * 100)
+          print("KETENCONTROLE")
+          print("=" * 100)
+
+          keten = [
+              (
+                  "Inbreng definitief",
+                  "data/inbrengen_definitief.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "Verslag resolved",
+                  "data/verslagen_met_zaken.json",
+                  VERSLAG_NR,
+              ),
+              (
+                  "Exacte matching",
+                  "data/matches.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "AI kandidaatselectie",
+                  "data/ai_candidates.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "AI documenten",
+                  "data/ai_documents.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "Vraagsets",
+                  "data/question_sets.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "Semantisch",
+                  "data/semantic_matches.json",
+                  INBRENG_NR,
+              ),
+              (
+                  "Definitief",
+                  "data/final_matches.json",
+                  INBRENG_NR,
+              ),
+          ]
+
+          for naam, bestand, nummer in keten:
               data = laad(
                   bestand
               )
 
-              if data is None:
-                  continue
-
-              for nummer in (
-                  INBRENG_NR,
-                  VERSLAG_NR,
-              ):
-                  resultaten = zoek_records(
+              aanwezig = (
+                  data is not None
+                  and bevat(
                       data,
                       nummer,
                   )
-
-                  print()
-                  print(
-                      f"{nummer}: "
-                      f"{len(resultaten)} record(s)"
-                  )
-
-                  for index, record in enumerate(
-                      resultaten[:3],
-                      start=1,
-                  ):
-                      print(
-                          f"--- resultaat {index} ---"
-                      )
-
-                      compacte_weergave(
-                          record
-                      )
-          PY
-
-      - name: Debug processed report 2026D56754
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          DOCUMENTNUMMER = "2026D56754"
-
-          path = Path(
-              "data/verslagen_verwerkt.json"
-          )
-
-          if not path.exists():
-              raise FileNotFoundError(
-                  f"Bestand ontbreekt: {path}"
               )
 
-          data = json.loads(
-              path.read_text(
-                  encoding="utf-8"
-              )
-          )
-
-          if not isinstance(data, list):
-              raise TypeError(
-                  "verslagen_verwerkt.json moet een lijst zijn."
-              )
-
-          gevonden = [
-              item
-              for item in data
-              if (
-                  isinstance(item, dict)
-                  and item.get("documentnummer")
-                  == DOCUMENTNUMMER
-              )
-          ]
-
-          print("=" * 100)
-          print(
-              f"DEBUG VERSLAG {DOCUMENTNUMMER}"
-          )
-          print("=" * 100)
-          print(
-              f"Aantal records: {len(gevonden)}"
-          )
-
-          if not gevonden:
               print(
-                  "Verslag niet gevonden in "
-                  "data/verslagen_verwerkt.json."
+                  f"{naam:<24}: "
+                  f"{'JA' if aanwezig else 'NEE'}"
               )
-              raise SystemExit(0)
 
-          verslag = gevonden[0]
-
-          print()
-          print(
-              f"Document-ID : "
-              f"{verslag.get('document_id')}"
-          )
-          print(
-              f"Datum       : "
-              f"{verslag.get('datum')}"
-          )
-          print(
-              f"Titel       : "
-              f"{verslag.get('titel')}"
-          )
-          print(
-              f"Onderwerp   : "
-              f"{verslag.get('onderwerp')}"
-          )
-
-          print()
-          print("METADATA-EXTRACTIE")
-          print("-" * 100)
-          print(
-              json.dumps(
-                  verslag.get(
-                      "kamerstuknummers_metadata",
-                      [],
-                  ),
-                  ensure_ascii=False,
-                  indent=2,
-              )
-          )
-
-          print()
-          print("GECOMBINEERDE KANDIDATEN")
-          print("-" * 100)
-          print(
-              json.dumps(
-                  verslag.get(
-                      "kamerstukkandidaten",
-                      [],
-                  ),
-                  ensure_ascii=False,
-                  indent=2,
-              )
-          )
-
-          eerste_pagina = verslag.get(
-              "eerste_pagina",
-              {},
-          )
-
-          if not isinstance(
-              eerste_pagina,
-              dict,
-          ):
-              eerste_pagina = {}
-
-          print()
-          print("EERSTE PAGINA")
-          print("-" * 100)
-          print(
-              f"Status            : "
-              f"{eerste_pagina.get('status')}"
-          )
-          print(
-              f"Bronformaat        : "
-              f"{eerste_pagina.get('bronformaat')}"
-          )
-          print(
-              f"Verwerkingsroute   : "
-              f"{eerste_pagina.get('verwerkingsroute')}"
-          )
-          print(
-              f"Fout               : "
-              f"{eerste_pagina.get('fout')}"
-          )
-
-          tekst = eerste_pagina.get(
-              "tekst",
-              "",
-          )
-
-          if not isinstance(tekst, str):
-              tekst = str(tekst or "")
-
-          print(
-              f"Tekstlengte        : "
-              f"{len(tekst)}"
-          )
-
-          print()
-          print("GEVONDEN KAMERSTUKNUMMERS")
-          print("-" * 100)
-          print(
-              json.dumps(
-                  eerste_pagina.get(
-                      "kamerstuknummers",
-                      [],
-                  ),
-                  ensure_ascii=False,
-                  indent=2,
-              )
-          )
-
-          print()
-          print("CONTEXTUELE VERWIJZINGEN")
-          print("-" * 100)
-          print(
-              json.dumps(
-                  eerste_pagina.get(
-                      "contextuele_verwijzingen",
-                      [],
-                  ),
-                  ensure_ascii=False,
-                  indent=2,
-              )
-          )
-
-          print()
-          print("EERSTE-PAGINATEKST")
-          print("-" * 100)
-          print(
-              tekst[:12000]
-              if tekst
-              else "GEEN TEKST"
-          )
           PY
 
       - name: Generate dashboard data

@@ -1423,6 +1423,11 @@ def beoordeel_kandidaat(
                 "verslag_datum"
             )
         ),
+        "verslag_titel": (
+            paar.get(
+                "verslag_titel"
+            )
+        ),
         "verslag_onderwerp": (
             paar.get(
                 "verslag_onderwerp"
@@ -1731,6 +1736,11 @@ def main():
                 "verslag_datum": (
                     paar.get(
                         "verslag_datum"
+                    )
+                ),
+                "verslag_titel": (
+                    paar.get(
+                        "verslag_titel"
                     )
                 ),
                 "verslag_onderwerp": (

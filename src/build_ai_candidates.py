@@ -643,6 +643,11 @@ def build_record(
                 "inbreng_document_id"
             )
         ),
+        "inbreng_documentnummer": (
+            inbreng.get(
+                "inbreng_documentnummer"
+            )
+        ),
         "inbreng_datum": (
             inbreng.get(
                 "inbreng_datum"

@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-06T16:18:01.960043+00:00",
-  "aantal_matches": 567,
+  "bijgewerkt_op": "2026-12-06T17:33:35.253407+00:00",
+  "aantal_matches": 568,
   "samenvatting": {
-    "beantwoord_exact": 551,
+    "beantwoord_exact": 552,
     "beantwoord_vragenmatch": 16,
     "beantwoord_semantisch": 0
   },
@@ -23387,6 +23387,44 @@
         ],
         "matchende_kamerstuknummers": [
           "22112-4452"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "331588a1-7b7a-4558-ac38-737b1ef0bbef",
+      "verslag_document_id": "e871c3f3-2c19-4e31-a29a-da4a3dc48883",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-06T17:33:35.253407+00:00",
+      "inbreng": {
+        "datum": "2026-11-05T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "c58607ca-914d-4c14-b911-76ee39ca3dda",
+            "afkorting": "EU",
+            "naam": "vaste commissie voor Europese Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D56754",
+        "datum": "2026-11-10T00:00:00+01:00",
+        "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+        "onderwerp": "Verslag van een schriftelijk overleg over geannoteerde agenda voor de informele Europese Raad van 13 november 2026"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "6945b521-fac1-4172-8bc1-36ff1a6c5df7"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z23335"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-20-2470"
         ],
         "aantal_exacte_antwoorden": 1
       }

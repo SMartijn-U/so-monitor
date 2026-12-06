@@ -1,11 +1,11 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-06T16:13:30.278111+00:00",
+  "bijgewerkt_op": "2026-12-06T17:31:29.031070+00:00",
   "bewaarperiode_dagen": 730,
   "aantal_verslagen": 595,
   "samenvatting": {
-    "resolved_met_zaken": 578,
-    "verwerkt_zonder_zaken": 17,
+    "resolved_met_zaken": 580,
+    "verwerkt_zonder_zaken": 15,
     "onvolledig": 0
   },
   "verslagen": [
@@ -128,7 +128,7 @@
           {
             "kamerstuknummer": "32317-1039",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 32317, nr. 1039"
           },
           {
@@ -2304,14 +2304,7 @@
             "originele_tekst": "Kamerstuk 21501-02, nr. 3492"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3492",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21501-02, nr. 3492"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -2998,14 +2991,83 @@
         "bronformaat": "docx",
         "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
         "tekst": "22 112          Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de\n                Europese Unie\n\n\nNr. 4481        VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                Vastgesteld 10 november 2026\n\nDe vaste commissie voor Europese Zaken heeft een aantal vragen en opmerkingen voorgelegd\naan de minister van Buitenlandse Zaken over de brief van de minister van Buitenlandse Zaken\nvan 28 oktober 2026 inzake de geannoteerde agenda van de informele Europese Raad d.d. 13\nnovember (21501-20, nr. 2470).\n\nDe vragen zijn op 5 november 2026 aan de minister van Buitenlandse Zaken voorgelegd. Bij\nbrief van 10 november 2026 zijn de vragen beantwoord.\n\nDe voorzitter van de commissie,\nVan Meetelen\n\nAdjunct-griffier van de commissie,\nMoonen",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-20-2470",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "(21501-20, nr. 2470)"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
-      "kamerstukkandidaten": [],
-      "geagendeerde_kamerstuknummers": [],
-      "kamerstuk_resoluties": [],
-      "geagendeerde_zaken": []
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-20-2470",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-20-2470"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-20-2470",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "ce2f84ec-b449-4cb5-a037-98b8be53cc09",
+              "documentnummer": "2026D53813",
+              "soort": "Brief regering",
+              "titel": "Europese Raad",
+              "onderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+              "datum": "2026-10-28T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 2470,
+              "kamerstukdossier_id": "0eccfde6-9d74-4bf8-9fdb-9af73f6d8063",
+              "dossiernummer": 21501,
+              "toevoeging": "20"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "6945b521-fac1-4172-8bc1-36ff1a6c5df7",
+              "zaaknummer": "2026Z23335",
+              "soort": "Brief regering",
+              "titel": "Europese Raad",
+              "onderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 2470,
+              "kamerstukdossier_id": "0eccfde6-9d74-4bf8-9fdb-9af73f6d8063",
+              "dossiernummer": 21501,
+              "toevoeging": "20",
+              "document_id": "ce2f84ec-b449-4cb5-a037-98b8be53cc09",
+              "documentnummer": "2026D53813",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "6945b521-fac1-4172-8bc1-36ff1a6c5df7",
+          "zaaknummer": "2026Z23335",
+          "soort": "Brief regering",
+          "titel": "Europese Raad",
+          "onderwerp": "Geannoteerde agenda voor de informele Europese Raad van 13 november 2026",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-20-2470"
+          ]
+        }
+      ]
     },
     {
       "document_id": "77b9cb74-c328-4eb2-9316-e627fc176328",
@@ -4761,7 +4823,7 @@
           {
             "kamerstuknummer": "21501-32-1852",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21501-32, nr. 1852"
           }
         ],
@@ -5006,14 +5068,7 @@
             "originele_tekst": "Kamerstuk 37 013, nr. 1"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "37013-1",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 37 013, nr. 1"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -5658,13 +5713,13 @@
           {
             "kamerstuknummer": "22112-4408",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4408"
           },
           {
             "kamerstuknummer": "22112-4378",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4378"
           },
           {
@@ -5951,14 +6006,7 @@
             "originele_tekst": "Kamerstuk 31936, nr. 1307"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31936-1307",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31936, nr. 1307"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -6452,14 +6500,7 @@
             "originele_tekst": "Kamerstuk 21501-02, nr. 3471"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3471",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21501-02, nr. 3471"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -7100,18 +7141,11 @@
           {
             "kamerstuknummer": "26234-324",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 26 234, nr. 324"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "26234-324",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 26 234, nr. 324"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -7242,6 +7276,12 @@
             "gevonden_via": "eerste_pagina",
             "context": "hoofdtekst",
             "originele_tekst": "Kamerstuk 22112, nr. 4406"
+          },
+          {
+            "kamerstuknummer": "21501-33-1249",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "(21501-33, nr. 1249)"
           }
         ],
         "contextuele_verwijzingen": [],
@@ -7251,7 +7291,8 @@
         {
           "kamerstuknummer": "21501-33-1249",
           "gevonden_via": [
-            "onderwerp"
+            "onderwerp",
+            "eerste_pagina"
           ]
         },
         {
@@ -8246,7 +8287,7 @@
           {
             "kamerstuknummer": "32317-1019",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 32317, nr. 1019"
           },
           {
@@ -8902,13 +8943,13 @@
           {
             "kamerstuknummer": "22112-4408",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4408"
           },
           {
             "kamerstuknummer": "22112-4378",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4378"
           }
         ],
@@ -9138,7 +9179,7 @@
           {
             "kamerstuknummer": "22112-4441",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4441"
           },
           {
@@ -9447,7 +9488,7 @@
           {
             "kamerstuknummer": "21501-30-710",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21501-30, nr. 710"
           },
           {
@@ -10228,12 +10269,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-33-1236"
-          },
-          {
-            "kamerstuknummer": "22112-4387",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22112– 4387"
           }
         ],
         "fout": null
@@ -11457,14 +11492,7 @@
             "originele_tekst": "Kamerstuk 30 196, nr. 859"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "30196-859",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 30 196, nr. 859"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -11852,14 +11880,7 @@
             "originele_tekst": "Kamerstuk 21 501–32–1831"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-32-1831",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501–32–1831"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -12267,7 +12288,7 @@
           {
             "kamerstuknummer": "29362-401",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 29 362, nr. 401"
           }
         ],
@@ -12713,14 +12734,7 @@
             "originele_tekst": "Kamerstuk 21501–02, nr. 3460"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3460",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21501–02, nr. 3460"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -13941,14 +13955,83 @@
         "bronformaat": "pdf",
         "verwerkingsroute": "pdf_rechtstreeks",
         "tekst": "Tweede Kamer der Staten-Generaal\n                                                                                                                        2\n\n\nVergaderjaar 2025–2026\n\n\n\n21 501-30                         Raad voor Concurrentievermogen\n\n\n\n\n\n\n\n\n\nNr. 709                                           VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n                                            Vastgesteld 16 juli 2026\n\n                                            De vaste commissie voor Economische Zaken heeft een aantal vragen en\n                                            opmerkingen voorgelegd aan de Minister van Onderwijs, Cultuur en\n                                            Wetenschap over de Geannoteerde Agenda van de informele Raad voor\n                                            Concurrentievermogen van 21 juli 2026 te Dublin (21 501–30, nr. 708).\n\n                                            De vragen zijn op 14 juli 2026 aan de Minister van Onderwijs, Cultuur en\n                                            Wetenschap voorgelegd. Bij brief van 16 juli 2026 zij de vragen, voorzien\n                                            van een inleiding, beantwoord.\n\n                                            De voorzitter van de commissie,\n                                            Van Eijk\n\n                                            Adjunct-griffier van de commissie,\n                                            Teske\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nkst-21501-30-709\nISSN 0921 - 7371\n’s-Gravenhage 2026                          Tweede Kamer, vergaderjaar 2025–2026, 21 501-30, nr. 709                      1",
-        "kamerstuknummers": [],
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-30-708",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "(21 501–30, nr. 708)"
+          }
+        ],
         "contextuele_verwijzingen": [],
         "fout": null
       },
-      "kamerstukkandidaten": [],
-      "geagendeerde_kamerstuknummers": [],
-      "kamerstuk_resoluties": [],
-      "geagendeerde_zaken": []
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-30-708",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-30-708"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-30-708",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "8d61ba40-ff9a-4af5-826c-931161f33587",
+              "documentnummer": "2026D36329",
+              "soort": "Brief regering",
+              "titel": "Raad voor Concurrentievermogen",
+              "onderwerp": "Geannoteerde Agenda van de informele Raad voor Concurrentievermogen 21  juli 2026 te Dublin",
+              "datum": "2026-07-10T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 708,
+              "kamerstukdossier_id": "4d07302e-b66b-4920-842d-8c5481d7b579",
+              "dossiernummer": 21501,
+              "toevoeging": "30"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "baee19fe-86b6-4e78-ae35-2fdfc2cd6b78",
+              "zaaknummer": "2026Z16074",
+              "soort": "Brief regering",
+              "titel": "Raad voor Concurrentievermogen",
+              "onderwerp": "Geannoteerde Agenda van de informele Raad voor Concurrentievermogen 21  juli 2026 te Dublin",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 708,
+              "kamerstukdossier_id": "4d07302e-b66b-4920-842d-8c5481d7b579",
+              "dossiernummer": 21501,
+              "toevoeging": "30",
+              "document_id": "8d61ba40-ff9a-4af5-826c-931161f33587",
+              "documentnummer": "2026D36329",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde Agenda van de informele Raad voor Concurrentievermogen 21  juli 2026 te Dublin",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "baee19fe-86b6-4e78-ae35-2fdfc2cd6b78",
+          "zaaknummer": "2026Z16074",
+          "soort": "Brief regering",
+          "titel": "Raad voor Concurrentievermogen",
+          "onderwerp": "Geannoteerde Agenda van de informele Raad voor Concurrentievermogen 21  juli 2026 te Dublin",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "21501-30-708"
+          ]
+        }
+      ]
     },
     {
       "document_id": "e16b1c03-c5fc-414e-9ebc-b48b61391f7d",
@@ -13984,12 +14067,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 32 317, nr. 1016"
-          },
-          {
-            "kamerstuknummer": "32317-1014",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 1014"
           }
         ],
         "fout": null
@@ -14163,7 +14240,14 @@
             "originele_tekst": "Kamerstuk 32 317, nr. 1015"
           }
         ],
-        "contextuele_verwijzingen": [],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "32317-1016",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "(32 317, nr. 1016)"
+          }
+        ],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -15285,14 +15369,7 @@
             "originele_tekst": "Kamerstuk 21501–03, nr. 203"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-03-203",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21501–03, nr. 203"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -15812,20 +15889,7 @@
             "originele_tekst": "Kamerstuk 36 812, nr. 7"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31396-7",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 396, nr. 7"
-          },
-          {
-            "kamerstuknummer": "32140-261",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 140, nr. 261"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -16276,14 +16340,7 @@
             "originele_tekst": "Kamerstuk 32 813, nr. 1553"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32813-1553",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 813, nr. 1553"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -17178,14 +17235,7 @@
             "originele_tekst": "Kamerstuk 29 924, nr. 295"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "29924-295",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 29 924, nr. 295"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -17993,14 +18043,7 @@
             "originele_tekst": "Kamerstuk 33 576, nr. 479"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "33576-479",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 33 576, nr. 479"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -18766,14 +18809,7 @@
             "originele_tekst": "Kamerstuk 28 676, nr. 560"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "28676-560",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 676, nr. 560"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -19094,14 +19130,7 @@
             "originele_tekst": "Kamerstuk 21 501–02, nr. 3399"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3399",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501–02, nr. 3399"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -19320,14 +19349,7 @@
             "originele_tekst": "Kamerstuk 32 802, nr. 140"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32802-140",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 802, nr. 140"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -19936,7 +19958,7 @@
           {
             "kamerstuknummer": "25087-357",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 25 087 nr. 357"
           },
           {
@@ -20230,14 +20252,7 @@
             "originele_tekst": "Kamerstuk 28 165, nr. 470"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "28165-470",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 165, nr. 470"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -20777,14 +20792,7 @@
             "originele_tekst": "Kamerstuk 30 252, nr. 209"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "30252-209",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 30 252, nr. 209"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -21008,26 +21016,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4308"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32317-998",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 998"
-          },
-          {
-            "kamerstuknummer": "22112-4309",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4309"
-          },
-          {
-            "kamerstuknummer": "22112-4308",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4308"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -21670,14 +21659,7 @@
             "originele_tekst": "Kamerstuk 21 501–28, nr. 304"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28-304",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501–28, nr. 304"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -24207,14 +24189,7 @@
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1193"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-33-1193",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1193"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -24470,14 +24445,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4283"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4283",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4283"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -25388,14 +25356,7 @@
             "originele_tekst": "Kamerstuk 21 501-28, nr. 301"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28-301",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28, nr. 301"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -25797,14 +25758,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4241"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4241",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4241"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -26087,14 +26041,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4231"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4231",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4231"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -26860,7 +26807,7 @@
           {
             "kamerstuknummer": "21501-20-2399",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501- 20, nr. 2399"
           },
           {
@@ -26872,7 +26819,7 @@
           {
             "kamerstuknummer": "21501-20-2378",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-20, nr. 2378"
           }
         ],
@@ -27069,22 +27016,10 @@
         ],
         "contextuele_verwijzingen": [
           {
-            "kamerstuknummer": "22112-4232",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4232"
-          },
-          {
             "kamerstuknummer": "21501-33-1183",
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1183"
-          },
-          {
-            "kamerstuknummer": "21501-33-1185",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1185"
           }
         ],
         "fout": null
@@ -27749,14 +27684,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4102"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4102",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4102"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -30022,14 +29950,7 @@
             "originele_tekst": "Kamerstuk 25 087, nr. 359"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "25087-359",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 25 087, nr. 359"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -30674,7 +30595,7 @@
           {
             "kamerstuknummer": "21501-08-1025",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-08, nr. 1025"
           },
           {
@@ -30692,18 +30613,11 @@
           {
             "kamerstuknummer": "22112-4278",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 22 112, nr. 4278"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-08-1025",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-08, nr. 1025"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -31140,14 +31054,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4227"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4227",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4227"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -31410,14 +31317,7 @@
             "originele_tekst": "Kamerstuk 21 501-28, nr. 298"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28-298",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28, nr. 298"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -31623,14 +31523,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4218"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4218",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4218"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -31733,14 +31626,7 @@
             "originele_tekst": "Kamerstuk 28 325, nr. 299"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "28325-299",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 325, nr. 299"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -31903,12 +31789,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 32 317, nr. 987"
-          },
-          {
-            "kamerstuknummer": "32317-994",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 994"
           }
         ],
         "fout": null
@@ -33244,12 +33124,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-30, nr. 687"
-          },
-          {
-            "kamerstuknummer": "21501-30-683",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-30, nr. 683"
           }
         ],
         "fout": null
@@ -34124,12 +33998,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3346"
-          },
-          {
-            "kamerstuknummer": "21501-02-3345",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-02, nr. 3345"
           }
         ],
         "fout": null
@@ -34349,14 +34217,7 @@
             "originele_tekst": "Kamerstuk 28 973, nr. 288"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "28973-288",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 973, nr. 288"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -34459,14 +34320,7 @@
             "originele_tekst": "Kamerstuk 21 501-32, nr. 1762"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-32-1762",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-32, nr. 1762"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -34569,14 +34423,7 @@
             "originele_tekst": "Kamerstuk 35 334, nr. 415"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "35334-415",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 35 334, nr. 415"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -34980,14 +34827,7 @@
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2163"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-07-2163",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2163"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -35302,14 +35142,7 @@
             "originele_tekst": "Kamerstuk 36 708, nr. 59"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "36708-58",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 708, nr. 58"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -35889,20 +35722,7 @@
             "originele_tekst": "Kamerstuk 31 793, nr. 289"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31239-430",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 239, nr. 430"
-          },
-          {
-            "kamerstuknummer": "31793-289",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 793, nr. 289"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -36733,14 +36553,7 @@
             "originele_tekst": "Kamerstuk 21 501-28, nr. 296"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28-296",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28, nr. 296"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -37674,14 +37487,7 @@
             "originele_tekst": "Kamerstuk 31 490, nr. 391"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31490-391",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 490, nr. 391"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -37784,14 +37590,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4203"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4203",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4203"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -38353,12 +38152,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-34, nr. 449"
-          },
-          {
-            "kamerstuknummer": "22112-4215",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4215"
           }
         ],
         "fout": null
@@ -39676,14 +39469,7 @@
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2156"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-07-2155",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2155"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -39959,12 +39745,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1165"
-          },
-          {
-            "kamerstuknummer": "21501-33-1164",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1164"
           }
         ],
         "fout": null
@@ -40310,20 +40090,7 @@
             "originele_tekst": "Kamerstuk 31 322, nr. 572"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31322-569",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 322, nr. 569"
-          },
-          {
-            "kamerstuknummer": "31322-570",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 322, nr. 570"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -41384,12 +41151,6 @@
             "originele_tekst": "Kamerstuk 21 501-08, nr. 1011"
           },
           {
-            "kamerstuknummer": "21501-33-1163",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1163"
-          },
-          {
             "kamerstuknummer": "21501-08-1013",
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
@@ -41858,14 +41619,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4181"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32317-975",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 975"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -42787,20 +42541,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4155"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-33-1142",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1142"
-          },
-          {
-            "kamerstuknummer": "21501-33-1163",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1163"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -43205,12 +42946,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1165"
-          },
-          {
-            "kamerstuknummer": "21501-33-1164",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1164"
           }
         ],
         "fout": null
@@ -43525,14 +43260,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4101"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4101",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4101"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -44130,18 +43858,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-31, nr. 798"
-          },
-          {
-            "kamerstuknummer": "22112-4161",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4161"
-          },
-          {
-            "kamerstuknummer": "21501-31-805",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-31 nr. 805"
           }
         ],
         "fout": null
@@ -44964,14 +44680,7 @@
             "originele_tekst": "Kamerstuk 30 196, nr. 853"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "30196-853",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 30 196, nr. 853"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -46150,12 +45859,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2140"
-          },
-          {
-            "kamerstuknummer": "21501-07-2141",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2141"
           }
         ],
         "fout": null
@@ -46525,14 +46228,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4143"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4143",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4143"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -46717,32 +46413,7 @@
             "originele_tekst": "Kamerstuk 29 282, nr. 577"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "36600-VIII-164",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 600-VIII, nr. 164"
-          },
-          {
-            "kamerstuknummer": "31293-759",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 293, nr. 759"
-          },
-          {
-            "kamerstuknummer": "31293-746",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 293, nr. 746"
-          },
-          {
-            "kamerstuknummer": "29282-577",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 29 282, nr. 577"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -47979,14 +47650,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4162"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-08-1008",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-08, nr. 1008"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -49147,14 +48811,7 @@
             "originele_tekst": "Kamerstuk 28 676, nr. 552"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "28676-552",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 676, nr. 552"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -49257,14 +48914,7 @@
             "originele_tekst": "Kamerstuk 21 501-28, nr. 291"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28-291",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28, nr. 291"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -49373,14 +49023,7 @@
             "originele_tekst": "Kamerstuk 26 234, nr. 308"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "26234-308",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 26 234, nr. 308"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -49541,14 +49184,7 @@
             "originele_tekst": "Kamerstuk 26 234, nr. 310"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "26234-310",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 26 234, nr. 310"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -50063,14 +49699,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4092"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4092",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4092"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -50884,18 +50513,6 @@
         ],
         "contextuele_verwijzingen": [
           {
-            "kamerstuknummer": "21501-33",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33"
-          },
-          {
-            "kamerstuknummer": "21501-33-1141",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1141"
-          },
-          {
             "kamerstuknummer": "22112-4089",
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
@@ -51120,14 +50737,7 @@
             "originele_tekst": "Kamerstuk 30 995, nr. 104"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "30995-104",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 30 995, nr. 104"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -51435,14 +51045,7 @@
             "originele_tekst": "Kamerstuk 35 165, nr. 90"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "35165-90",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 35 165, nr. 90"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -51981,12 +51584,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 29 893, nr. 281"
-          },
-          {
-            "kamerstuknummer": "33652-106",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 33 652, nr. 106"
           }
         ],
         "fout": null
@@ -52454,14 +52051,7 @@
             "originele_tekst": "Kamerstuk 30 486, nr. 38"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "30486-38",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 30 486, nr. 38"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -52795,20 +52385,7 @@
             "originele_tekst": "Kamerstuk 22 861, nr. 51"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "29665-575",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 29 665, nr. 575"
-          },
-          {
-            "kamerstuknummer": "22861-51",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 861, nr. 51"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -53978,18 +53555,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2131"
-          },
-          {
-            "kamerstuknummer": "21501-07",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07"
-          },
-          {
-            "kamerstuknummer": "21501-07-2132",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2132"
           }
         ],
         "fout": null
@@ -54273,12 +53838,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-31, nr. 798"
-          },
-          {
-            "kamerstuknummer": "21501-31-788",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-31, nr. 788"
           }
         ],
         "fout": null
@@ -54716,14 +54275,7 @@
             "originele_tekst": "Kamerstuk 21 501-34, nr. 440"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-34-440",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-34, nr. 440"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -55655,14 +55207,7 @@
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3217"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3217",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-02, nr. 3217"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -56108,20 +55653,7 @@
             "originele_tekst": "Kamerstuk 21 501-28, nr. 288"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-28",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28"
-          },
-          {
-            "kamerstuknummer": "21501-28-288",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-28, nr. 288"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -59287,20 +58819,7 @@
             "originele_tekst": "Kamerstuk 32 034, nr. 52"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32034-53",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 034, nr. 53"
-          },
-          {
-            "kamerstuknummer": "32034-52",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 034, nr. 52"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -60322,14 +59841,7 @@
             "originele_tekst": "Kamerstuk 29 544, nr. 1273"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "29544-1273",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 29 544, nr. 1273"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -61150,20 +60662,7 @@
             "originele_tekst": "Kamerstuk 36 658, nr. 3"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "36658-2",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 658, nr. 2"
-          },
-          {
-            "kamerstuknummer": "36658-3",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 658, nr. 3"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -62194,7 +61693,7 @@
           {
             "kamerstuknummer": "21501-02-3161",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3161"
           }
         ],
@@ -62204,12 +61703,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3162"
-          },
-          {
-            "kamerstuknummer": "21501-02-3161",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-02, nr. 3161"
           }
         ],
         "fout": null
@@ -62737,7 +62230,7 @@
           {
             "kamerstuknummer": "21501-07-2117",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2117"
           },
           {
@@ -62966,14 +62459,7 @@
             "originele_tekst": "Kamerstuk 36 749, nr. 2"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "36749-2",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 749, nr. 2"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -63501,26 +62987,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4077"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32805-186",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 805, nr. 186"
-          },
-          {
-            "kamerstuknummer": "22112-4056",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4056"
-          },
-          {
-            "kamerstuknummer": "22112-4077",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4077"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -64829,38 +64296,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4068"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32317-932",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 932"
-          },
-          {
-            "kamerstuknummer": "32317-934",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 934"
-          },
-          {
-            "kamerstuknummer": "32317-935",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 935"
-          },
-          {
-            "kamerstuknummer": "32317-937",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 937"
-          },
-          {
-            "kamerstuknummer": "22112-4068",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4068"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -66068,14 +65504,7 @@
             "originele_tekst": "Kamerstuk 36 650, nr. 2"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "36650-2",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 36 650, nr. 2"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -66384,14 +65813,7 @@
             "originele_tekst": "Kamerstuk 31 066, nr. 1465"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31066-1465",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 066, nr. 1465"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -66606,14 +66028,7 @@
             "originele_tekst": "Kamerstuk 33 578, nr. 141"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "33578-141",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 33 578, nr. 141"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -66893,18 +66308,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-32, nr. 1703"
-          },
-          {
-            "kamerstuknummer": "22112-4024",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4024"
-          },
-          {
-            "kamerstuknummer": "22112-4033",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4033"
           }
         ],
         "fout": null
@@ -67183,14 +66586,7 @@
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3125"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-02-3125",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-02, nr. 3125"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -67350,14 +66746,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 4011"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4011",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4011"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -67727,20 +67116,7 @@
             "originele_tekst": "Kamerstuk 21 501-30 nr. 639"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-4004",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 4004"
-          },
-          {
-            "kamerstuknummer": "21501-30",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-30"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -68093,12 +67469,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-02, nr. 3135"
-          },
-          {
-            "kamerstuknummer": "21501-02-3132",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-02, nr. 3132"
           }
         ],
         "fout": null
@@ -68967,7 +68337,7 @@
           {
             "kamerstuknummer": "28676-499",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 28 676, nr. 499"
           }
         ],
@@ -68977,12 +68347,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 28 676, nr. 496"
-          },
-          {
-            "kamerstuknummer": "28676-499",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 28 676, nr. 499"
           }
         ],
         "fout": null
@@ -69446,18 +68810,6 @@
         ],
         "contextuele_verwijzingen": [
           {
-            "kamerstuknummer": "21501-07",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07"
-          },
-          {
-            "kamerstuknummer": "21501-07-2111",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2111"
-          },
-          {
             "kamerstuknummer": "21501-07-2110",
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
@@ -69782,22 +69134,8 @@
         {
           "kamerstuknummer": "22112-4012",
           "status": "resolved",
-          "resolutiepad": "kamerstukdossier_document_zaak",
-          "documenten": [
-            {
-              "document_id": "e82f9c9d-0d5e-4039-a628-94a39269762f",
-              "documentnummer": "2025D12686",
-              "soort": "Brief regering",
-              "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
-              "onderwerp": "Fiche: Voorstel Omnibus I (CSRD & CSDDD)",
-              "datum": "2025-03-24T00:00:00+01:00",
-              "vergaderjaar": "2024-2025",
-              "volgnummer": 4012,
-              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
-              "dossiernummer": 22112,
-              "toevoeging": null
-            }
-          ],
+          "resolutiepad": "fallback_zaak_volgnummer",
+          "documenten": [],
           "matches": [
             {
               "zaak_id": "4aa75155-c938-43d1-ab61-892e3f4118ad",
@@ -69810,14 +69148,16 @@
               "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
               "dossiernummer": 22112,
               "toevoeging": null,
-              "document_id": "e82f9c9d-0d5e-4039-a628-94a39269762f",
-              "documentnummer": "2025D12686",
-              "documentsoort": "Brief regering",
-              "documentonderwerp": "Fiche: Voorstel Omnibus I (CSRD & CSDDD)",
-              "resolutiebron": "odata_document_en_zaakrelatie"
+              "resolutiebron": "odata_dossier_en_volgnummer"
             }
           ],
-          "fouten": []
+          "fouten": [
+            {
+              "stap": "documenten_van_dossier_ophalen",
+              "kamerstukdossier_id": "60f20417-bf77-4e74-bcef-101ee574ca47",
+              "fout": "HTTPSConnectionPool(host='gegevensmagazijn.tweedekamer.nl', port=443): Read timed out. (read timeout=30)"
+            }
+          ]
         }
       ],
       "geagendeerde_zaken": [
@@ -70326,18 +69666,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-34, nr. 436"
-          },
-          {
-            "kamerstuknummer": "21501-34",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-34"
-          },
-          {
-            "kamerstuknummer": "22112-3994",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 3994"
           }
         ],
         "fout": null
@@ -71149,14 +70477,7 @@
             "originele_tekst": "Kamerstuk 20 043, nr. 150"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "20043-150",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 20 043, nr. 150"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -72851,14 +72172,7 @@
             "originele_tekst": "Kamerstuk 31 936, nr. 1203"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31936-1203",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 936, nr. 1203"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -75589,14 +74903,7 @@
             "originele_tekst": "Kamerstuk 31 865, nr. 270"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31865-270",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 865, nr. 270"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -75866,14 +75173,7 @@
             "originele_tekst": "Kamerstuk 27 830, nr. 458"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "27830-458",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 27 830, nr. 458"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -76283,14 +75583,7 @@
             "originele_tekst": "Kamerstuk 32 317, nr. 929"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "32317-931",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 32 317, nr. 931"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -76508,14 +75801,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 3993"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-3993",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 3993"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -77199,14 +76485,7 @@
             "originele_tekst": "Kamerstuk 22 112, nr. 3985"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "22112-3985",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 22 112, nr. 3985"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -77309,14 +76588,7 @@
             "originele_tekst": "Kamerstuk 21 501-32, nr. 1698"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-32-1698",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-32, nr. 1698"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -77421,7 +76693,7 @@
           {
             "kamerstuknummer": "21501-02-3040",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21501-02, nr. 3040"
           },
           {
@@ -77653,20 +76925,7 @@
             "originele_tekst": "Kamerstuk 27 859, nr. 170"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "27859-172",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 27 859, nr. 172"
-          },
-          {
-            "kamerstuknummer": "27859-170",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 27 859, nr. 170"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -78754,20 +78013,7 @@
             "originele_tekst": "Kamerstuk 21 501-04, nr. 273"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-04",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-04"
-          },
-          {
-            "kamerstuknummer": "21501-04-273",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-04, nr. 273"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -80127,20 +79373,7 @@
             "originele_tekst": "Kamerstuk 21 501-07, nr. 2087"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-07-2084",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2084"
-          },
-          {
-            "kamerstuknummer": "21501-07-2087",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-07, nr. 2087"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -80913,24 +80146,17 @@
           {
             "kamerstuknummer": "21501-33-1096",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1096"
           },
           {
             "kamerstuknummer": "21501-33-1069",
             "gevonden_via": "eerste_pagina",
-            "context": "hoofdtekst",
+            "context": "agenda_of_opsomming",
             "originele_tekst": "Kamerstuk 21 501-33, nr. 1069"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "21501-33-1069",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 21 501-33, nr. 1069"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -81194,14 +80420,7 @@
             "originele_tekst": "Kamerstuk 35 574, nr. 30"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "35574-30",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 35 574, nr. 30"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [
@@ -81489,12 +80708,6 @@
             "gevonden_via": "eerste_pagina",
             "context": "voetnoot",
             "originele_tekst": "Kamerstuk 21 501-02, nr. 2980"
-          },
-          {
-            "kamerstuknummer": "23987-397",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 23 987, nr. 397"
           }
         ],
         "fout": null
@@ -82010,14 +81223,7 @@
             "originele_tekst": "Kamerstuk 31 066, nr. 1396"
           }
         ],
-        "contextuele_verwijzingen": [
-          {
-            "kamerstuknummer": "31066-1396",
-            "gevonden_via": "eerste_pagina",
-            "context": "voetnoot",
-            "originele_tekst": "Kamerstuk 31 066, nr. 1396"
-          }
-        ],
+        "contextuele_verwijzingen": [],
         "fout": null
       },
       "kamerstukkandidaten": [

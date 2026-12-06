@@ -29,7 +29,7 @@ CACHE_PATH = DATA_DIR / (
 CACHE_VERSIE = 1
 
 # De verslagcache sluit aan op de monitorperiode.
-BEWAARDAGEN = 365
+BEWAARDAGEN = 730
 
 
 # ============================================================

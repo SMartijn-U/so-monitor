@@ -609,6 +609,11 @@ def finalize_inbreng(inbreng):
         "document_id": inbreng.get(
             "document_id"
         ),
+
+        "documentnummer": inbreng.get(
+            "documentnummer"
+        ),
+
         "datum": inbreng.get(
             "datum"
         ),
@@ -654,6 +659,11 @@ def print_diagnostiek(inbreng):
     print(
         f"Document-ID : "
         f"{inbreng.get('document_id')}"
+    )
+
+    print(
+        f"Documentnummer: "
+        f"{inbreng.get('documentnummer')}"
     )
 
     print(

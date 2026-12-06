@@ -119,13 +119,13 @@ jobs:
       - name: Process verslagen
         run: python src/process_verslagen.py
 
-      - name: Debug processed report 2026D37311
+      - name: Debug processed report 2026D56754
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
 
-          DOCUMENTNUMMER = "2026D37311"
+          DOCUMENTNUMMER = "2026D56754"
 
           path = Path(
               "data/verslagen_verwerkt.json"
@@ -309,14 +309,14 @@ jobs:
       - name: Update verslagen cache
         run: python src/update_verslagen_cache.py
 
-      - name: Debug 2026D36831 versus 2026D37311
+      - name: Debug 2026D55888 versus 2026D56754
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
 
-          INBRENG_NR = "2026D36831"
-          VERSLAG_NR = "2026D37311"
+          INBRENG_NR = "2026D55888"
+          VERSLAG_NR = "2026D56754"
 
           bestanden = [
               "data/inbrengen.json",

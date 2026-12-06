@@ -43,7 +43,7 @@ RECENTE_DAGEN = 8
 
 # Veiligheidsperiode voor een bootstrap wanneer geen cache
 # bestaat en geen bruikbare inbrengdatum beschikbaar is.
-BOOTSTRAP_DAGEN = 365
+BOOTSTRAP_DAGEN = 730
 
 CACHE_VERSIE = 1
 
@@ -496,12 +496,17 @@ def bepaal_ophaalmodus():
     )
 
     if force_full_refresh:
+        startdatum = fallback_startdatum
+
+        if (
+            oudste_inbrengdatum is not None
+            and oudste_inbrengdatum < startdatum
+        ):
+            startdatum = oudste_inbrengdatum
+
         return {
             "modus": "bootstrap_afgedwongen",
-            "startdatum": (
-                oudste_inbrengdatum
-                or fallback_startdatum
-            ),
+            "startdatum": startdatum,
         }
 
     if not cache_beschikbaar:

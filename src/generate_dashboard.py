@@ -130,6 +130,34 @@ def format_datum(
     except ValueError:
         return tekst
 
+def maak_document_url(
+    documentnummer,
+):
+    """
+    Maakt de publieke Tweede Kamer-URL voor een document.
+
+    Voorbeeld:
+        2025D44935
+        ->
+        https://www.tweedekamer.nl/kamerstukken/detail
+        ?id=2025D44935&did=2025D44935
+    """
+    if not documentnummer:
+        return None
+
+    nummer = str(
+        documentnummer
+    ).strip()
+
+    if not nummer:
+        return None
+
+    return (
+        "https://www.tweedekamer.nl/"
+        "kamerstukken/detail"
+        f"?id={nummer}"
+        f"&did={nummer}"
+    )
 
 # ============================================================
 # Initiële HTML voor tabel
@@ -213,6 +241,27 @@ def maak_tabelrij(
         else "?"
     )
 
+    documentnummer = overleg.get(
+        "documentnummer"
+    )
+
+    document_url = maak_document_url(
+        documentnummer
+    )
+
+    if (
+        documentnummer
+        and document_url
+    ):
+        document_html = (
+            '<a class="document-link" '
+            f'href="{escape(document_url)}">'
+            f'{escape(documentnummer)}'
+            '</a>'
+        )
+    else:
+        document_html = "–"
+    
     return f"""
         <tr data-age="{escape(categorie)}">
             <td class="age-cell">
@@ -221,12 +270,15 @@ def maak_tabelrij(
                 </span>
             </td>
             <td>{escape(commissie_tekst)}</td>
-            <td class="date-cell">
-                {escape(format_datum(overleg.get("datum")))}
-            </td>
-            <td class="subject-cell">
-                {escape(onderwerp)}
-            </td>
+             <td class="date-cell">
+             {escape(format_datum(overleg.get("datum")))}
+             </td>
+             <td class="document-cell">
+             {document_html}
+             </td>
+             <td class="subject-cell">
+             {escape(onderwerp)}
+             </td>
         </tr>
     """
 
@@ -689,6 +741,28 @@ def maak_html(
             white-space: nowrap;
         }}
 
+         .document-cell {{
+            width: 125px;
+            white-space: nowrap;
+         }}
+
+         .document-link {{
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }}
+
+         .document-link:hover {{
+            color: var(--focus);
+        }}
+
+         .document-link:focus-visible {{
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }}
+
         .subject-cell {{
             min-width: 380px;
         }}
@@ -1027,6 +1101,9 @@ def maak_html(
                             </th>
                             <th scope="col">
                                 Datum inbreng
+                            </th>
+                            <th scope="col">
+                                Document
                             </th>
                             <th scope="col">
                                 Onderwerp

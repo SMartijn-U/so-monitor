@@ -115,6 +115,28 @@ def get_document_id(
         )
     )
 
+def get_documentnummer(
+    inbreng,
+):
+    """
+    Haalt het openbare documentnummer van de inbreng op.
+
+    Voorbeeld:
+        2025D44935
+    """
+    return (
+        normaliseer_tekst(
+            inbreng.get(
+                "documentnummer"
+            )
+        )
+        or normaliseer_tekst(
+            inbreng.get(
+                "inbreng_documentnummer"
+            )
+        )
+    )
+
 
 # ============================================================
 # Ouderdomscategorie
@@ -309,7 +331,11 @@ def maak_dashboard_record(
                 inbreng
             )
         ),
-
+        "documentnummer": (
+            get_documentnummer(
+                inbreng
+            )
+        ),
         "datum": (
             inbreng.get(
                 "datum"
@@ -616,8 +642,8 @@ def controleer_dashboarddata(
         )
 
     ids = []
-
     zonder_id = 0
+    zonder_documentnummer = 0
 
     for overleg in overleggen:
         document_id = overleg.get(
@@ -632,11 +658,25 @@ def controleer_dashboarddata(
             document_id
         )
 
+        documentnummer = overleg.get(
+            "documentnummer"
+        )
+
+        if not documentnummer:
+            zonder_documentnummer += 1
+
     if zonder_id:
         raise RuntimeError(
             "Dashboardcontrole mislukt: "
             f"{zonder_id} openstaande SO('s) hebben "
             "geen document-ID."
+        )
+
+    if zonder_documentnummer:
+        raise RuntimeError(
+            "Dashboardcontrole mislukt: "
+            f"{zonder_documentnummer} openstaande SO('s) "
+            "hebben geen documentnummer."
         )
 
     if len(ids) != len(set(ids)):

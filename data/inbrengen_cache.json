@@ -1,9 +1,50 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-06T22:57:16.582894+00:00",
+  "bijgewerkt_op": "2026-12-07T10:02:01.087475+00:00",
   "bewaarperiode_dagen": 730,
   "aantal_inbrengen": 50,
   "inbrengen": [
+    {
+      "document_id": "3bb91594-06e2-42a8-9406-eb1f6439aac0",
+      "documentnummer": "2026D63766",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Vaststelling van de begrotingsstaat van het Nationaal Groeifonds voor het jaar 2027",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over verlenging termijn Subsidieregeling Nationaal Groeifonds (Kamerstuk 37020-L-5)",
+      "zaken": [
+        {
+          "zaak_id": "a6218d9b-6fb4-4037-a7a5-4a7c746aafcc",
+          "zaaknummer": "2026Z24791",
+          "soort": "Brief regering",
+          "titel": "Vaststelling van de begrotingsstaat van het Nationaal Groeifonds voor het jaar 2027",
+          "onderwerp": "Verlenging termijn Subsidieregeling Nationaal Groeifonds",
+          "gestart_op": "2026-11-11T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 5,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "18165e12-6d7a-4770-abfe-e3f3d033c2ae",
+              "nummer": 37020,
+              "toevoeging": "L",
+              "titel": "Vaststelling van de begrotingsstaat van het Nationaal Groeifonds voor het jaar 2027",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "37020-L-5"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "b3418fdf-3caa-49ef-9270-6fe57a6a8501",
+              "naam": "vaste commissie voor Economische Zaken",
+              "afkorting": "EZ",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
     {
       "document_id": "288c45b2-ab63-45f6-9b99-968e025b911b",
       "documentnummer": "2026D62632",
@@ -1903,47 +1944,6 @@
               "commissie_id": "b18e6abf-15b8-445f-a177-e1823ee63424",
               "naam": "vaste commissie voor Sociale Zaken en Werkgelegenheid",
               "afkorting": "SZW",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "d7aa3e58-d906-4d91-8d2d-165f26338e43",
-      "documentnummer": "2025D27945",
-      "datum": "2025-06-16T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over de jaarverslagen 2024 (onderdeel Herstel Groningen) (Kamerstuk 36740-VII)",
-      "zaken": [
-        {
-          "zaak_id": "ae670669-0751-4c21-b12b-519d11f14e8e",
-          "zaaknummer": "2025Z08697",
-          "soort": "Begroting",
-          "titel": "Jaarverslag en slotwet Ministerie van Binnenlandse Zaken en Koninkrijksrelaties 2024 ",
-          "onderwerp": "Slotwet Ministerie van Binnenlandse Zaken en Koninkrijksrelaties 2024 ",
-          "gestart_op": "2025-05-21T00:00:00+02:00",
-          "vergaderjaar": "2024-2025",
-          "volgnummer": 0,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "d1796ad1-8451-4a95-9efb-5f7e481545b4",
-              "nummer": 36740,
-              "toevoeging": "VII",
-              "titel": "Jaarverslag en slotwet Ministerie van Binnenlandse Zaken en Koninkrijksrelaties 2024 ",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "36740-VII-0"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "177eb895-6307-4268-94f6-a0f80dc3e358",
-              "naam": "vaste commissie voor Binnenlandse Zaken",
-              "afkorting": "BiZa",
               "relatie": "Voortouwcommissie"
             }
           ]

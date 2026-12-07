@@ -954,7 +954,7 @@ def maak_html(
                 <h2>Filter</h2>
                 <p>
                     Selecteer een commissie of ouderdomscategorie,
-                    of zoek in het onderwerp.
+                    of zoek op documentnummer of onderwerp.
                 </p>
             </div>
 
@@ -1007,7 +1007,7 @@ def maak_html(
                     <input
                         id="search-filter"
                         type="search"
-                        placeholder="Zoek in onderwerp..."
+                        placeholder="Zoek op document of onderwerp..."
                         autocomplete="off"
                     >
                 </div>
@@ -1274,6 +1274,37 @@ def maak_html(
                 return td;
             }}
 
+            function createDocumentCell(documentnummer) {{
+                const td =
+                    document.createElement("td");
+
+                td.className = "document-cell";
+
+                const nummer =
+                    text(documentnummer).trim();
+
+                if (!nummer) {{
+                    td.textContent = "–";
+                    return td;
+                }}
+
+                const link =
+                    document.createElement("a");
+
+                link.className = "document-link";
+                link.textContent = nummer;
+                link.href =
+                    "https://www.tweedekamer.nl/" +
+                    "kamerstukken/detail?id=" +
+                    encodeURIComponent(nummer) +
+                    "&did=" +
+                    encodeURIComponent(nummer);
+
+                td.appendChild(link);
+
+                return td;
+            }}
+
             function createTableRow(overleg) {{
                 const tr =
                     document.createElement("tr");
@@ -1323,6 +1354,12 @@ def maak_html(
                             overleg.datum
                         ),
                         "date-cell"
+                    )
+                );
+
+                tr.appendChild(
+                    createDocumentCell(
+                        overleg.documentnummer
                     )
                 );
 
@@ -1556,6 +1593,7 @@ def maak_html(
 
                         if (search) {{
                             const haystack = [
+                                overleg.documentnummer,
                                 overleg.onderwerp,
                                 overleg.titel,
                                 overlegCommissionLabel(

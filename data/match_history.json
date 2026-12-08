@@ -1,10 +1,10 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-07T10:06:10.139084+00:00",
-  "aantal_matches": 570,
+  "bijgewerkt_op": "2026-12-08T16:25:19.390515+00:00",
+  "aantal_matches": 574,
   "samenvatting": {
-    "beantwoord_exact": 552,
+    "beantwoord_exact": 556,
     "beantwoord_vragenmatch": 18,
     "beantwoord_semantisch": 0
   },
@@ -22552,6 +22552,47 @@
       }
     },
     {
+      "inbreng_document_id": "56e3ed73-5430-4e34-8965-b65ca315bfa8",
+      "verslag_document_id": "32aad68c-26fd-4ea7-bb9b-a55c85ec7001",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-08T16:25:19.390515+00:00",
+      "inbreng": {
+        "datum": "2026-09-24T00:00:00+02:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over cloudbeleid (O.a. Kamerstuk 26643-1542)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
+            "afkorting": "DiZa",
+            "naam": "vaste commissie voor Digitale Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D64469",
+        "datum": "2026-12-08T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Verslag van een schriftelijk overleg over nationaal beleid voor de Nederlandse cloudmarkt (Kamerstuk 26643-1542)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "1ac06566-b292-42b5-a856-f6242cde1ba7",
+          "a026d83d-df4b-49ae-8046-46aeb4be9a95"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z15306",
+          "2026Z15745"
+        ],
+        "matchende_kamerstuknummers": [
+          "26643-1537",
+          "26643-1542"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
       "inbreng_document_id": "aa953d0e-ae04-4c44-9181-607e7b58b05b",
       "verslag_document_id": "087fbd7b-0933-4fdc-907b-e4762e10a5e2",
       "status": "beantwoord_exact",
@@ -23704,6 +23745,47 @@
         ],
         "matchende_kamerstuknummers": [
           "37020-XVI-4"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "11d20d54-4c9e-4fb0-b7d5-3a554afc495c",
+      "verslag_document_id": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-08T16:25:19.390515+00:00",
+      "inbreng": {
+        "datum": "2026-11-04T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "b18e6abf-15b8-445f-a177-e1823ee63424",
+            "afkorting": "SZW",
+            "naam": "vaste commissie voor Sociale Zaken en Werkgelegenheid"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D63875",
+        "datum": "2026-12-07T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "2c4c0e44-b557-4bec-889b-3bac23623e3d",
+          "cbc32c77-85f2-4961-b81a-bbf584e70b51"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z19288",
+          "2026Z19295"
+        ],
+        "matchende_kamerstuknummers": [
+          "36843-18",
+          "25834-203"
         ],
         "aantal_exacte_antwoorden": 1
       }
@@ -25663,6 +25745,44 @@
       }
     },
     {
+      "inbreng_document_id": "d207d681-73ee-4e9a-8e1d-f6eba1cfc5ea",
+      "verslag_document_id": "53c3bb43-f81f-428b-adac-56e5a451fee6",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-08T16:25:19.390515+00:00",
+      "inbreng": {
+        "datum": "2026-11-25T00:00:00+01:00",
+        "titel": "Maatregelen verkeersveiligheid",
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over het ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen (Kamerstuk 29398, nr. 1255)",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+            "afkorting": "I&W",
+            "naam": "vaste commissie voor Infrastructuur en Waterstaat"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D64297",
+        "datum": "2026-12-08T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Verslag van een schriftelijk overleg over ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen (Kamerstuk 29 398, nr. 1255)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "ae18c3e8-028e-4d41-819b-03033fe8de53"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z25093"
+        ],
+        "matchende_kamerstuknummers": [
+          "29398-1255"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
       "inbreng_document_id": "cd4af87b-9925-42ec-8b67-22a46ae09399",
       "verslag_document_id": "5ea8641d-3f83-4827-9e9e-c84f8a23fba8",
       "status": "beantwoord_vragenmatch",
@@ -25945,6 +26065,44 @@
           "22112-4447",
           "22112-4448",
           "32317-1039"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "bfb9716f-9e5c-4107-a5d7-f8b2b081fb25",
+      "verslag_document_id": "61951abc-82c8-4f9a-93d9-e9465fbd9af3",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-08T16:25:19.390515+00:00",
+      "inbreng": {
+        "datum": "2026-12-01T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag schriftelijk overleg over de geannoteerde Agenda Milieuraad 11 december 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
+            "afkorting": "I&W",
+            "naam": "vaste commissie voor Infrastructuur en Waterstaat"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D64283",
+        "datum": "2026-12-08T00:00:00+01:00",
+        "titel": "Milieuraad",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde Agenda Milieuraad 11 december 2026 (Kamerstuk 21501-08-1065)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z26018"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-08-1065"
         ],
         "aantal_exacte_antwoorden": 1
       }

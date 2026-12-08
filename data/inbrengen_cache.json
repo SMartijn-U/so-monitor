@@ -1,8 +1,8 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-07T10:02:01.087475+00:00",
+  "bijgewerkt_op": "2026-12-08T16:21:21.921241+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_inbrengen": 50,
+  "aantal_inbrengen": 54,
   "inbrengen": [
     {
       "document_id": "3bb91594-06e2-42a8-9406-eb1f6439aac0",
@@ -39,6 +39,148 @@
               "commissie_id": "b3418fdf-3caa-49ef-9270-6fe57a6a8501",
               "naam": "vaste commissie voor Economische Zaken",
               "afkorting": "EZ",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "bf99bc35-6a32-4376-b09a-15762d008e1e",
+      "documentnummer": "2026D64157",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. de geannoteerde agenda van de Raad Algemene Zaken van 15 december 2026",
+      "zaken": [
+        {
+          "zaak_id": "b63ce4ac-5823-4a81-afd0-27661fa79f3a",
+          "zaaknummer": "2026Z26754",
+          "soort": "Brief regering",
+          "titel": null,
+          "onderwerp": "Geannoteerde agenda van de Raad Algemene Zaken van 15 december 2026",
+          "gestart_op": "2026-11-30T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": -1,
+          "kamerstukdossiers": [],
+          "kamerstuknummers": [],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "c58607ca-914d-4c14-b911-76ee39ca3dda",
+              "naam": "vaste commissie voor Europese Zaken",
+              "afkorting": "EU",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "04cb880c-10b8-4f26-b392-5bed4d396fee",
+      "documentnummer": "2026D64196",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over de geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 (o.a. Kamerstuk 21501-02, nr. 3510)",
+      "zaken": [
+        {
+          "zaak_id": "ad7a2015-8020-42b5-8bfc-b936950ef5a2",
+          "zaaknummer": "2026Z25059",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
+          "gestart_op": "2026-11-16T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 3510,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "nummer": 21501,
+              "toevoeging": "02",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-02-3510"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+              "naam": "vaste commissie voor Buitenlandse Zaken",
+              "afkorting": "BuZa",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "b2a4ec81-9061-415b-8428-c154b42ab014",
+      "documentnummer": "2026D64117",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+      "zaken": [
+        {
+          "zaak_id": "495c415e-4c67-4205-be15-f26896bfb3b6",
+          "zaaknummer": "2026Z27203",
+          "soort": "Brief regering",
+          "titel": null,
+          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+          "gestart_op": "2026-12-03T00:00:00+01:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": -1,
+          "kamerstukdossiers": [],
+          "kamerstuknummers": [],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+              "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+              "afkorting": "LVVN",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "a2a08066-3e7f-4532-8d28-db0f93e960b8",
+      "documentnummer": "2026D64055",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Inbreng verslag van een schriftelijk overleg over Kabinetsreactie advies Gezondheidsraad Transgenderzorg voor jongeren (Kamerstuk 31016-377)",
+      "zaken": [
+        {
+          "zaak_id": "ed88103f-1b65-4d50-93b5-f1481490353b",
+          "zaaknummer": "2026Z22145",
+          "soort": "Brief regering",
+          "titel": "Ziekenhuiszorg",
+          "onderwerp": "Kabinetsreactie advies Gezondheidsraad Transgenderzorg voor Jongeren",
+          "gestart_op": "2026-10-13T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 377,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "80d26573-c121-4d58-b245-5891ce4f5a69",
+              "nummer": 31016,
+              "toevoeging": null,
+              "titel": "Ziekenhuiszorg",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "31016-377"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
               "relatie": "Voortouwcommissie"
             }
           ]
@@ -221,13 +363,24 @@
           "zaak_id": "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae",
           "zaaknummer": "2026Z26018",
           "soort": "Brief regering",
-          "titel": null,
-          "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
+          "titel": "Milieuraad",
+          "onderwerp": "Geannoteerde Agenda Milieuraad van 11 december 2026",
           "gestart_op": "2026-11-24T00:00:00+01:00",
           "vergaderjaar": "2026-2027",
-          "volgnummer": -1,
-          "kamerstukdossiers": [],
-          "kamerstuknummers": [],
+          "volgnummer": 1065,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "nummer": 21501,
+              "toevoeging": "08",
+              "titel": "Milieuraad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-08-1065"
+          ],
           "voortouwcommissies": [
             {
               "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",

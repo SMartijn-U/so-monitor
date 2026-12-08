@@ -1,14 +1,545 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-07T10:04:06.705177+00:00",
+  "bijgewerkt_op": "2026-12-08T16:23:18.842587+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_verslagen": 594,
+  "aantal_verslagen": 598,
   "samenvatting": {
-    "resolved_met_zaken": 578,
+    "resolved_met_zaken": 582,
     "verwerkt_zonder_zaken": 16,
     "onvolledig": 0
   },
   "verslagen": [
+    {
+      "document_id": "53c3bb43-f81f-428b-adac-56e5a451fee6",
+      "documentnummer": "2026D64297",
+      "datum": "2026-12-08T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Verslag van een schriftelijk overleg over ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen (Kamerstuk 29 398, nr. 1255)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "29398-1255",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 29 398, nr. 1255"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "> Retouradres Postbus 20901 2500 EX  Den Haag\n\nDe voorzitter van de Tweede Kamer                                                                         Ministerie van\nder Staten-Generaal                                                                                       Infrastructuur en\n                                                                                                          Waterstaat\nPostbus 20018                                                                                             Rijnstraat 8\n2500 EA  DEN HAAG                                                                                         2515 XP  Den Haag\n                                                                                                          Postbus 20901\n                                                                                                          2500 EX Den Haag\n\n                                                                                                          T   070-456 0000\n                                                                                                          F   070-456 1111\n\n\n                                                                                                          Ons kenmerk\n                                                                                                          IENW/BSK-2026/237963\n Datum           8 december 2026\n Betreft         Schriftelijk Overleg voorhang ontwerpbesluit houdende                                    Uw kenmerk\n                                                                                                          29398, nr. 1255\n                 wijziging van verschillende algemene maatregelen van\n                 bestuur voor het opnemen van voorschriften voor lichte                                   Bijlage(n)\n                 elektrische voertuigen                                                                   1\n\n\nGeachte voorzitter,\n\nMet belangstelling heeft het ministerie van Infrastructuur en Waterstaat (hierna\nhet ministerie van IenW) kennisgenomen van de inbreng van de vaste Commissie\nvoor Infrastructuur en Waterstaat voor het Schriftelijk Overleg voorhang\nontwerpbesluit houdende wijziging van verschillende algemene maatregelen van\nbestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen,\nzoals ontvangen op 25 november 2026.\n\nDe fracties van D66, VVD, PRO, PVV en CDA hebben in dit schriftelijk overleg\nvragen ingebracht. Met deze brief ontvangt u de beantwoording van de gestelde\nvragen. De beantwoording vindt per fractie plaats.\n\nHoogachtend,\n\nDE MINISTER VAN INFRASTRUCTUUR EN WATERSTAAT,\n\n\n\n\n\nVincent Karremans\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                          Page 1 of 61",
+        "kamerstuknummers": [],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "29398-1255",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "29398-1255"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "29398-1255",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "e327ad22-9421-4f0b-b896-5fdc1f579262",
+              "documentnummer": "2026D57963",
+              "soort": "Brief regering",
+              "titel": "Maatregelen verkeersveiligheid",
+              "onderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
+              "datum": "2026-11-16T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1255,
+              "kamerstukdossier_id": "967e86a3-2266-45a9-afad-43bcdd95f470",
+              "dossiernummer": 29398,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "ae18c3e8-028e-4d41-819b-03033fe8de53",
+              "zaaknummer": "2026Z25093",
+              "soort": "Brief regering",
+              "titel": "Maatregelen verkeersveiligheid",
+              "onderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1255,
+              "kamerstukdossier_id": "967e86a3-2266-45a9-afad-43bcdd95f470",
+              "dossiernummer": 29398,
+              "toevoeging": null,
+              "document_id": "e327ad22-9421-4f0b-b896-5fdc1f579262",
+              "documentnummer": "2026D57963",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "ae18c3e8-028e-4d41-819b-03033fe8de53",
+          "zaaknummer": "2026Z25093",
+          "soort": "Brief regering",
+          "titel": "Maatregelen verkeersveiligheid",
+          "onderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "29398-1255"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "32aad68c-26fd-4ea7-bb9b-a55c85ec7001",
+      "documentnummer": "2026D64469",
+      "datum": "2026-12-08T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Verslag van een schriftelijk overleg over nationaal beleid voor de Nederlandse cloudmarkt (Kamerstuk 26643-1542)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "26643-1542",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 26643-1542"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "> Retouradres Postbus 20401 2500 EK Den Haag                                                              DG Digitaliseringsbeleid\n\n                                                                                                          samenleving en overheid\n                                                                                                          (i.o.)\nDe Voorzitter van de Tweede Kamer\nder Staten-Generaal                                                                                       Postadres\nPrinses Irenestraat 6                                                                                     Postbus 20401\n2595 BD  DEN HAAG                                                                                         2500 EK Den Haag\n\n                                                                                                          Overheidsidentificatienr\n                                                                                                          00000001003214369000\n\n                                                                                                          T  070 379 8911 (algemeen)\n                                                                                                          F  070 378 6011 (algemeen)\n                                                                                                          www.rijksoverheid.nl/ezk\n\n\n                                                                                                          Ons kenmerk\n                                                                                                          DGDSO i.o./109291118\n\n                                                                                                          Uw kenmerk\nDatum       8 december 2026                                                                               2026D45836\nBetreft     Schriftelijk overleg inzake cloudbeleid\n\nGeachte Voorzitter,\n\nHierbij ontvangt uw Kamer de antwoorden op de schriftelijke vragen van de vaste\ncommissie Digitale Zaken inzake de brieven d.d. 1 juli 2026 'Stand van zaken van\nde uitgevoerde verkenning naar de soevereine overheidscloud in het kader van de\nNederlandse Digitaliseringsstrategie (NDS) (Kamerstuk 26643-1537); d.d. 3 juli\n2026 'Herziening Rijksbreed Cloudbeleid 2026 (Kamerstuk 26643-1541); en d.d. 3\njuli 'Nationaal beleid voor de Nederlandse cloudmarkt' (Kamerstuk 26643-1542).\nMet het verzenden van deze beantwoording wordt voldaan aan het verzoek van de\nCommissie Digitale Zaken om de beantwoording vóór het commissiedebat Digitale\nautonomie te delen.\n\n\n\n\n\n\n\nW.J.M. Aerdts\nStaatssecretaris van Economische Zaken en Klimaat\n\n\n\n\n\n\n\nEric van der Burg\nStaatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                          Pagina 1 van 44",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "26643-1537",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 26643-1537"
+          },
+          {
+            "kamerstuknummer": "26643-1542",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 26643-1542"
+          }
+        ],
+        "contextuele_verwijzingen": [
+          {
+            "kamerstuknummer": "26643-1541",
+            "gevonden_via": "eerste_pagina",
+            "context": "voetnoot",
+            "originele_tekst": "Kamerstuk 26643-1541"
+          }
+        ],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "26643-1542",
+          "gevonden_via": [
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "26643-1537",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "26643-1542",
+        "26643-1537"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "26643-1542",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "60c58b43-2fcc-47ac-b836-a4020d11f9c2",
+              "documentnummer": "2026D35322",
+              "soort": "Brief regering",
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "onderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
+              "datum": "2026-07-03T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1542,
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "dossiernummer": 26643,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "a026d83d-df4b-49ae-8046-46aeb4be9a95",
+              "zaaknummer": "2026Z15745",
+              "soort": "Brief regering",
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "onderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1542,
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "dossiernummer": 26643,
+              "toevoeging": null,
+              "document_id": "60c58b43-2fcc-47ac-b836-a4020d11f9c2",
+              "documentnummer": "2026D35322",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "26643-1537",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "8f70b83e-a809-497b-b351-2dc5e57c82ee",
+              "documentnummer": "2026D34379",
+              "soort": "Brief regering",
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "onderwerp": "Stand van zaken van de uitgevoerde verkenning naar de soevereine overheidscloud in het kader van de Nederlandse Digitaliseringsstrategie (NDS)",
+              "datum": "2026-07-01T00:00:00+02:00",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1537,
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "dossiernummer": 26643,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "1ac06566-b292-42b5-a856-f6242cde1ba7",
+              "zaaknummer": "2026Z15306",
+              "soort": "Brief regering",
+              "titel": "Informatie- en communicatietechnologie (ICT)",
+              "onderwerp": "Stand van zaken van de uitgevoerde verkenning naar de soevereine overheidscloud in het kader van de Nederlandse Digitaliseringsstrategie (NDS)",
+              "vergaderjaar": "2025-2026",
+              "volgnummer": 1537,
+              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
+              "dossiernummer": 26643,
+              "toevoeging": null,
+              "document_id": "8f70b83e-a809-497b-b351-2dc5e57c82ee",
+              "documentnummer": "2026D34379",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Stand van zaken van de uitgevoerde verkenning naar de soevereine overheidscloud in het kader van de Nederlandse Digitaliseringsstrategie (NDS)",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "a026d83d-df4b-49ae-8046-46aeb4be9a95",
+          "zaaknummer": "2026Z15745",
+          "soort": "Brief regering",
+          "titel": "Informatie- en communicatietechnologie (ICT)",
+          "onderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "26643-1542"
+          ]
+        },
+        {
+          "zaak_id": "1ac06566-b292-42b5-a856-f6242cde1ba7",
+          "zaaknummer": "2026Z15306",
+          "soort": "Brief regering",
+          "titel": "Informatie- en communicatietechnologie (ICT)",
+          "onderwerp": "Stand van zaken van de uitgevoerde verkenning naar de soevereine overheidscloud in het kader van de Nederlandse Digitaliseringsstrategie (NDS)",
+          "vergaderjaar": "2025-2026",
+          "kamerstuknummers": [
+            "26643-1537"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "61951abc-82c8-4f9a-93d9-e9465fbd9af3",
+      "documentnummer": "2026D64283",
+      "datum": "2026-12-08T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Milieuraad",
+      "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde Agenda Milieuraad 11 december 2026 (Kamerstuk 21501-08-1065)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "21501-08-1065",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 21501-08-1065"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "Beantwoording schriftelijk overleg Milieuraad 11 december 2026\n\nInleiding\n\nSinds de verzending van de geannoteerde agenda van de Milieuraad van 11 december aan de\nTweede Kamer zijn, behalve de algemene oriëntatie over het EU emissiehandelsysteem (ETS), alle\noverige onderwerpen van de agenda gehaald (Beleidsdebat over het EU-raamwerk voor\nklimaatbestendigheid; beleidsdebat over het post-2030 klimaatraamwerk; algemene oriëntatie CO2-\nemissienormen voor personen- en bestelauto’s).\nWel is een aantal diversenpunten aan de agenda toegevoegd:\n    -    Commissaris Hoekstra en commissaris Roswall presenteren beiden hun\n         vereenvoudigingsrapport.\n    -    De Europese Commissie (hierna: Commissie) presenteert het EU-raamwerk voor\n         klimaatbestendigheid.\n    -    Hongarije presenteert een non-paper over het EU-raamwerk voor klimaatbestendigheid.\n    -    Nederland presenteert samen met een groep lidstaten een non-paper over PFAS.\n    -    Frankrijk presenteert een non-paper over de verordening inzake verpakkingen en\n         verpakkingsafval.\n    -    Tsjechië vraagt een diversenpunt aan over de handhaving van de regels voor overbrenging\n         van afvalstoffen.\n    -    België vraagt een diversenpunt aan over de gezamenlijke Belgisch-Chileense kandidatuur\n         voor BBNJ (biodiversiteitsbescherming buiten de nationale rechtsmacht).\n\nPFAS\n\nVraag 1:\nDe leden van de D66-fractie stellen vast dat het PFAS-verbod wordt vertraagd door een intensieve\nlobby van de chemische industrie. Ondertussen kosten PFAS-filters drinkwaterbedrijven jaarlijks 675\nmiljoen euro extra, en die rekening belandt uiteindelijk bij de burger. Het kabinet zegt het huidige\nbeschermingsniveau te willen behouden. Deze leden juichen dat toe en wijzen erop dat het kabinet\nbij de digitale omnibus al liet zien dat het kritisch durft te zijn. Is de staatssecretaris bereid\ndiezelfde kritische houding in te nemen in de Milieuraad, zowel bij de milieuomnibus als bij het\nPFAS-verbod?\n\n    Antwoord:\n    In december starten naar verwachting de triloogonderhandelingen over de Milieuomnibus\n    tussen het Europees Parlement, de Raad van de Europese Unie (hierna: Raad) en de Commissie.\n    Tijdens dit proces blijft het kabinet kritisch meekijken op de ontwikkelingen.\n    Daarbij zal nadrukkelijk aandacht worden besteed aan de voorgestelde wijzigingen en het\n    gevolg hiervan op de huidige milieu- en natuurbeschermingsniveaus en -doelstellingen.\n    De inzet van het kabinet is een ambitieuze restrictie die ervoor gaat zorgen dat de emissies van\n    PFAS naar het milieu vergaand worden beperkt. Mede hierom is ook een non-paper over de\n    PFAS-restrictie door Nederland geagendeerd in deze Milieuraad. Het kabinet zal het komende\n    voorstel van de Commissie daar kritisch op beoordelen op ambitie en tempo. Vooralsnog is het\n    restrictievoorstel niet vertraagd. De procedure neemt echter meer tijd in beslag dan gemiddeld.\n    Door de grote reikwijdte van het voorstel zijn tijdens de wettelijke inspraakmomenten zeer veel\n    reacties van belanghebbenden ontvangen, en de verwerking daarvan was tijdrovender dan bij\n    een gemiddelde restrictie.\n\nVraag 2:\nDe leden van de VVD-fractie steunen de inzet om in Europees verband tot een PFAS-restrictie te\nkomen. Tegelijkertijd zijn er toepassingen van PFAS waarvoor op dit moment nog geen volwaardige\nalternatieven beschikbaar zijn, bijvoorbeeld in de medische sector, de chipindustrie en de defensie-\nindustrie. Welke inzet pleegt de staatssecretaris ten aanzien van uitzonderingen en\novergangstermijnen voor dergelijke toepassingen? Hoe wordt daarbij rekening gehouden met de\nstrategische belangen van Nederland en Europa?\n\n         Antwoord:",
+        "kamerstuknummers": [],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-08-1065",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-08-1065"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-08-1065",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "6177e85a-f123-431b-afd1-2df33cd8dde3",
+              "documentnummer": "2026D60341",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
+              "datum": "2026-11-24T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1065,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae",
+              "zaaknummer": "2026Z26018",
+              "soort": "Brief regering",
+              "titel": "Milieuraad",
+              "onderwerp": "Geannoteerde Agenda Milieuraad van 11 december 2026",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1065,
+              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
+              "dossiernummer": 21501,
+              "toevoeging": "08",
+              "document_id": "6177e85a-f123-431b-afd1-2df33cd8dde3",
+              "documentnummer": "2026D60341",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae",
+          "zaaknummer": "2026Z26018",
+          "soort": "Brief regering",
+          "titel": "Milieuraad",
+          "onderwerp": "Geannoteerde Agenda Milieuraad van 11 december 2026",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-08-1065"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
+      "documentnummer": "2026D63875",
+      "datum": "2026-12-07T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Verslag van een schriftelijk overleg over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "25834-203",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 25834-203"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "In de vaste commissie voor Sociale Zaken en Werkgelegenheid bestond bij enkele fracties de\nbehoefte een aantal vragen en opmerkingen voor te leggen aan de minister van Werk en\nParticipatie over de op 18 september 2026 ontvangen brief over Voortgang implementatie\nAsbestrichtlijn (Kamerstuk 25 834, nr. 203) en de op 18 september 2026 ontvangen brief over\nKennisgeving overslaan voorhangprocedure wijzigingsbesluit implementatie Asbestrichtlijn\n(Kamerstuk 36 843, nr. 18).\n\nVragen en opmerkingen van de leden van de D66-fractie\nDe leden van de D66-fractie hebben met interesse kennisgenomen van de Kamerbrief Voortgang\nimplementatie Asbestrichtlijn en hebben hier op dit moment geen verdere vragen over.\n\nVragen en opmerkingen van de leden van de PRO-fractie\nDe leden van de PRO-fractie hebben met belangstelling kennisgenomen van de voorliggende\nstukken. Deze leden hebben hierover meerdere vragen.\nTen eerste vragen de leden van de PRO-fractie of niet had voorkomen kunnen worden dat er met\nstoom en kokend water een voorstel moet komen aangezien de implementatietermijn al is\nverstreken. Deze leden vragen om een tijdspad van wat er de afgelopen periode is gebeurd en\nwelke stappen al zijn ondernomen.\n\nVanaf de publicatie van de Richtlijn in november 2023 is hard gewerkt aan de implementatie\nhiervan. Ik heb uw Kamer gedurende dit proces steeds geïnformeerd over zowel de planning als de\ninhoud van de voorgenomen wijze van implementatie. Bijvoorbeeld in de brief van 21 december\n20231 waarin is aangegeven dat twee jaar een korte periode is om alle wijzigingen door te voeren.\n\n\nDe wijzigingen die na amendering in het Europees Parlement zijn doorgevoerd in de Richtlijn,\nhebben een grote impact op het Nederlandse asbeststelsel. Ondanks het feit dat de Nederlandse\nregelgeving al in lijn ligt met het beschermingsniveau van de Richtlijn, vergt de implementatie veel\nwijzigingen in de wet- en regelgeving en in de uitvoering.\nOmdat we in Nederland al een uitgebreid asbeststelsel hebben, zijn de wijzigingen die de Richtlijn\nmet zich meebrengt voor de Nederlandse situatie ingrijpend. We hebben last van een remmende\nvoorsprong. We hebben gezocht naar een goede invulling van de interpretatieruimte van de\nAsbestrichtlijn, die passend is voor de Nederlandse situatie. Daar is een zorgvuldig proces voor\ningericht. Daarbij is vanaf april 2024 ook intensief afgestemd met stakeholders in een\nklankbordgroep. Omdat asbest nog op veel plekken aanwezig is, is een zorgvuldige overgang ook\ncruciaal voor de energietransitie, woningbouwopgave en defensiegereedheid. Het werk mag niet\nstilvallen.\n\nHieronder staan de belangrijkste stappen die sinds november 2023 zijn gezet:\n        Een wijziging van de Arbeidsomstandighedenwet om een vergunningplicht en de inzet van\n         de Wet Bibob te kunnen realiseren. Dit wetsvoorstel is in februari 2025 voor\n         internetconsultatie aangeboden en uiteindelijk op 23 september 2026 ondertekend en op\n         30 september 2026 gepubliceerd in het Staatsblad.2\n        Een wijzigingsbesluit ter wijziging van het Arbeidsomstandighedenbesluit, het\n         Asbestverwijderingsbesluit, het Besluit bouwwerken leefomgeving en het\n         Omgevingsbesluit. Dit wijzigingsbesluit is in april 2026 voor internetconsultatie\n         aangeboden. De Raad van State heeft inmiddels positief geadviseerd op het\n         wijzigingsbesluit en ik werk aan de afronding ervan.\n        Een wijziging van de Arbeidsomstandighedenregeling. Deze is gelijktijdig met het\n         wijzigingsbesluit in consultatie gebracht. Mede naar aanleiding van de consultatie zijn\n         wijzigingen doorgevoerd. Het laatste concept is nu nogmaals aangeboden aan de betrokken\n         toezichthouders en uitvoerders voor een toets op uitvoerbaarheid en handhaafbaarheid.\n        Er zijn partijen gezocht en gevonden voor het verlenen van vergunningen, het erkennen\n         van opleidingen en het registreren van opleidingen. Waar nodig is daar in de wetgeving\n         rekening mee gehouden en zijn er onder andere beleidsregels en samenwerkingsafspraken\n         in de maak (afrondend).  De processen daar zijn gericht op inwerkingtreding in maart 2027.\n\n\n\n1 Kamerstukken II 2023/24, 25834, nr. 194.\n\n2 Wet van 23 september 2026 tot wijziging van de Arbeidsomstandighedenwet in verband met een nieuwe\nvergunningplicht bij bepaalde asbestwerkzaamheden ten behoeve van de implementatie van Richtlijn (EU)\n2023/2668, Stb. 2026, 292.\n\n\n\n\n\n                                                                                                          Pagina 1 van 21",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "25834-203",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 25 834, nr. 203"
+          },
+          {
+            "kamerstuknummer": "36843-18",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 36 843, nr. 18"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "25834-203",
+          "gevonden_via": [
+            "onderwerp",
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "36843-18",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "25834-203",
+        "36843-18"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "25834-203",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "ba976b83-2b9f-4c65-8666-7637460ffcc6",
+              "documentnummer": "2026D44673",
+              "soort": "Brief regering",
+              "titel": "Problematiek rondom asbest",
+              "onderwerp": "Voortgang implementatie Asbestrichtlijn",
+              "datum": "2026-09-18T00:00:00+02:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 203,
+              "kamerstukdossier_id": "4a102135-a878-428b-9e6c-239561239cea",
+              "dossiernummer": 25834,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "cbc32c77-85f2-4961-b81a-bbf584e70b51",
+              "zaaknummer": "2026Z19295",
+              "soort": "Brief regering",
+              "titel": "Problematiek rondom asbest",
+              "onderwerp": "Voortgang implementatie Asbestrichtlijn",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 203,
+              "kamerstukdossier_id": "4a102135-a878-428b-9e6c-239561239cea",
+              "dossiernummer": 25834,
+              "toevoeging": null,
+              "document_id": "ba976b83-2b9f-4c65-8666-7637460ffcc6",
+              "documentnummer": "2026D44673",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Voortgang implementatie Asbestrichtlijn",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "36843-18",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "b610af67-82e1-47bd-bf0b-20942535e30c",
+              "documentnummer": "2026D44647",
+              "soort": "Brief regering",
+              "titel": "Wijziging van de Arbeidsomstandighedenwet in verband met een nieuwe vergunningplicht bij bepaalde asbestwerkzaamheden ten behoeve van de implementatie van Richtlijn (EU) 2023/2668 ",
+              "onderwerp": "Kennisgeving overslaan voorhangprocedure wijzigingsbesluit implementatie Asbestrichtlijn",
+              "datum": "2026-09-18T00:00:00+02:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 18,
+              "kamerstukdossier_id": "aa36d049-6735-4e2c-9402-95de86ba16af",
+              "dossiernummer": 36843,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "2c4c0e44-b557-4bec-889b-3bac23623e3d",
+              "zaaknummer": "2026Z19288",
+              "soort": "Brief regering",
+              "titel": "Wijziging van de Arbeidsomstandighedenwet in verband met een nieuwe vergunningplicht bij bepaalde asbestwerkzaamheden ten behoeve van de implementatie van Richtlijn (EU) 2023/2668 ",
+              "onderwerp": "Kennisgeving overslaan voorhangprocedure wijzigingsbesluit implementatie Asbestrichtlijn",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 18,
+              "kamerstukdossier_id": "aa36d049-6735-4e2c-9402-95de86ba16af",
+              "dossiernummer": 36843,
+              "toevoeging": null,
+              "document_id": "b610af67-82e1-47bd-bf0b-20942535e30c",
+              "documentnummer": "2026D44647",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Kennisgeving overslaan voorhangprocedure wijzigingsbesluit implementatie Asbestrichtlijn",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "cbc32c77-85f2-4961-b81a-bbf584e70b51",
+          "zaaknummer": "2026Z19295",
+          "soort": "Brief regering",
+          "titel": "Problematiek rondom asbest",
+          "onderwerp": "Voortgang implementatie Asbestrichtlijn",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "25834-203"
+          ]
+        },
+        {
+          "zaak_id": "2c4c0e44-b557-4bec-889b-3bac23623e3d",
+          "zaaknummer": "2026Z19288",
+          "soort": "Brief regering",
+          "titel": "Wijziging van de Arbeidsomstandighedenwet in verband met een nieuwe vergunningplicht bij bepaalde asbestwerkzaamheden ten behoeve van de implementatie van Richtlijn (EU) 2023/2668 ",
+          "onderwerp": "Kennisgeving overslaan voorhangprocedure wijzigingsbesluit implementatie Asbestrichtlijn",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "36843-18"
+          ]
+        }
+      ]
+    },
     {
       "document_id": "19b9bd2a-35bb-4564-a830-a651d6a88d29",
       "documentnummer": "2026D63284",

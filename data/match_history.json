@@ -1,11 +1,11 @@
 {
   "versie": 1,
   "aangemaakt_op": "2026-12-02T23:22:04.563563+00:00",
-  "bijgewerkt_op": "2026-12-08T16:25:19.390515+00:00",
-  "aantal_matches": 574,
+  "bijgewerkt_op": "2026-12-10T12:26:47.233699+00:00",
+  "aantal_matches": 577,
   "samenvatting": {
-    "beantwoord_exact": 556,
-    "beantwoord_vragenmatch": 18,
+    "beantwoord_exact": 558,
+    "beantwoord_vragenmatch": 19,
     "beantwoord_semantisch": 0
   },
   "matches": [
@@ -26105,6 +26105,353 @@
           "21501-08-1065"
         ],
         "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "04cb880c-10b8-4f26-b392-5bed4d396fee",
+      "verslag_document_id": "c83d042f-f385-48c5-8518-e7340a2222fa",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-10T12:26:47.233699+00:00",
+      "inbreng": {
+        "datum": "2026-12-07T00:00:00+01:00",
+        "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+        "onderwerp": "Inbreng verslag schriftelijk overleg over o.a. geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "4e995993-6961-4d0b-b054-ae2ab9e93b1b",
+            "afkorting": "BuZa",
+            "naam": "vaste commissie voor Buitenlandse Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D65021",
+        "datum": "2026-12-09T00:00:00+01:00",
+        "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 (Kamerstuk 21501-02-3514)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "00b9039b-fc41-4f3c-9036-0abe661db23a",
+          "05f908b0-8ce7-4f34-8d9c-7e0971d37370",
+          "ad7a2015-8020-42b5-8bfc-b936950ef5a2"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z27494",
+          "2026Z24512",
+          "2026Z25059"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-02-3514",
+          "32735-443",
+          "21501-02-3510"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "b2a4ec81-9061-415b-8428-c154b42ab014",
+      "verslag_document_id": "5c378d41-0369-4781-b296-82b6f5b0bbab",
+      "status": "beantwoord_exact",
+      "methode": "exact",
+      "vastgesteld_op": "2026-12-10T12:26:47.233699+00:00",
+      "inbreng": {
+        "datum": "2026-12-07T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
+            "afkorting": "LVVN",
+            "naam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D64876",
+        "datum": "2026-12-09T00:00:00+01:00",
+        "titel": "Landbouw- en Visserijraad",
+        "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026 (Kamerstuk 21501-32-1862)"
+      },
+      "bewijs": {
+        "type": "zaak_overlap",
+        "matchende_zaak_ids": [
+          "495c415e-4c67-4205-be15-f26896bfb3b6"
+        ],
+        "matchende_zaaknummers": [
+          "2026Z27203"
+        ],
+        "matchende_kamerstuknummers": [
+          "21501-32-1862"
+        ],
+        "aantal_exacte_antwoorden": 1
+      }
+    },
+    {
+      "inbreng_document_id": "bf99bc35-6a32-4376-b09a-15762d008e1e",
+      "verslag_document_id": "34fd251f-d26b-4625-9797-f3f43db5451f",
+      "status": "beantwoord_vragenmatch",
+      "methode": "vragenmatch",
+      "vastgesteld_op": "2026-12-10T12:26:47.233699+00:00",
+      "inbreng": {
+        "datum": "2026-12-07T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. de geannoteerde agenda van de Raad Algemene Zaken van 15 december 2026",
+        "voortouwcommissies": [
+          {
+            "commissie_id": "c58607ca-914d-4c14-b911-76ee39ca3dda",
+            "afkorting": "EU",
+            "naam": "vaste commissie voor Europese Zaken"
+          }
+        ]
+      },
+      "verslag": {
+        "documentnummer": "2026D64950",
+        "datum": "2026-12-09T00:00:00+01:00",
+        "titel": null,
+        "onderwerp": "Verslag van een schriftelijk overleg over geannoteerde agenda van de Raad Algemene Zaken van 15 december 2026"
+      },
+      "bewijs": {
+        "type": "vragenmatch",
+        "matchdrempel": 5,
+        "aantal_vraagmatches": 46,
+        "aantal_inbrengvragen": 52,
+        "aantal_verslagvragen": 52,
+        "kandidaatscore": 1.0,
+        "vraagmatches": [
+          {
+            "inbreng_vraag_id": "I-Q001",
+            "verslag_vraag_id": "V-Q001",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q002",
+            "verslag_vraag_id": "V-Q002",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q003",
+            "verslag_vraag_id": "V-Q003",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q004",
+            "verslag_vraag_id": "V-Q004",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q005",
+            "verslag_vraag_id": "V-Q005",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q006",
+            "verslag_vraag_id": "V-Q006",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q007",
+            "verslag_vraag_id": "V-Q007",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q008",
+            "verslag_vraag_id": "V-Q008",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q010",
+            "verslag_vraag_id": "V-Q010",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q011",
+            "verslag_vraag_id": "V-Q011",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q012",
+            "verslag_vraag_id": "V-Q012",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q013",
+            "verslag_vraag_id": "V-Q013",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q014",
+            "verslag_vraag_id": "V-Q014",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q015",
+            "verslag_vraag_id": "V-Q015",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q016",
+            "verslag_vraag_id": "V-Q016",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q017",
+            "verslag_vraag_id": "V-Q017",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q018",
+            "verslag_vraag_id": "V-Q018",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q019",
+            "verslag_vraag_id": "V-Q019",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q020",
+            "verslag_vraag_id": "V-Q020",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q021",
+            "verslag_vraag_id": "V-Q021",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q025",
+            "verslag_vraag_id": "V-Q025",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q026",
+            "verslag_vraag_id": "V-Q026",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q027",
+            "verslag_vraag_id": "V-Q027",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q028",
+            "verslag_vraag_id": "V-Q028",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q029",
+            "verslag_vraag_id": "V-Q029",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q031",
+            "verslag_vraag_id": "V-Q031",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q032",
+            "verslag_vraag_id": "V-Q032",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q033",
+            "verslag_vraag_id": "V-Q033",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q034",
+            "verslag_vraag_id": "V-Q034",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q035",
+            "verslag_vraag_id": "V-Q035",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q036",
+            "verslag_vraag_id": "V-Q036",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q037",
+            "verslag_vraag_id": "V-Q037",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q038",
+            "verslag_vraag_id": "V-Q038",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q039",
+            "verslag_vraag_id": "V-Q039",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q040",
+            "verslag_vraag_id": "V-Q040",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q041",
+            "verslag_vraag_id": "V-Q041",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q042",
+            "verslag_vraag_id": "V-Q042",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q043",
+            "verslag_vraag_id": "V-Q043",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q044",
+            "verslag_vraag_id": "V-Q044",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q046",
+            "verslag_vraag_id": "V-Q046",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q047",
+            "verslag_vraag_id": "V-Q047",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q048",
+            "verslag_vraag_id": "V-Q048",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q049",
+            "verslag_vraag_id": "V-Q049",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q050",
+            "verslag_vraag_id": "V-Q050",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q051",
+            "verslag_vraag_id": "V-Q051",
+            "score": 1.0
+          },
+          {
+            "inbreng_vraag_id": "I-Q052",
+            "verslag_vraag_id": "V-Q052",
+            "score": 1.0
+          }
+        ]
       }
     }
   ]

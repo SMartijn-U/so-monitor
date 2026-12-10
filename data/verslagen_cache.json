@@ -1,14 +1,421 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-08T16:23:18.842587+00:00",
+  "bijgewerkt_op": "2026-12-10T12:24:38.134949+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_verslagen": 598,
+  "aantal_verslagen": 601,
   "samenvatting": {
-    "resolved_met_zaken": 582,
-    "verwerkt_zonder_zaken": 16,
+    "resolved_met_zaken": 584,
+    "verwerkt_zonder_zaken": 17,
     "onvolledig": 0
   },
   "verslagen": [
+    {
+      "document_id": "5c378d41-0369-4781-b296-82b6f5b0bbab",
+      "documentnummer": "2026D64876",
+      "datum": "2026-12-09T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Landbouw- en Visserijraad",
+      "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026 (Kamerstuk 21501-32-1862)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "21501-32-1862",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 21501-32-1862"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "> Retouradres Postbus 20401 2500 EK Den Haag                                                            Directoraat-generaal Agro\n\n                                                                                                        Directie Europees, Internationaal\n                                                                                                        en Agro economisch beleid\nDe Voorzitter van de Tweede Kamer                                                                       Bezoekadres\nder Staten-Generaal                                                                                     Bezuidenhoutseweg 73\nPrinses Irenestraat 6                                                                                   2594 AC Den Haag\n2595 BD DEN HAAG                                                                                        Postadres\n                                                                                                        Postbus 20401\n                                                                                                        2500 EK Den Haag\n\n                                                                                                        Overheidsidentificatienr\n                                                                                                        00000001858272854000\n\n                                                                                                        T  070 379 8911 (algemeen)\n                                                                                                        F  070 378 6100 (algemeen)\n                                                                                                        www.rijksoverheid.nl/lvvn\n\n\n                                                                                                        Ons kenmerk\nDatum       9 december 2026                                                                             DGA-EIA / 109278402\nBetreft     Beantwoording schriftelijk overleg Landbouw- en Visserijraad 14 en 15                       Uw kenmerk\n            december 2026\n                                                                                                        Bijlage(n)\nGeachte Voorzitter,\n\nMet deze brief beantwoorden wij de vragen van de leden van de fracties van D66,\nVVD, PRO, PVV, CDA, JA21, PvdD en BBB in de Tweede Kamer die zijn gesteld\ntijdens het schriftelijk overleg van 7 december jl. over de Landbouw- en\nVisserijraad (hierna: Raad) van 14 en 15 december 2026.\n\nVragen en opmerkingen van de leden van de D66-fractie\nDe leden van de D66-fractie hebben met belangstelling kennisgenomen van de\nstukken voor het schriftelijk overleg Landbouw- en Visserijraad. Deze leden\nhebben hierover een aantal vragen.\n\n1. De leden van de D66-fractie vinden het belangrijk dat vissers ook op de lange\ntermijn kunnen blijven vissen. Dit vraagt om vangstquota die voldoende ruimte\nbieden voor het herstel van visbestanden. De leden van de D66-fractie lezen dat\nde Europese Commissie (EC) voor onder andere kabeljauw in het Kattegat en tong\nin het Skagerrak een bijvangstquota voorstelt, terwijl het wetenschappelijke\nadvies van de International Council for the Exploration of the Sea (ICES) voor deze\nbestanden nulvangst is. Op basis waarvan acht het kabinet het verantwoord om\nalsnog bijvangst toe te staan? Hoe kan het kabinet garanderen dat het afwijken\nvan het wetenschappelijke advies niet ten koste gaat van het herstel van deze\nvisbestanden? Welke aanvullende maatregelen zijn volgens het kabinet nodig om\nde bijvangst van deze vissoorten te verminderen?\n\nAntwoord:\nZoals is medegedeeld aan de Kamer in de geannoteerde agenda voor de Raad van\noktober jl., is de Nederlandse inzet in de onderhandelingen op kabeljauw gericht\nop het volgen van het advies met inachtneming van het alternatieve scenario uit\nhet ICES-advies, ook om vroege chokesituaties in de gemengde visserij te\nvoorkomen (Kamerstuk 21501-32, nr. 1853). Daarnaast wordt ingezet op\naanvullende maatregelen. Aangezien de status van het visbestand zich onder\nbiologisch veilige grenzen bevindt, zijn alle partijen het erover eens dat\naanvullende beheersmaatregelen voor kabeljauw nodig zijn om het bestand te\nbeschermen. Nederland ziet hierbij mogelijkheden in de herziening van de Real\nTime Closures (hierna: RTCs) ter bescherming van jonge kabeljauw. Hierbij zet\n\n\n\n                                                                                                        Pagina 1 van 47",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-32-1853",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501-32, nr. 1853"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-32-1862",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-32-1853",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-32-1862",
+        "21501-32-1853"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-32-1862",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "094f7076-383d-4149-8fad-4519c1cdbcd8",
+              "documentnummer": "2026D63102",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+              "datum": "2026-12-03T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1862,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "495c415e-4c67-4205-be15-f26896bfb3b6",
+              "zaaknummer": "2026Z27203",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1862,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32",
+              "document_id": "094f7076-383d-4149-8fad-4519c1cdbcd8",
+              "documentnummer": "2026D63102",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-32-1853",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "1a9dafad-6a20-4841-b186-8bb4665fffd9",
+              "documentnummer": "2026D51302",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 26 en 27 oktober 2026 en reactie op toezegging over vangstadviezen",
+              "datum": "2026-10-14T00:00:00+02:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1853,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "5f46aa9b-1fbd-4e33-9580-5b97bbb743af",
+              "zaaknummer": "2026Z22309",
+              "soort": "Brief regering",
+              "titel": "Landbouw- en Visserijraad",
+              "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 26 en 27 oktober 2026 en reactie op toezegging over vangstadviezen",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 1853,
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "dossiernummer": 21501,
+              "toevoeging": "32",
+              "document_id": "1a9dafad-6a20-4841-b186-8bb4665fffd9",
+              "documentnummer": "2026D51302",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 26 en 27 oktober 2026 en reactie op toezegging over vangstadviezen",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "495c415e-4c67-4205-be15-f26896bfb3b6",
+          "zaaknummer": "2026Z27203",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-32-1862"
+          ]
+        },
+        {
+          "zaak_id": "5f46aa9b-1fbd-4e33-9580-5b97bbb743af",
+          "zaaknummer": "2026Z22309",
+          "soort": "Brief regering",
+          "titel": "Landbouw- en Visserijraad",
+          "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 26 en 27 oktober 2026 en reactie op toezegging over vangstadviezen",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-32-1853"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "c83d042f-f385-48c5-8518-e7340a2222fa",
+      "documentnummer": "2026D65021",
+      "datum": "2026-12-09T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+      "onderwerp": "Verslag van een schriftelijk overleg over o.a. geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 (Kamerstuk 21501-02-3514)",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [
+        {
+          "kamerstuknummer": "21501-02-3514",
+          "gevonden_via": [
+            "onderwerp"
+          ],
+          "originele_teksten": [
+            "Kamerstuk 21501-02-3514"
+          ]
+        }
+      ],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "                 VERSLAG  VAN EEN SCHRIFTELIJK OVERLEG\n                 Vastgesteld, 9 december 2026\n\nBinnen de vaste commissie voor Buitenlandse Zaken hebben de onderstaande fracties de\nbehoefte vragen en opmerkingen voor te leggen aan de minister van Buitenlandse Zaken\nover het Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16\nnovember 2026 (Kamerstuk 21501-02, nr. 3510), de brief over de ondersteuning van\nonafhankelijke Russische media in ballingschap (Kamerstuk 32735, nr. 443), het verslag\nvan de Raad Buitenlandse Zaken van 16 november (Kamerstuk 2026Z25813) en de\ngeannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 (Kamerstuk\n2026Z27494).\n\nDe op 7 december 2026 aan de minister toegezonden vragen en opmerkingen zijn met de\ndoor de minister bij brief van 9 december 2026 toegezonden antwoorden hieronder\nafgedrukt.\n\nDe voorzitter van de commissie,\nKlaver\n\nDe adjunct-griffier van de commissie,\nDekker\n\nInhoudsopgave\n\nI       Vragen en opmerkingen vanuit de fracties\n        Vragen en opmerkingen van de leden van de D66-fractie\n        Vragen en opmerkingen van de leden van de VVD-fractie\n        Vragen en opmerkingen van de leden van de PRO-fractie\n        Vragen en opmerkingen van de leden van de CDA-fractie\n        Vragen en opmerkingen van de leden van de JA21-fractie\n        Vragen en opmerkingen van de leden van de ChristenUnie-fractie\n        Vragen en opmerkingen van de leden van de DENK-fractie\n        Vragen en opmerkingen van de leden van de SGP-fractie\n        Vragen en opmerkingen van het lid van de SP-fractie\n\nII      Antwoord / Reactie van de minister\n\nIII     Volledige agenda\n\n\nI       Vragen en opmerkingen vanuit de fracties\n\n\nVragen en opmerkingen van de leden van de D66-fractie\n\nDe leden van de D66-fractie hebben met belangstelling kennisgenomen van de\ngeannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026. Zij hebben\nhierover de volgende vragen en opmerkingen.",
+        "kamerstuknummers": [
+          {
+            "kamerstuknummer": "21501-02-3510",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 21501-02, nr. 3510"
+          },
+          {
+            "kamerstuknummer": "32735-443",
+            "gevonden_via": "eerste_pagina",
+            "context": "hoofdtekst",
+            "originele_tekst": "Kamerstuk 32735, nr. 443"
+          }
+        ],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [
+        {
+          "kamerstuknummer": "21501-02-3514",
+          "gevonden_via": [
+            "onderwerp"
+          ]
+        },
+        {
+          "kamerstuknummer": "21501-02-3510",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        },
+        {
+          "kamerstuknummer": "32735-443",
+          "gevonden_via": [
+            "eerste_pagina"
+          ]
+        }
+      ],
+      "geagendeerde_kamerstuknummers": [
+        "21501-02-3514",
+        "21501-02-3510",
+        "32735-443"
+      ],
+      "kamerstuk_resoluties": [
+        {
+          "kamerstuknummer": "21501-02-3514",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "2574c0ee-d2af-4751-94a9-311a5aafba73",
+              "documentnummer": "2026D63685",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 ",
+              "datum": "2026-12-04T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 3514,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "00b9039b-fc41-4f3c-9036-0abe661db23a",
+              "zaaknummer": "2026Z27494",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 ",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 3514,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "2574c0ee-d2af-4751-94a9-311a5aafba73",
+              "documentnummer": "2026D63685",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 ",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "21501-02-3510",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "a1bb6216-008b-4003-93e3-c3f231e8db0c",
+              "documentnummer": "2026D57879",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
+              "datum": "2026-11-16T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 3510,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02"
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "ad7a2015-8020-42b5-8bfc-b936950ef5a2",
+              "zaaknummer": "2026Z25059",
+              "soort": "Brief regering",
+              "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+              "onderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 3510,
+              "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
+              "dossiernummer": 21501,
+              "toevoeging": "02",
+              "document_id": "a1bb6216-008b-4003-93e3-c3f231e8db0c",
+              "documentnummer": "2026D57879",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        },
+        {
+          "kamerstuknummer": "32735-443",
+          "status": "resolved",
+          "resolutiepad": "kamerstukdossier_document_zaak",
+          "documenten": [
+            {
+              "document_id": "d79953c5-b9e0-4ffc-bac5-31bcc8b7f576",
+              "documentnummer": "2026D56601",
+              "soort": "Brief regering",
+              "titel": "Mensenrechten in het buitenlands beleid",
+              "onderwerp": "Ondersteuning van onafhankelijke Russische media in ballingschap",
+              "datum": "2026-11-09T00:00:00+01:00",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 443,
+              "kamerstukdossier_id": "d54fca90-1b1b-4021-a4d5-4ffd1ee2b181",
+              "dossiernummer": 32735,
+              "toevoeging": null
+            }
+          ],
+          "matches": [
+            {
+              "zaak_id": "05f908b0-8ce7-4f34-8d9c-7e0971d37370",
+              "zaaknummer": "2026Z24512",
+              "soort": "Brief regering",
+              "titel": "Mensenrechten in het buitenlands beleid",
+              "onderwerp": "Ondersteuning van onafhankelijke Russische media in ballingschap",
+              "vergaderjaar": "2026-2027",
+              "volgnummer": 443,
+              "kamerstukdossier_id": "d54fca90-1b1b-4021-a4d5-4ffd1ee2b181",
+              "dossiernummer": 32735,
+              "toevoeging": null,
+              "document_id": "d79953c5-b9e0-4ffc-bac5-31bcc8b7f576",
+              "documentnummer": "2026D56601",
+              "documentsoort": "Brief regering",
+              "documentonderwerp": "Ondersteuning van onafhankelijke Russische media in ballingschap",
+              "resolutiebron": "odata_document_en_zaakrelatie"
+            }
+          ],
+          "fouten": []
+        }
+      ],
+      "geagendeerde_zaken": [
+        {
+          "zaak_id": "00b9039b-fc41-4f3c-9036-0abe661db23a",
+          "zaaknummer": "2026Z27494",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 ",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-02-3514"
+          ]
+        },
+        {
+          "zaak_id": "ad7a2015-8020-42b5-8bfc-b936950ef5a2",
+          "zaaknummer": "2026Z25059",
+          "soort": "Brief regering",
+          "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
+          "onderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "21501-02-3510"
+          ]
+        },
+        {
+          "zaak_id": "05f908b0-8ce7-4f34-8d9c-7e0971d37370",
+          "zaaknummer": "2026Z24512",
+          "soort": "Brief regering",
+          "titel": "Mensenrechten in het buitenlands beleid",
+          "onderwerp": "Ondersteuning van onafhankelijke Russische media in ballingschap",
+          "vergaderjaar": "2026-2027",
+          "kamerstuknummers": [
+            "32735-443"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "34fd251f-d26b-4625-9797-f3f43db5451f",
+      "documentnummer": "2026D64950",
+      "datum": "2026-12-09T00:00:00+01:00",
+      "soort": "Verslag van een schriftelijk overleg",
+      "titel": null,
+      "onderwerp": "Verslag van een schriftelijk overleg over geannoteerde agenda van de Raad Algemene Zaken van 15 december 2026",
+      "vergaderjaar": "2026-2027",
+      "kamerstuknummers_metadata": [],
+      "eerste_pagina": {
+        "status": "ok",
+        "bronformaat": "docx",
+        "verwerkingsroute": "docx_via_libreoffice_naar_pdf",
+        "tekst": "22112-02        Raad Algemene Zaken d.d. 15 december 2026\n\nNr.             VERSLAG VAN EEN SCHRIFTELIJK OVERLEG\n\n                Vastgesteld d.d. … 2026\n\nBinnen de vaste commissie voor Europese Zaken heeft een aantal fracties de behoefte vragen\nen opmerkingen voor te leggen over de brief van de minister van Buitenlandse Zaken d.d. 30\nnovember 2026 inzake de geannoteerde agenda van de Raad Algemene Zaken van 15\ndecember 2026 (Zaaknummer 2026Z26754) en de brief van de minister van Buitenlandse\nZaken d.d. 23 oktober 2026 inzake het Verslag van de Europese Raad van 15 en 16 oktober\n2026 (Zaaknummer 2026Z22891).\n\nBij brief van ... heeft de minister deze beantwoord. Vragen en antwoorden zijn hierna\nafgedrukt.\n\nDe voorzitter van de commissie,\nVan Meetelen\n\nDe adjunct-griffier van de commissie,\nMoonen\n\nInhoudsopgave\n\nI       Vragen en opmerkingen vanuit de fracties\n\n        Vragen en opmerkingen van de leden van de D66-fractie\n        Vragen en opmerkingen van de leden van de VVD-fractie\n        Vragen en opmerkingen van de leden van de CDA-fractie\n        Vragen en opmerkingen van de leden van de JA21-fractie\n        Vragen en opmerkingen van de leden van de BBB-fractie\n        Vragen en opmerkingen van de leden van de ChristenUnie-fractie\n\nII      Reactie van de minister van Buitenlandse Zaken\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                          1",
+        "kamerstuknummers": [],
+        "contextuele_verwijzingen": [],
+        "fout": null
+      },
+      "kamerstukkandidaten": [],
+      "geagendeerde_kamerstuknummers": [],
+      "kamerstuk_resoluties": [],
+      "geagendeerde_zaken": []
+    },
     {
       "document_id": "53c3bb43-f81f-428b-adac-56e5a451fee6",
       "documentnummer": "2026D64297",

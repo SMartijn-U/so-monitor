@@ -1,16 +1,57 @@
 {
   "versie": 1,
-  "bijgewerkt_op": "2026-12-08T16:21:21.921241+00:00",
+  "bijgewerkt_op": "2026-12-10T12:23:11.976385+00:00",
   "bewaarperiode_dagen": 730,
-  "aantal_inbrengen": 54,
+  "aantal_inbrengen": 51,
   "inbrengen": [
+    {
+      "document_id": "32a80fb7-3610-4b5b-a6fb-6be98d24e214",
+      "documentnummer": "2026D64917",
+      "datum": "2026-12-09T00:00:00+01:00",
+      "soort": "Inbreng verslag schriftelijk overleg",
+      "titel": "Prenatale screening",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over de kabinetsreactie inzake het Gezondheidsraadadvies 13-wekenecho (Kamerstuk 29323-193)",
+      "zaken": [
+        {
+          "zaak_id": "08a20987-a190-4c34-b0dc-860a483dc148",
+          "zaaknummer": "2026Z22013",
+          "soort": "Brief regering",
+          "titel": "Prenatale screening",
+          "onderwerp": "Kabinetsreactie Gezondheidsraadadvies 13-wekenecho",
+          "gestart_op": "2026-10-12T00:00:00+02:00",
+          "vergaderjaar": "2026-2027",
+          "volgnummer": 193,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "46f52a0f-21eb-46b3-981d-686f8fe018d9",
+              "nummer": 29323,
+              "toevoeging": null,
+              "titel": "Prenatale screening",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "29323-193"
+          ],
+          "voortouwcommissies": [
+            {
+              "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
+              "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
+              "afkorting": "VWS",
+              "relatie": "Voortouwcommissie"
+            }
+          ]
+        }
+      ]
+    },
     {
       "document_id": "3bb91594-06e2-42a8-9406-eb1f6439aac0",
       "documentnummer": "2026D63766",
       "datum": "2026-12-07T00:00:00+01:00",
       "soort": "Inbreng verslag schriftelijk overleg",
       "titel": "Vaststelling van de begrotingsstaat van het Nationaal Groeifonds voor het jaar 2027",
-      "onderwerp": "Inbreng verslag schriftelijk overleg over verlenging termijn Subsidieregeling Nationaal Groeifonds (Kamerstuk 37020-L-5)",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over het verdienvermogen van Nederland (o.a. Kamerstuk 37020-L-5)",
       "zaken": [
         {
           "zaak_id": "a6218d9b-6fb4-4037-a7a5-4a7c746aafcc",
@@ -81,17 +122,17 @@
       "datum": "2026-12-07T00:00:00+01:00",
       "soort": "Inbreng verslag schriftelijk overleg",
       "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
-      "onderwerp": "Inbreng verslag schriftelijk overleg over de geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 (o.a. Kamerstuk 21501-02, nr. 3510)",
+      "onderwerp": "Inbreng verslag schriftelijk overleg over o.a. geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026",
       "zaken": [
         {
-          "zaak_id": "ad7a2015-8020-42b5-8bfc-b936950ef5a2",
-          "zaaknummer": "2026Z25059",
+          "zaak_id": "00b9039b-fc41-4f3c-9036-0abe661db23a",
+          "zaaknummer": "2026Z27494",
           "soort": "Brief regering",
           "titel": "Raad Algemene Zaken en Raad Buitenlandse Zaken ",
-          "onderwerp": "Addendum op de Geannoteerde Agenda voor de Raad Buitenlandse Zaken van 16 november 2026 ",
-          "gestart_op": "2026-11-16T00:00:00+01:00",
+          "onderwerp": "Geannoteerde agenda voor de Raad Buitenlandse Zaken van 14 december 2026 ",
+          "gestart_op": "2026-12-04T00:00:00+01:00",
           "vergaderjaar": "2026-2027",
-          "volgnummer": 3510,
+          "volgnummer": 3514,
           "kamerstukdossiers": [
             {
               "kamerstukdossier_id": "6328c8bd-f8d2-4d24-87fe-15ad845492bc",
@@ -103,7 +144,7 @@
             }
           ],
           "kamerstuknummers": [
-            "21501-02-3510"
+            "21501-02-3514"
           ],
           "voortouwcommissies": [
             {
@@ -128,13 +169,24 @@
           "zaak_id": "495c415e-4c67-4205-be15-f26896bfb3b6",
           "zaaknummer": "2026Z27203",
           "soort": "Brief regering",
-          "titel": null,
+          "titel": "Landbouw- en Visserijraad",
           "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
           "gestart_op": "2026-12-03T00:00:00+01:00",
           "vergaderjaar": "2026-2027",
-          "volgnummer": -1,
-          "kamerstukdossiers": [],
-          "kamerstuknummers": [],
+          "volgnummer": 1862,
+          "kamerstukdossiers": [
+            {
+              "kamerstukdossier_id": "cc39c6da-829a-4b57-bd32-b6264d68f7f1",
+              "nummer": 21501,
+              "toevoeging": "32",
+              "titel": "Landbouw- en Visserijraad",
+              "citeertitel": null,
+              "afgesloten": false
+            }
+          ],
+          "kamerstuknummers": [
+            "21501-32-1862"
+          ],
           "voortouwcommissies": [
             {
               "commissie_id": "d8c4982c-be0d-4d55-a6a7-074b3f8dd5ab",
@@ -352,47 +404,6 @@
       ]
     },
     {
-      "document_id": "bfb9716f-9e5c-4107-a5d7-f8b2b081fb25",
-      "documentnummer": "2026D62518",
-      "datum": "2026-12-01T00:00:00+01:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag schriftelijk overleg over de geannoteerde Agenda Milieuraad 11 december 2026",
-      "zaken": [
-        {
-          "zaak_id": "085af2ae-ccb0-4d78-8306-c61ae1b3a1ae",
-          "zaaknummer": "2026Z26018",
-          "soort": "Brief regering",
-          "titel": "Milieuraad",
-          "onderwerp": "Geannoteerde Agenda Milieuraad van 11 december 2026",
-          "gestart_op": "2026-11-24T00:00:00+01:00",
-          "vergaderjaar": "2026-2027",
-          "volgnummer": 1065,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "c3b6f2bf-a18c-4802-987d-d7ac5f6976b4",
-              "nummer": 21501,
-              "toevoeging": "08",
-              "titel": "Milieuraad",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "21501-08-1065"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
-              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
-              "afkorting": "I&W",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "document_id": "dbc26212-1452-4728-afe3-4051a87c25c3",
       "documentnummer": "2026D61553",
       "datum": "2026-11-27T00:00:00+01:00",
@@ -498,47 +509,6 @@
               "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
               "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
               "afkorting": "VWS",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "d207d681-73ee-4e9a-8e1d-f6eba1cfc5ea",
-      "documentnummer": "2026D60851",
-      "datum": "2026-11-25T00:00:00+01:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": "Maatregelen verkeersveiligheid",
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over het ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen (Kamerstuk 29398, nr. 1255)",
-      "zaken": [
-        {
-          "zaak_id": "ae18c3e8-028e-4d41-819b-03033fe8de53",
-          "zaaknummer": "2026Z25093",
-          "soort": "Brief regering",
-          "titel": "Maatregelen verkeersveiligheid",
-          "onderwerp": "Ontwerpbesluit houdende wijziging van verschillende algemene maatregelen van bestuur voor het opnemen van voorschriften voor lichte elektrische voertuigen",
-          "gestart_op": "2026-11-16T00:00:00+01:00",
-          "vergaderjaar": "2026-2027",
-          "volgnummer": 1255,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "967e86a3-2266-45a9-afad-43bcdd95f470",
-              "nummer": 29398,
-              "toevoeging": null,
-              "titel": "Maatregelen verkeersveiligheid",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "29398-1255"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "44c341a0-ae41-4f51-9c81-1f94d2fd1107",
-              "naam": "vaste commissie voor Infrastructuur en Waterstaat",
-              "afkorting": "I&W",
               "relatie": "Voortouwcommissie"
             }
           ]
@@ -990,47 +960,6 @@
               "commissie_id": "14cac666-51cb-4154-80da-9b0e2eeb5014",
               "naam": "vaste commissie voor Justitie en Veiligheid",
               "afkorting": "J&V",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "11d20d54-4c9e-4fb0-b7d5-3a554afc495c",
-      "documentnummer": "2026D55591",
-      "datum": "2026-11-04T00:00:00+01:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
-      "zaken": [
-        {
-          "zaak_id": "cbc32c77-85f2-4961-b81a-bbf584e70b51",
-          "zaaknummer": "2026Z19295",
-          "soort": "Brief regering",
-          "titel": "Problematiek rondom asbest",
-          "onderwerp": "Voortgang implementatie Asbestrichtlijn",
-          "gestart_op": "2026-09-18T00:00:00+02:00",
-          "vergaderjaar": "2026-2027",
-          "volgnummer": 203,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "4a102135-a878-428b-9e6c-239561239cea",
-              "nummer": 25834,
-              "toevoeging": null,
-              "titel": "Problematiek rondom asbest",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "25834-203"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "b18e6abf-15b8-445f-a177-e1823ee63424",
-              "naam": "vaste commissie voor Sociale Zaken en Werkgelegenheid",
-              "afkorting": "SZW",
               "relatie": "Voortouwcommissie"
             }
           ]
@@ -1523,47 +1452,6 @@
               "commissie_id": "befe416e-ca1b-4804-97d0-7aca1dcba888",
               "naam": "vaste commissie voor Volksgezondheid, Welzijn en Sport",
               "afkorting": "VWS",
-              "relatie": "Voortouwcommissie"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "document_id": "56e3ed73-5430-4e34-8965-b65ca315bfa8",
-      "documentnummer": "2026D45836",
-      "datum": "2026-09-24T00:00:00+02:00",
-      "soort": "Inbreng verslag schriftelijk overleg",
-      "titel": null,
-      "onderwerp": "Inbreng verslag van een schriftelijk overleg over cloudbeleid (O.a. Kamerstuk 26643-1542)",
-      "zaken": [
-        {
-          "zaak_id": "a026d83d-df4b-49ae-8046-46aeb4be9a95",
-          "zaaknummer": "2026Z15745",
-          "soort": "Brief regering",
-          "titel": "Informatie- en communicatietechnologie (ICT)",
-          "onderwerp": "Nationaal beleid voor de Nederlandse cloudmarkt",
-          "gestart_op": "2026-07-03T00:00:00+02:00",
-          "vergaderjaar": "2025-2026",
-          "volgnummer": 1542,
-          "kamerstukdossiers": [
-            {
-              "kamerstukdossier_id": "259284f8-bfec-499f-a129-97bd28fc349a",
-              "nummer": 26643,
-              "toevoeging": null,
-              "titel": "Informatie- en communicatietechnologie (ICT)",
-              "citeertitel": null,
-              "afgesloten": false
-            }
-          ],
-          "kamerstuknummers": [
-            "26643-1542"
-          ],
-          "voortouwcommissies": [
-            {
-              "commissie_id": "807e03a0-df3f-49a1-9618-996f6fb7e24f",
-              "naam": "vaste commissie voor Digitale Zaken",
-              "afkorting": "DiZa",
               "relatie": "Voortouwcommissie"
             }
           ]
